@@ -1,0 +1,7 @@
+- Add Persian (Solar Hijri) calendar support
+- Add repeat intervals for automatic backups and spreadsheet exports
+- Show estimated goal completion times
+- Expand Quick settings in the widget, shortcuts, and notification controls
+- Allow reordering shortcuts
+- Improve calendar scrolling and update the activity and record edit screens
+- General bug fixes and improvements
