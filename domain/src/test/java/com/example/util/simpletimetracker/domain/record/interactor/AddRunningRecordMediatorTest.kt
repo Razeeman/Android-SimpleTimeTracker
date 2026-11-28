@@ -5,7 +5,10 @@ import com.example.util.simpletimetracker.domain.base.ResultContainer
 import com.example.util.simpletimetracker.domain.color.model.AppColor
 import com.example.util.simpletimetracker.domain.complexRule.interactor.ComplexRuleProcessActionInteractor
 import com.example.util.simpletimetracker.domain.notifications.interactor.ActivityStartedStoppedBroadcastInteractor
+import com.example.util.simpletimetracker.domain.notifications.interactor.NotificationActivitySwitchInteractor
 import com.example.util.simpletimetracker.domain.notifications.interactor.NotificationGoalCountInteractor
+import com.example.util.simpletimetracker.domain.notifications.interactor.NotificationGoalTimeInteractor
+import com.example.util.simpletimetracker.domain.notifications.interactor.ScheduledReminderNotificationInteractor
 import com.example.util.simpletimetracker.domain.notifications.interactor.UpdateExternalViewsInteractor
 import com.example.util.simpletimetracker.domain.pomodoro.interactor.PomodoroStartInteractor
 import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
@@ -19,12 +22,17 @@ import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTyp
 import com.example.util.simpletimetracker.domain.recordType.model.RecordType
 import com.example.util.simpletimetracker.domain.utils.recordTag
 import com.example.util.simpletimetracker.domain.utils.tag
+import com.example.util.simpletimetracker.domain.wear.WearInteractor
+import com.example.util.simpletimetracker.domain.widget.interactor.WidgetInteractor
+import com.example.util.simpletimetracker.domain.widget.model.WidgetType
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Test
+import org.mockito.Mockito.inOrder
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.Mockito.`when`
 import org.mockito.kotlin.any
 import org.mockito.kotlin.anyOrNull
@@ -41,15 +49,33 @@ class AddRunningRecordMediatorTest {
     private val recordTagInteractor: RecordTagInteractor = mock()
     private val runningRecordInteractor: RunningRecordInteractor = mock()
     private val recordTypeInteractor: RecordTypeInteractor = mock()
-    private val addRecordMediator: AddRecordMediator = mock()
     private val recordTypeToDefaultTagInteractor: RecordTypeToDefaultTagInteractor = mock()
     private val notificationGoalCountInteractor: NotificationGoalCountInteractor = mock()
     private val activityStartedStoppedBroadcastInteractor: ActivityStartedStoppedBroadcastInteractor = mock()
     private val shouldShowRecordDataSelectionInteractor: ShouldShowRecordDataSelectionInteractor = mock()
     private val pomodoroStartInteractor: PomodoroStartInteractor = mock()
     private val complexRuleProcessActionInteractor: ComplexRuleProcessActionInteractor = mock()
-    private val updateExternalViewsInteractor: UpdateExternalViewsInteractor = mock()
+    private val notificationActivitySwitchInteractor: NotificationActivitySwitchInteractor = mock()
+    private val notificationGoalTimeInteractor: NotificationGoalTimeInteractor = mock()
+    private val scheduledReminderNotificationInteractor: ScheduledReminderNotificationInteractor = mock()
+    private val widgetInteractor: WidgetInteractor = mock()
+    private val wearInteractor: WearInteractor = mock()
     private val currentTimestampProvider: CurrentTimestampProvider = mock()
+    private val updateExternalViewsInteractor = UpdateExternalViewsInteractor(
+        recordTypeCategoryInteractor = mock(),
+        runningRecordInteractor = runningRecordInteractor,
+        notificationTypeInteractor = mock(),
+        notificationActivitySwitchInteractor = notificationActivitySwitchInteractor,
+        notificationInactivityInteractor = mock(),
+        notificationActivityInteractor = mock(),
+        notificationGoalTimeInteractor = notificationGoalTimeInteractor,
+        notificationGoalRangeEndInteractor = mock(),
+        scheduledReminderNotificationInteractor = scheduledReminderNotificationInteractor,
+        widgetInteractor = widgetInteractor,
+        wearInteractor = wearInteractor,
+        prefsInteractor = prefsInteractor,
+    )
+    private val addRecordMediator = spy(AddRecordMediator(recordInteractor, updateExternalViewsInteractor))
 
     private val processRulesInteractor = ProcessRulesInteractor(
         recordTagInteractor = recordTagInteractor,
@@ -313,16 +339,33 @@ class AddRunningRecordMediatorTest {
                 tags = emptyList(),
             ),
         )
-        verify(updateExternalViewsInteractor).onRunningRecordAdd(
-            typeId = typeId,
+        verify(scheduledReminderNotificationInteractor).onActivityLifecycleEvent(
+            event = RecordTimerEvent.STARTED,
+            activityId = typeId,
             tagIds = emptyList(),
-            updateNotificationSwitch = true,
-            lifecycleEvent = RecordTimerEvent.STARTED,
         )
+        verify(notificationActivitySwitchInteractor).updateNotification()
     }
 
     @Test
-    fun addAfterChangeDoesNotEmitLifecycleEvent(): Unit = runBlocking {
+    fun startTimerWithMissingTypeDoesNotSaveOrRefresh(): Unit = runBlocking {
+        // Given
+        `when`(recordTypeInteractor.get(typeId)).thenReturn(null)
+
+        // When
+        subject.startTimer(typeId = typeId, tags = emptyList(), comment = "")
+
+        // Then
+        verify(runningRecordInteractor, never()).add(any())
+        verify(recordInteractor, never()).add(any())
+        verifyNoInteractions(widgetInteractor, wearInteractor)
+    }
+
+    @Test
+    fun addAfterChangeKeepsTimerRunningWithoutEmittingLifecycleEvent(): Unit = runBlocking {
+        // Given
+        `when`(recordTypeInteractor.get(typeId)).thenReturn(type.copy(defaultDuration = 1))
+
         // When
         subject.addAfterChange(
             typeId = typeId,
@@ -332,12 +375,37 @@ class AddRunningRecordMediatorTest {
         )
 
         // Then
-        verify(updateExternalViewsInteractor).onRunningRecordAdd(
-            typeId = typeId,
-            tagIds = listOf(tagId),
-            updateNotificationSwitch = true,
-            lifecycleEvent = null,
+        verify(runningRecordInteractor).add(
+            RunningRecord(
+                id = typeId,
+                timeStarted = currentTime,
+                comment = "comment",
+                tags = listOf(tag(tagId)),
+            ),
         )
+        verify(recordInteractor, never()).add(any())
+        verify(notificationActivitySwitchInteractor).updateNotification()
+        verify(notificationGoalTimeInteractor).checkAndRescheduleTags(listOf(tagId))
+        verifyNoInteractions(scheduledReminderNotificationInteractor)
+    }
+
+    @Test
+    fun addAfterChangeWithMissingTypeDoesNotSaveOrRefresh(): Unit = runBlocking {
+        // Given
+        `when`(recordTypeInteractor.get(typeId)).thenReturn(null)
+
+        // When
+        subject.addAfterChange(
+            typeId = typeId,
+            timeStarted = currentTime,
+            comment = "",
+            tags = emptyList(),
+        )
+
+        // Then
+        verify(runningRecordInteractor, never()).add(any())
+        verify(recordInteractor, never()).add(any())
+        verifyNoInteractions(widgetInteractor, wearInteractor, scheduledReminderNotificationInteractor)
     }
 
     @Test
@@ -840,8 +908,9 @@ class AddRunningRecordMediatorTest {
     }
 
     @Test
-    fun defaultDuration(): Unit = runBlocking {
+    fun defaultDurationRefreshesWidgetsAndWearAfterSaving(): Unit = runBlocking {
         // Given
+        `when`(runningRecordInteractor.getAll()).thenReturn(runningRecords)
         `when`(recordTagInteractor.getAll()).thenReturn(listOf(recordTag(tagId)))
         `when`(recordTypeInteractor.get(typeId)).thenReturn(
             type.copy(defaultDuration = 1),
@@ -857,21 +926,34 @@ class AddRunningRecordMediatorTest {
             checkDefaultDuration = true,
         )
 
-        // Than
-        verify(runningRecordInteractor, never()).add(any())
-        verify(addRecordMediator).add(
-            record = eq(
-                Record(
-                    id = 0L,
-                    typeId = typeId,
-                    timeStarted = currentTime,
-                    timeEnded = currentTime + 1000L,
-                    comment = "comment",
-                    tags = listOf(tag(tagId)),
-                ),
+        // Then
+        val order = inOrder(removeRunningRecordMediator, recordInteractor, widgetInteractor, wearInteractor)
+        runningRecords.forEach { runningRecord ->
+            order.verify(removeRunningRecordMediator).removeWithRecordAdd(
+                runningRecord = runningRecord,
+                updateWidgets = false,
+                updateNotificationSwitch = false,
+                timeEnded = currentTime,
+                requestId = null,
+            )
+        }
+        order.verify(recordInteractor).add(
+            Record(
+                id = 0L,
+                typeId = typeId,
+                timeStarted = currentTime,
+                timeEnded = currentTime + 1000L,
+                comment = "comment",
+                tags = listOf(tag(tagId)),
             ),
-            updateNotificationSwitch = eq(true),
         )
+        order.verify(widgetInteractor).updateWidgets(WidgetType.RECORD_TYPE)
+        order.verify(widgetInteractor).updateWidgets(WidgetType.UNIVERSAL)
+        order.verify(wearInteractor).update()
+        verify(widgetInteractor, never()).updateSingleWidgets(any())
+        verify(notificationActivitySwitchInteractor).updateNotification()
+        verify(notificationGoalTimeInteractor).checkAndRescheduleTags(listOf(tagId))
+        verify(runningRecordInteractor, never()).add(any())
     }
 
     @Test
@@ -901,14 +983,11 @@ class AddRunningRecordMediatorTest {
                 tags = listOf(tag(tagId)),
             ),
         )
-        verify(addRecordMediator, never()).add(
-            record = any(),
-            updateNotificationSwitch = any(),
-        )
+        verify(recordInteractor, never()).add(any())
     }
 
     @Test
-    fun retroactiveNoPrev(): Unit = runBlocking {
+    fun retroactiveNoPrevRefreshesWidgetsAndWear(): Unit = runBlocking {
         // Given
         `when`(recordTagInteractor.getAll()).thenReturn(listOf(recordTag(tagId)))
         `when`(prefsInteractor.getRetroactiveTrackingMode()).thenReturn(true)
@@ -938,7 +1017,12 @@ class AddRunningRecordMediatorTest {
                 ),
             ),
             updateNotificationSwitch = eq(true),
+            isInstantRecord = eq(false),
         )
+        verify(widgetInteractor).updateWidgets(WidgetType.RECORD_TYPE)
+        verify(widgetInteractor).updateWidgets(WidgetType.UNIVERSAL)
+        verify(wearInteractor).update()
+        verify(widgetInteractor, never()).updateSingleWidgets(any())
     }
 
     @Test
@@ -983,6 +1067,7 @@ class AddRunningRecordMediatorTest {
                 ),
             ),
             updateNotificationSwitch = eq(true),
+            isInstantRecord = eq(false),
         )
     }
 
@@ -1028,6 +1113,7 @@ class AddRunningRecordMediatorTest {
                 ),
             ),
             updateNotificationSwitch = eq(true),
+            isInstantRecord = eq(false),
         )
     }
 
@@ -1073,11 +1159,12 @@ class AddRunningRecordMediatorTest {
                 ),
             ),
             updateNotificationSwitch = eq(true),
+            isInstantRecord = eq(false),
         )
     }
 
     @Test
-    fun retroactiveDefaultDuration(): Unit = runBlocking {
+    fun retroactiveUsesDefaultDurationEvenWhenCheckDisabled(): Unit = runBlocking {
         // Given
         `when`(recordTagInteractor.getAll()).thenReturn(listOf(recordTag(tagId2)))
         `when`(prefsInteractor.getRetroactiveTrackingMode()).thenReturn(true)
@@ -1104,7 +1191,7 @@ class AddRunningRecordMediatorTest {
             comment = "comment2",
             timeStarted = AddRunningRecordMediator.StartTime.TakeCurrent,
             updateNotificationSwitch = true,
-            checkDefaultDuration = true,
+            checkDefaultDuration = false,
         )
 
         // Then
@@ -1121,6 +1208,7 @@ class AddRunningRecordMediatorTest {
                 ),
             ),
             updateNotificationSwitch = eq(true),
+            isInstantRecord = eq(true),
         )
     }
 
@@ -1188,6 +1276,7 @@ class AddRunningRecordMediatorTest {
                 ),
             ),
             updateNotificationSwitch = eq(true),
+            isInstantRecord = eq(false),
         )
     }
 
@@ -1280,6 +1369,7 @@ class AddRunningRecordMediatorTest {
                 ),
             ),
             updateNotificationSwitch = eq(true),
+            isInstantRecord = eq(false),
         )
     }
 }

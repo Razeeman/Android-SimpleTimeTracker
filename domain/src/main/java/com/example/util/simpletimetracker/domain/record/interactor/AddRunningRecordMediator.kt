@@ -130,10 +130,13 @@ class AddRunningRecordMediator @Inject constructor(
             isMultitaskingAllowed = isMultitaskingAllowed,
             emitLifecycleEvent = !retroactiveTrackingMode,
         )
-        if (retroactiveTrackingMode) {
-            addRetroactiveModeInternal(startParams, actualPrevRecords)
-        } else {
-            addInternal(startParams, checkDefaultDuration)
+        val type = recordTypeInteractor.get(typeId)
+        if (type != null) {
+            when {
+                retroactiveTrackingMode -> addRetroactiveModeInternal(startParams, type, actualPrevRecords)
+                checkDefaultDuration && type.defaultDuration > 0L -> addInstantRecord(startParams, type)
+                else -> addRunningRecord(startParams)
+            }
         }
         // Show goal count only on timer start, otherwise it would show on change also.
         notificationGoalCountInteractor.checkAndShow(typeId)
@@ -151,7 +154,8 @@ class AddRunningRecordMediator @Inject constructor(
         comment: String,
         tags: List<RecordBase.Tag>,
     ) {
-        addInternal(
+        recordTypeInteractor.get(typeId) ?: return
+        addRunningRecord(
             params = StartParams(
                 typeId = typeId,
                 timeStarted = timeStarted,
@@ -163,28 +167,14 @@ class AddRunningRecordMediator @Inject constructor(
                 // trigger activity event reminders for a new timer start.
                 emitLifecycleEvent = false,
             ),
-            checkDefaultDuration = false,
         )
-    }
-
-    private suspend fun addInternal(
-        params: StartParams,
-        checkDefaultDuration: Boolean,
-    ) {
-        val type = recordTypeInteractor.get(params.typeId) ?: return
-        if (type.defaultDuration > 0L && checkDefaultDuration) {
-            addInstantRecord(params, type)
-        } else {
-            addRunningRecord(params)
-        }
     }
 
     private suspend fun addRetroactiveModeInternal(
         params: StartParams,
+        type: RecordType,
         prevRecords: SuspendLazy<List<Record>>,
     ) {
-        val type = recordTypeInteractor.get(params.typeId) ?: return
-
         processRetroactiveMultitasking(
             params = params,
             prevRecords = prevRecords,
@@ -239,6 +229,7 @@ class AddRunningRecordMediator @Inject constructor(
             addRecordMediator.add(
                 record = it,
                 updateNotificationSwitch = params.updateNotificationSwitch,
+                isInstantRecord = true,
             )
         }
     }
@@ -288,7 +279,6 @@ class AddRunningRecordMediator @Inject constructor(
     ) {
         // Stop running records if multitasking is disabled.
         if (!isMultitaskingAllowed) {
-            // Widgets will update on adding.
             val runningRecords = runningRecordInteractor.getAll()
                 .filter { it.id != typeId }
             val recordsToStop = if (disallowOnlyPreviousTypeIds.isNotEmpty()) {
@@ -302,6 +292,7 @@ class AddRunningRecordMediator @Inject constructor(
                 .forEach {
                     removeRunningRecordMediator.removeWithRecordAdd(
                         runningRecord = it,
+                        // Refresh widgets and Wear when the new timer or record is saved.
                         updateWidgets = false,
                         updateNotificationSwitch = false,
                         timeEnded = splitTime,

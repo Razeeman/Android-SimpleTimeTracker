@@ -208,18 +208,20 @@ class UpdateExternalViewsInteractor @Inject constructor(
         typeIds: List<Long>,
         tagIds: List<Long>,
         updateNotificationSwitch: Boolean,
+        isInstantRecord: Boolean,
     ) {
+        val refreshRunningViews = isInstantRecord || getRetroactiveTrackingMode()
         runUpdates(
             Update.NotificationType(typeIds),
             Update.NotificationWithControls.takeIf { updateNotificationSwitch },
             Update.GoalReschedule(typeIds),
             Update.GoalTagReschedule(tagIds).takeIf { tagIds.isNotEmpty() },
             Update.WidgetStatistics,
-            Update.WidgetSingleTypes.takeIf { getRetroactiveTrackingMode() }
+            Update.WidgetSingleTypes.takeIf { refreshRunningViews }
                 ?: Update.WidgetSingleType(typeIds),
-            Update.WidgetUniversal.takeIf { getRetroactiveTrackingMode() },
+            Update.WidgetUniversal.takeIf { refreshRunningViews },
             Update.WidgetGrid,
-            Update.Wear.takeIf { getRetroactiveTrackingMode() },
+            Update.Wear.takeIf { refreshRunningViews },
         )
     }
 
@@ -230,12 +232,6 @@ class UpdateExternalViewsInteractor @Inject constructor(
         runUpdates(
             Update.GoalReschedule(typeIds),
             Update.GoalTagReschedule(tagIds).takeIf { tagIds.isNotEmpty() },
-        )
-    }
-
-    suspend fun onInstantRecordAdd() {
-        runUpdates(
-            Update.Wear,
         )
     }
 
