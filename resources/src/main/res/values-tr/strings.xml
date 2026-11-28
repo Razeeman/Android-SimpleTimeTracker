@@ -207,6 +207,9 @@ Bu, genel olarak verimli ve verimsiz aktivitelere ne kadar zaman harcadığını
     <string name="change_record_type_goal_time_disabled">Devre dışı</string>
     <string name="change_record_type_goal_time_hint">Hedef</string>
     <string name="change_record_type_limit_time_hint">Sınır</string>
+    <string name="change_record_type_goal_target">Hedef değer</string>
+    <string name="change_record_type_goal_set_target">Hedefi belirle</string>
+    <string name="change_record_type_goal_not_set">Belirlenmedi</string>
     <string name="change_record_type_additional_hint">Ek olarak</string>
     <string name="change_record_type_default_duration">Varsayılan süre</string>
     <string name="change_record_type_default_duration_hint">Varsayılan süreye sahip etkinlikler, tıklandığında hemen izlenir.</string>

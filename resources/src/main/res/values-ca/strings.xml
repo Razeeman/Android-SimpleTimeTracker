@@ -207,6 +207,9 @@ Això et permet veure quant de temps dediques a activitats productives versus no
     <string name="change_record_type_goal_time_disabled">Desactivat</string>
     <string name="change_record_type_goal_time_hint">Objectiu</string>
     <string name="change_record_type_limit_time_hint">Límit</string>
+    <string name="change_record_type_goal_target">Valor objectiu</string>
+    <string name="change_record_type_goal_set_target">Definiu el valor</string>
+    <string name="change_record_type_goal_not_set">Sense definir</string>
     <string name="change_record_type_additional_hint">Addicional</string>
     <string name="change_record_type_default_duration">Durada per defecte</string>
     <string name="change_record_type_default_duration_hint">Les activitats amb una durada predeterminada es fan un seguiment immediatament en fer clic.</string>

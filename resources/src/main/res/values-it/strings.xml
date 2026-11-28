@@ -207,6 +207,9 @@ I <b>tag</b> ti permettono di aggiungere maggiori dettagli a un\'attività speci
     <string name="change_record_type_goal_time_disabled">Disabilitato</string>
     <string name="change_record_type_goal_time_hint">Obiettivo</string>
     <string name="change_record_type_limit_time_hint">Limite</string>
+    <string name="change_record_type_goal_target">Valore obiettivo</string>
+    <string name="change_record_type_goal_set_target">Imposta il valore</string>
+    <string name="change_record_type_goal_not_set">Non impostato</string>
     <string name="change_record_type_additional_hint">Ulteriori</string>
     <string name="change_record_type_default_duration">Durata predefinita</string>
     <string name="change_record_type_default_duration_hint">Le attività con durata predefinita vengono tracciate immediatamente al clic.</string>

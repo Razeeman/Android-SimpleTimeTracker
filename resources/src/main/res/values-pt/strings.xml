@@ -207,6 +207,9 @@ Isso permite ver quanto tempo você está gastando em atividades produtivas vers
     <string name="change_record_type_goal_time_disabled">Desativado</string>
     <string name="change_record_type_goal_time_hint">Meta</string>
     <string name="change_record_type_limit_time_hint">Limite</string>
+    <string name="change_record_type_goal_target">Valor-alvo</string>
+    <string name="change_record_type_goal_set_target">Defina o valor</string>
+    <string name="change_record_type_goal_not_set">Não definido</string>
     <string name="change_record_type_additional_hint">Adicional</string>
     <string name="change_record_type_default_duration">Duração padrão</string>
     <string name="change_record_type_default_duration_hint">Atividades com duração padrão são rastreadas imediatamente após o clique.</string>

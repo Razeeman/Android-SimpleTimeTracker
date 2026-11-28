@@ -125,7 +125,8 @@ class GoalsViewDataMapper @Inject constructor(
         val typeSelectedPosition = availableGoalTypes.indexOf(goalViewData)
             .takeUnless { it == -1 }.orZero()
         val value = when (goal) {
-            is RecordTypeGoal.Type.Duration -> toDurationGoalText(goal.value)
+            is RecordTypeGoal.Type.Duration -> goal.value.takeIf { it > 0L }
+                ?.let { timeMapper.formatDuration(it) }.orEmpty()
             is RecordTypeGoal.Type.Count -> goal.value.takeUnless { it == 0L }?.toString().orEmpty()
         }
         val typeItems = availableGoalTypes.map {
@@ -139,9 +140,7 @@ class GoalsViewDataMapper @Inject constructor(
         val subtypeItems = listOf(
             RecordTypeGoal.Subtype.Goal,
             RecordTypeGoal.Subtype.Limit,
-        ).takeIf {
-            goal.value > 0L
-        }.orEmpty().map {
+        ).map {
             val name = goalViewDataMapper.mapSubtype(it)
             ChangeRecordTypeGoalSubtypeViewData(
                 subtype = it,
@@ -162,11 +161,12 @@ class GoalsViewDataMapper @Inject constructor(
 
         // Days
         val daysOfWeek = if (state.range is RecordTypeGoal.Range.Daily) {
-            mapDaysOfWeekViewData(
-                goal = goal,
+            dayOfWeekViewDataMapper.mapViewData(
                 selectedDaysOfWeek = state.daysOfWeek,
                 isDarkTheme = isDarkTheme,
                 firstDayOfWeek = firstDayOfWeek,
+                width = DayOfWeekViewData.Width.MatchParent,
+                paddingHorizontalDp = 2,
             )
         } else {
             emptyList()
@@ -196,7 +196,7 @@ class GoalsViewDataMapper @Inject constructor(
         val range = goalViewDataMapper.mapType(state.range)
         val value = when {
             state.type.value <= 0L -> {
-                resourceRepo.getString(R.string.change_record_type_goal_time_disabled)
+                resourceRepo.getString(R.string.change_record_type_goal_not_set)
             }
             state.type is RecordTypeGoal.Type.Duration -> {
                 timeMapper.formatDuration(state.type.value)
@@ -209,7 +209,7 @@ class GoalsViewDataMapper @Inject constructor(
                 )
             }
         }.toSpannableString().setSpan(span = StyleSpan(BOLD))
-        val days = if (state.range is RecordTypeGoal.Range.Daily && state.type.value > 0L) {
+        val days = if (state.range is RecordTypeGoal.Range.Daily) {
             timeMapper.formatDays(
                 firstDayOfWeek = firstDayOfWeek,
                 selectedDaysOfWeek = state.daysOfWeek,
@@ -221,33 +221,8 @@ class GoalsViewDataMapper @Inject constructor(
         return listOfNotNull(
             subtype,
             range,
-            value,
             days,
+            value,
         ).joinToSpannable(separator = " · ")
-    }
-
-    private fun toDurationGoalText(duration: Long): String {
-        return if (duration > 0) {
-            timeMapper.formatDuration(duration)
-        } else {
-            resourceRepo.getString(R.string.change_record_type_goal_time_disabled)
-        }
-    }
-
-    private fun mapDaysOfWeekViewData(
-        goal: RecordTypeGoal.Type,
-        selectedDaysOfWeek: Set<DayOfWeek>,
-        isDarkTheme: Boolean,
-        firstDayOfWeek: DayOfWeek,
-    ): List<ViewHolderType> {
-        if (goal.value == 0L) return emptyList()
-
-        return dayOfWeekViewDataMapper.mapViewData(
-            selectedDaysOfWeek = selectedDaysOfWeek,
-            isDarkTheme = isDarkTheme,
-            firstDayOfWeek = firstDayOfWeek,
-            width = DayOfWeekViewData.Width.MatchParent,
-            paddingHorizontalDp = 2,
-        )
     }
 }

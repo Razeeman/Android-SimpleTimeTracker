@@ -207,6 +207,9 @@ Så kan du se, hvor meget tid du samlet bruger på produktive og mindre produkti
     <string name="change_record_type_goal_time_disabled">Deaktiveret</string>
     <string name="change_record_type_goal_time_hint">Mål</string>
     <string name="change_record_type_limit_time_hint">Grænse</string>
+    <string name="change_record_type_goal_target">Målværdi</string>
+    <string name="change_record_type_goal_set_target">Angiv værdi</string>
+    <string name="change_record_type_goal_not_set">Ikke angivet</string>
     <string name="change_record_type_additional_hint">Yderligere</string>
     <string name="change_record_type_default_duration">Standardvarighed</string>
     <string name="change_record_type_default_duration_hint">Aktiviteter med en standardvarighed registreres straks, når du trykker på dem.</string>

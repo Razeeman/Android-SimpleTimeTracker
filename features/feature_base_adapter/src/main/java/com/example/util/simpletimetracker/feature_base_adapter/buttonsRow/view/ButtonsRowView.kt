@@ -135,7 +135,7 @@ class ButtonsRowView @JvmOverloads constructor(
         }
     }
 
-    inner class ButtonsRowTestViewData(
+    class ButtonsRowTestViewData(
         override val id: Long,
         override val name: String,
         override val isSelected: Boolean,

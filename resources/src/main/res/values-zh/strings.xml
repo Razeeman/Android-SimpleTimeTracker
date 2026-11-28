@@ -207,6 +207,9 @@
     <string name="change_record_type_goal_time_disabled">已禁用</string>
     <string name="change_record_type_goal_time_hint">目标</string>
     <string name="change_record_type_limit_time_hint">限制</string>
+    <string name="change_record_type_goal_target">目标值</string>
+    <string name="change_record_type_goal_set_target">设置目标值</string>
+    <string name="change_record_type_goal_not_set">未设置</string>
     <string name="change_record_type_additional_hint">更多设置</string>
     <string name="change_record_type_default_duration">默认持续时间</string>
     <string name="change_record_type_default_duration_hint">具有默认持续时间的活动在点击时会立即追踪</string>

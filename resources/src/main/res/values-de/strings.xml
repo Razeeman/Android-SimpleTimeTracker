@@ -207,6 +207,9 @@ Dies ermöglicht es dir, zu sehen, wie viel Zeit du insgesamt für produktive ve
     <string name="change_record_type_goal_time_disabled">Deaktiviert</string>
     <string name="change_record_type_goal_time_hint">Ziel</string>
     <string name="change_record_type_limit_time_hint">Limit</string>
+    <string name="change_record_type_goal_target">Zielwert</string>
+    <string name="change_record_type_goal_set_target">Zielwert festlegen</string>
+    <string name="change_record_type_goal_not_set">Nicht festgelegt</string>
     <string name="change_record_type_additional_hint">Zusätzlich</string>
     <string name="change_record_type_default_duration">Standarddauer</string>
     <string name="change_record_type_default_duration_hint">Aktivitäten mit Standarddauer werden sofort beim Klicken verfolgt.</string>

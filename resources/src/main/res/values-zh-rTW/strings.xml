@@ -207,6 +207,9 @@
     <string name="change_record_type_goal_time_disabled">關閉</string>
     <string name="change_record_type_goal_time_hint">目標</string>
     <string name="change_record_type_limit_time_hint">限制</string>
+    <string name="change_record_type_goal_target">目標值</string>
+    <string name="change_record_type_goal_set_target">設定目標值</string>
+    <string name="change_record_type_goal_not_set">未設定</string>
     <string name="change_record_type_additional_hint">額外的</string>
     <string name="change_record_type_default_duration">預設持續時間</string>
     <string name="change_record_type_default_duration_hint">點擊後會立即追蹤具有預設持續時間的活動。</string>

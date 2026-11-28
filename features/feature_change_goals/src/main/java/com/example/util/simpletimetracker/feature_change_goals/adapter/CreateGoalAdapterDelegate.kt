@@ -39,14 +39,19 @@ fun createGoalAdapterDelegate(
         items = item.rangeItems,
         selectedPosition = item.rangeSelectedPosition,
     )
-    binding.tvChangeRecordTypeGoalRange.text = item.rangeItems
+    val rangeText = item.rangeItems
         .getOrNull(item.rangeSelectedPosition)?.text.orEmpty()
+    binding.tvChangeRecordTypeGoalRange.text = rangeText
+    binding.fieldRecordTypeGoalRange.contentDescription = rangeText
+
     binding.spinnerRecordTypeGoalType.setData(
         items = item.typeItems,
         selectedPosition = item.typeSelectedPosition,
     )
-    binding.tvChangeRecordTypeGoalType.text = item.typeItems
+    val typeText = item.typeItems
         .getOrNull(item.typeSelectedPosition)?.text.orEmpty()
+    binding.tvChangeRecordTypeGoalType.text = typeText
+    binding.fieldRecordTypeGoalType.contentDescription = typeText
     val typeSelectable = item.typeItems.size > 1
     binding.fieldRecordTypeGoalType.isEnabled = typeSelectable
     binding.arrowChangeRecordTypeGoalType.isVisible = typeSelectable
@@ -72,10 +77,7 @@ fun createGoalAdapterDelegate(
     binding.rvChangeRecordTypeGoalDays.isVisible = item.daysOfWeek.isNotEmpty()
     holderState.dayOfWeekAdapter?.replace(item.daysOfWeek)
 
-    binding.btnChangeRecordTypeGoalSubtype.isVisible = item.subtypeItems.isNotEmpty()
-    if (item.subtypeItems.isNotEmpty()) {
-        binding.btnChangeRecordTypeGoalSubtype.replace(item.subtypeItems)
-    }
+    binding.btnChangeRecordTypeGoalSubtype.replace(item.subtypeItems)
 
     binding.spinnerRecordTypeGoalRange.setProcessSameItemSelection(false)
     binding.spinnerRecordTypeGoalType.setProcessSameItemSelection(false)
@@ -86,6 +88,7 @@ fun createGoalAdapterDelegate(
     binding.fieldChangeRecordTypeGoalDuration.setOnClick { viewModel.onGoalTimeClick(item.key) }
     binding.btnChangeRecordTypeGoalSubtype.listener = { viewModel.onGoalSubTypeSelected(item.key, it) }
     binding.btnChangeRecordTypeGoalDelete.setOnClick { viewModel.onGoalRemove(item.key) }
+    binding.tvChangeRecordTypeGoalDelete.setOnClick { binding.btnChangeRecordTypeGoalDelete.performClick() }
     binding.containerChangeRecordTypeGoalSummary.setOnClick { viewModel.onGoalToggle(item.key) }
 
     holderState.isBinding = false

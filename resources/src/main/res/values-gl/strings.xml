@@ -207,6 +207,9 @@ Isto permíteche ver canto tempo estás dedicando a actividades produtivas front
     <string name="change_record_type_goal_time_disabled">Desactivado</string>
     <string name="change_record_type_goal_time_hint">Obxectivo</string>
     <string name="change_record_type_limit_time_hint">Límite</string>
+    <string name="change_record_type_goal_target">Valor obxectivo</string>
+    <string name="change_record_type_goal_set_target">Define o valor</string>
+    <string name="change_record_type_goal_not_set">Sen definir</string>
     <string name="change_record_type_additional_hint">Adicional</string>
     <string name="change_record_type_default_duration">Duración predeterminada</string>
     <string name="change_record_type_default_duration_hint">As actividades con duración predeterminada rexístranse inmediatamente ao facer clic.</string>

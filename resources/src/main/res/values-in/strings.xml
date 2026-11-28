@@ -207,6 +207,9 @@ Ini memungkinkan Anda melihat berapa banyak waktu yang dihabiskan untuk aktivita
     <string name="change_record_type_goal_time_disabled">Dinonaktifkan</string>
     <string name="change_record_type_goal_time_hint">Tujuan</string>
     <string name="change_record_type_limit_time_hint">Membatasi</string>
+    <string name="change_record_type_goal_target">Target</string>
+    <string name="change_record_type_goal_set_target">Tetapkan target</string>
+    <string name="change_record_type_goal_not_set">Belum ditetapkan</string>
     <string name="change_record_type_additional_hint">Tambahan</string>
     <string name="change_record_type_default_duration">Durasi bawaan</string>
     <string name="change_record_type_default_duration_hint">Aktivitas dengan durasi default dilacak langsung saat diklik.</string>

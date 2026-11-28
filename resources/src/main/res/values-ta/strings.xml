@@ -207,6 +207,9 @@
     <string name="change_record_type_goal_time_disabled">முடக்கப்பட்டது</string>
     <string name="change_record_type_goal_time_hint">இலக்கு</string>
     <string name="change_record_type_limit_time_hint">வரம்பு</string>
+    <string name="change_record_type_goal_target">இலக்கு மதிப்பு</string>
+    <string name="change_record_type_goal_set_target">இலக்கை அமை</string>
+    <string name="change_record_type_goal_not_set">அமைக்கப்படவில்லை</string>
     <string name="change_record_type_additional_hint">கூடுதல்</string>
     <string name="change_record_type_default_duration">இயல்புநிலை கால அளவு</string>
     <string name="change_record_type_default_duration_hint">இயல்புநிலை கால அளவு கொண்ட செயல்பாடுகள் அழுத்தியவுடன் உடனடியாகக் கண்காணிக்கப்படும்.</string>

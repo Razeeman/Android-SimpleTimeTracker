@@ -207,6 +207,9 @@
     <string name="change_record_type_goal_time_disabled">מושבת</string>
     <string name="change_record_type_goal_time_hint">יעד</string>
     <string name="change_record_type_limit_time_hint">לְהַגבִּיל</string>
+    <string name="change_record_type_goal_target">ערך יעד</string>
+    <string name="change_record_type_goal_set_target">הגדרת יעד</string>
+    <string name="change_record_type_goal_not_set">לא הוגדר</string>
     <string name="change_record_type_additional_hint">נוסף</string>
     <string name="change_record_type_default_duration">משך ברירת מחדל</string>
     <string name="change_record_type_default_duration_hint">מעקב אחר פעילויות עם משך ברירת מחדל מתבצע מיד בלחיצה.</string>
