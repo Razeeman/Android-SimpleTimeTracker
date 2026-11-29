@@ -8,13 +8,10 @@
 
     <androidx.cardview.widget.CardView
         android:id="@+id/containerStatisticsGoalItem"
+        style="@style/RecordTypeCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/black"
-        app:cardCornerRadius="@dimen/record_type_card_corner_radius"
-        app:cardElevation="@dimen/record_type_card_elevation"
-        app:cardPreventCornerOverlap="false"
-        app:cardUseCompatPadding="true">
+        app:cardBackgroundColor="@color/black">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"

@@ -12,5 +12,6 @@ fun createGoalAdapterDelegate(
 ) { binding, item, _ ->
     item as ViewData
     binding.tvChangeRecordTypeGoalSummary.text = item.summary
+    binding.root.setCardBackgroundColor(item.color)
     binding.root.setOnClickWith(item, onClick)
 }

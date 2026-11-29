@@ -2,10 +2,12 @@ package com.example.util.simpletimetracker.feature_change_goals.mapper
 
 import android.graphics.Typeface.BOLD
 import android.text.style.StyleSpan
+import com.example.util.simpletimetracker.core.mapper.ColorMapper
 import com.example.util.simpletimetracker.core.mapper.DayOfWeekViewDataMapper
 import com.example.util.simpletimetracker.core.mapper.GoalViewDataMapper
 import com.example.util.simpletimetracker.core.mapper.TimeMapper
 import com.example.util.simpletimetracker.core.repo.ResourceRepo
+import com.example.util.simpletimetracker.domain.color.model.AppColor
 import com.example.util.simpletimetracker.domain.daysOfWeek.model.DayOfWeek
 import com.example.util.simpletimetracker.domain.extension.orZero
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
@@ -30,6 +32,7 @@ class GoalsViewDataMapper @Inject constructor(
     private val timeMapper: TimeMapper,
     private val dayOfWeekViewDataMapper: DayOfWeekViewDataMapper,
     private val goalViewDataMapper: GoalViewDataMapper,
+    private val colorMapper: ColorMapper,
 ) {
 
     private val goalTypeList: List<GoalEditorViewData.Type> = listOf(
@@ -55,14 +58,20 @@ class GoalsViewDataMapper @Inject constructor(
     fun mapGoalsState(
         goalsState: List<GoalListItem>,
         notificationsHintVisible: Boolean,
+        goalColor: AppColor?,
         firstDayOfWeek: DayOfWeek,
+        isDarkTheme: Boolean,
     ): ChangeRecordTypeGoalsViewData {
+        val cardColor = goalColor
+            ?.let { colorMapper.mapToColorInt(it, isDarkTheme) }
+            ?: colorMapper.toActiveColor(isDarkTheme)
         val viewData = mutableListOf<ViewHolderType>()
         viewData += GoalsHeaderViewData(notificationsHintVisible)
         viewData += goalsState.map { item ->
             ChangeRecordTypeGoalsViewData.GoalViewData(
                 key = item.key,
                 summary = mapSummary(item.goal, firstDayOfWeek),
+                color = cardColor,
             )
         }
         viewData += GoalsFooterViewData

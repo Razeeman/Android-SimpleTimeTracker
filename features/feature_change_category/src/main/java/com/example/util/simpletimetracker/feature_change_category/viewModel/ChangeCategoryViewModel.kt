@@ -61,7 +61,7 @@ class ChangeCategoryViewModel @Inject constructor(
         return@lazy MutableLiveData<CategoryViewData>().let { initial ->
             viewModelScope.launch {
                 initializeData()
-                initial.value = loadCategoryViewData()
+                initial.value = loadCategoryPreviewViewData()
             }
             initial
         }
@@ -329,18 +329,9 @@ class ChangeCategoryViewModel @Inject constructor(
             }
     }
 
-    private suspend fun loadCategoryViewData(): CategoryViewData {
-        val isDarkTheme = prefsInteractor.getDarkMode()
-
-        return Category(
-            name = newName,
-            color = colorSelectionViewModelDelegate.newColor,
-            note = newNote,
-        ).let { categoryViewDataMapper.mapCategory(it, isDarkTheme) }
-    }
-
     private suspend fun loadCategoryPreviewViewData(): CategoryViewData {
         val isDarkTheme = prefsInteractor.getDarkMode()
+        goalsViewModelDelegate.updateGoalColor(colorSelectionViewModelDelegate.newColor)
 
         return Category(
             name = newName,

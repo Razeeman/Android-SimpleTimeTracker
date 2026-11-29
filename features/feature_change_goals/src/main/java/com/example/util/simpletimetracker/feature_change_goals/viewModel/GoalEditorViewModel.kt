@@ -96,7 +96,6 @@ class GoalEditorViewModel @Inject constructor(
         countText = value
     }
 
-    // TODO CHANGE GOAL change summary item background to be more similar to stat item on goals tab
     fun onDurationClick() {
         val current = editorData
         if (current.type !is Type.Duration) return

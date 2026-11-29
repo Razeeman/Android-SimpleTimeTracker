@@ -6,6 +6,7 @@ import com.example.util.simpletimetracker.core.extension.lazySuspend
 import com.example.util.simpletimetracker.core.extension.set
 import com.example.util.simpletimetracker.core.interactor.CheckExactAlarmPermissionInteractor
 import com.example.util.simpletimetracker.core.repo.PermissionRepo
+import com.example.util.simpletimetracker.domain.color.model.AppColor
 import com.example.util.simpletimetracker.domain.daysOfWeek.model.DayOfWeek
 import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
 import com.example.util.simpletimetracker.domain.recordType.extension.value
@@ -38,6 +39,7 @@ class GoalsViewModelDelegateImpl @Inject constructor(
 
     private var newGoalsState: List<GoalListItem> = emptyList()
     private var notificationsHintVisible: Boolean = false
+    private var goalColor: AppColor? = null
 
     // Unsaved goals all have an id of 0, so negative keys uniquely identify them in the UI.
     private var nextNewGoalKey = -1L
@@ -75,6 +77,12 @@ class GoalsViewModelDelegateImpl @Inject constructor(
     override fun onGoalRemove(key: Long) {
         if (newGoalsState.none { it.key == key }) return
         newGoalsState = newGoalsState.filterNot { it.key == key }
+        updateGoalsViewData()
+    }
+
+    override fun updateGoalColor(color: AppColor) {
+        if (goalColor == color) return
+        goalColor = color
         updateGoalsViewData()
     }
 
@@ -162,7 +170,9 @@ class GoalsViewModelDelegateImpl @Inject constructor(
         return goalsViewDataMapper.mapGoalsState(
             goalsState = newGoalsState,
             notificationsHintVisible = notificationsHintVisible,
+            goalColor = goalColor,
             firstDayOfWeek = prefsInteractor.getFirstDayOfWeek(),
+            isDarkTheme = prefsInteractor.getDarkMode(),
         )
     }
 }

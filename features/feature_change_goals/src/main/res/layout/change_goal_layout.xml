@@ -2,21 +2,23 @@
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/containerChangeRecordTypeGoalCard"
-    style="@style/SettingsCard"
+    style="@style/RecordTypeCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/edit_screen_margin_horizontal"
     android:clickable="true"
     android:focusable="true"
-    android:foreground="?selectableItemBackground">
+    android:foreground="?selectableItemBackground"
+    tools:cardBackgroundColor="?appActiveColor">
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvChangeRecordTypeGoalSummary"
         style="@style/InputFieldCardText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="60dp"
-        android:paddingVertical="14dp"
+        android:minHeight="48dp"
+        android:paddingVertical="8dp"
+        android:textColor="?appLightTextColor"
         tools:text="Goal · Day · Mon-Fri · 1h" />
 
 </androidx.cardview.widget.CardView>

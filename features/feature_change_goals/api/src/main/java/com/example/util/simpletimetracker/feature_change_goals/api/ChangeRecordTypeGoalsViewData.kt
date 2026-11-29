@@ -1,5 +1,6 @@
 package com.example.util.simpletimetracker.feature_change_goals.api
 
+import androidx.annotation.ColorInt
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 
 data class ChangeRecordTypeGoalsViewData(
@@ -10,6 +11,7 @@ data class ChangeRecordTypeGoalsViewData(
     data class GoalViewData(
         val key: Long,
         val summary: CharSequence,
+        @ColorInt val color: Int,
     ) : ViewHolderType {
 
         override fun getUniqueId(): Long = key

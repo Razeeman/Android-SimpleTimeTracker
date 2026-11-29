@@ -466,6 +466,7 @@ class ChangeRecordTypeViewModel @Inject constructor(
     private suspend fun loadRecordPreviewViewData(): RecordTypeViewData {
         val isDarkTheme = prefsInteractor.getDarkMode()
         val numberOfCards = prefsInteractor.getNumberOfCards()
+        goalsViewModelDelegate.updateGoalColor(colorSelectionViewModelDelegate.newColor)
 
         return RecordType(
             name = newName,
