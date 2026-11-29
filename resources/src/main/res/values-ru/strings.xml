@@ -209,6 +209,7 @@
     <string name="change_record_type_limit_time_hint">Лимит</string>
     <string name="change_record_type_goal_target">Целевое значение</string>
     <string name="change_record_type_goal_set_target">Задать значение</string>
+    <string name="change_record_type_goal_invalid_target">Введите целевое значение больше нуля.</string>
     <string name="change_record_type_goal_not_set">Не задано</string>
     <string name="change_record_type_additional_hint">Дополнительно</string>
     <string name="change_record_type_default_duration">Продолжительность по умолчанию</string>

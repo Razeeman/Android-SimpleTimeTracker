@@ -1,6 +1,10 @@
 package com.example.util.simpletimetracker
 
 import android.view.View
+import android.widget.TextView
+import androidx.test.espresso.Espresso.closeSoftKeyboard
+import androidx.test.espresso.Espresso.pressBack
+import androidx.test.espresso.ViewInteraction
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.BoundedMatcher
 import androidx.test.espresso.matcher.ViewMatchers.hasSibling
@@ -20,6 +24,7 @@ import com.example.util.simpletimetracker.utils.checkViewIsDisplayed
 import com.example.util.simpletimetracker.utils.checkViewIsNotDisplayed
 import com.example.util.simpletimetracker.utils.clickOnRecyclerItem
 import com.example.util.simpletimetracker.utils.clickOnView
+import com.example.util.simpletimetracker.utils.clickOnViewWithId
 import com.example.util.simpletimetracker.utils.scrollRecyclerToView
 import org.hamcrest.CoreMatchers.allOf
 import org.hamcrest.Matcher
@@ -136,7 +141,7 @@ object GoalsTestUtils {
         scrollRecyclerToView(changeGoalsApiR.id.rvChangeRecordTypeGoals, addButton)
         clickOnRecyclerItem(
             changeGoalsApiR.id.rvChangeRecordTypeGoals,
-            withText(R.string.running_records_add_type),
+            addButton,
         )
 
         if (range !is RecordTypeGoal.Range.Daily) {
@@ -155,19 +160,14 @@ object GoalsTestUtils {
         }
     }
 
-    fun expandGoal(
+    fun editGoal(
         range: RecordTypeGoal.Range,
         type: RecordTypeGoal.Type,
         value: String? = null,
     ) {
         val card = goalCard(range, type, value)
         scrollRecyclerToView(changeGoalsApiR.id.rvChangeRecordTypeGoals, card)
-        clickOnView(
-            allOf(
-                withId(changeGoalsR.id.containerChangeRecordTypeGoalSummary),
-                isDescendantOfA(card),
-            ),
-        )
+        clickOnView(card)
     }
 
     fun goalCard(
@@ -175,49 +175,41 @@ object GoalsTestUtils {
         type: RecordTypeGoal.Type,
         value: String? = null,
     ): Matcher<View> {
-        val typeStringResId = when (type) {
-            is RecordTypeGoal.Type.Duration -> R.string.change_record_type_goal_duration
-            is RecordTypeGoal.Type.Count -> R.string.change_record_type_goal_count
+        val summary = object : BoundedMatcher<View, TextView>(TextView::class.java) {
+            override fun describeTo(description: Description) {
+                description.appendText("a goal summary for $range and $type")
+            }
+
+            override fun matchesSafely(view: TextView): Boolean {
+                val parts = view.text.toString().split(" · ")
+                if (parts.getOrNull(1) != view.context.getString(getRangeStringResId(range))) return false
+                val target = parts.last()
+                val count = target.substringBefore(' ').toLongOrNull()
+                val isCount = count != null && target == "$count " + view.resources.getQuantityString(
+                    R.plurals.statistics_detail_times_tracked,
+                    count.toInt(),
+                )
+                return isCount == (type is RecordTypeGoal.Type.Count) && (value == null || target == value)
+            }
         }
-        val card = allOf(
+
+        return allOf(
             withId(changeGoalsR.id.containerChangeRecordTypeGoalCard),
-            hasDescendant(
-                allOf(
-                    withId(changeGoalsR.id.tvChangeRecordTypeGoalRange),
-                    withText(getRangeStringResId(range)),
-                ),
-            ),
-            hasDescendant(
-                allOf(
-                    withId(changeGoalsR.id.tvChangeRecordTypeGoalType),
-                    withText(typeStringResId),
-                ),
-            ),
+            hasDescendant(allOf(withId(changeGoalsR.id.tvChangeRecordTypeGoalSummary), summary)),
         )
-        return if (value == null) {
-            card
-        } else {
-            allOf(
-                card,
-                hasDescendant(
-                    allOf(
-                        withId(changeGoalsR.id.tvChangeRecordTypeGoalSummary),
-                        withSubstring(value),
-                    ),
-                ),
-            )
-        }
     }
 
-    fun goalField(
-        range: RecordTypeGoal.Range,
-        type: RecordTypeGoal.Type,
-        fieldId: Int,
-    ): Matcher<View> {
-        return allOf(
-            withId(fieldId),
-            isDescendantOfA(goalCard(range, type)),
-        )
+    fun saveGoal(): ViewInteraction {
+        return clickOnViewWithId(changeGoalsR.id.btnGoalEditorSave)
+    }
+
+    fun dismissGoalEditor() {
+        closeSoftKeyboard()
+        pressBack()
+    }
+
+    fun deleteGoal(): ViewInteraction {
+        return clickOnViewWithId(changeGoalsR.id.btnChangeRecordTypeGoalDelete)
     }
 
     fun visibleGoalField(fieldId: Int): Matcher<View> {

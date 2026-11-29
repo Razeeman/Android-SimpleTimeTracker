@@ -209,6 +209,7 @@ Så kan du se, hvor meget tid du samlet bruger på produktive og mindre produkti
     <string name="change_record_type_limit_time_hint">Grænse</string>
     <string name="change_record_type_goal_target">Målværdi</string>
     <string name="change_record_type_goal_set_target">Angiv værdi</string>
+    <string name="change_record_type_goal_invalid_target">Angiv en målværdi, der er større end nul.</string>
     <string name="change_record_type_goal_not_set">Ikke angivet</string>
     <string name="change_record_type_additional_hint">Yderligere</string>
     <string name="change_record_type_default_duration">Standardvarighed</string>

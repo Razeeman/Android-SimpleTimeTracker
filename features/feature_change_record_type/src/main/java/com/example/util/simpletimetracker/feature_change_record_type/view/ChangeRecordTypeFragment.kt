@@ -40,6 +40,8 @@ import com.example.util.simpletimetracker.feature_base_adapter.hintBig.createHin
 import com.example.util.simpletimetracker.feature_base_adapter.info.createInfoAdapterDelegate
 import com.example.util.simpletimetracker.feature_base_adapter.recordType.RecordTypeViewData
 import com.example.util.simpletimetracker.feature_change_goals.api.ChangeRecordTypeGoalsViewData
+import com.example.util.simpletimetracker.feature_change_goals.api.GoalEditorData
+import com.example.util.simpletimetracker.feature_change_goals.api.GoalEditorDialogListener
 import com.example.util.simpletimetracker.feature_change_goals.api.viewDelegate.GoalsViewDelegateProvider
 import com.example.util.simpletimetracker.feature_change_record_type.R
 import com.example.util.simpletimetracker.feature_change_record_type.adapter.createChangeRecordTypeGradientControlsAdapterDelegate
@@ -83,7 +85,8 @@ class ChangeRecordTypeFragment :
     DurationDialogListener,
     EmojiSelectionDialogListener,
     ColorSelectionDialogListener,
-    StandardDialogListener {
+    StandardDialogListener,
+    GoalEditorDialogListener {
 
     override val inflater: (LayoutInflater, ViewGroup?, Boolean) -> Binding =
         Binding::inflate
@@ -265,12 +268,16 @@ class ChangeRecordTypeFragment :
         super.onDestroy()
     }
 
+    override fun onGoalApplied(key: Long?, goal: GoalEditorData) {
+        viewModel.onGoalApply(key, goal, binding.btnChangeRecordTypeSave)
+    }
+
+    override fun onGoalDeleted(key: Long) {
+        viewModel.onGoalRemove(key)
+    }
+
     override fun onDurationSet(durationSeconds: Long, tag: String?) {
-        viewModel.onDurationSet(
-            tag = tag,
-            duration = durationSeconds,
-            anchor = binding.btnChangeRecordTypeSave,
-        )
+        viewModel.onDurationSet(tag, durationSeconds)
     }
 
     override fun onDisable(tag: String?) {

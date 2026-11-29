@@ -209,6 +209,7 @@ Lokhu kukuvumela ukuthi ubone isikhathi osichitha emisebenzini esebenzayo nezing
     <string name="change_record_type_limit_time_hint">Umkhawulo</string>
     <string name="change_record_type_goal_target">Inani elihlosiwe</string>
     <string name="change_record_type_goal_set_target">Setha inani</string>
+    <string name="change_record_type_goal_invalid_target">Faka inani elihlosiwe elikhulu kunoziro.</string>
     <string name="change_record_type_goal_not_set">Alikasethwa</string>
     <string name="change_record_type_additional_hint">Okungeziwe</string>
     <string name="change_record_type_default_duration">Ubude besikhathi obuzenzakalelayo</string>

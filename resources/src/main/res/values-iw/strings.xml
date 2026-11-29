@@ -209,6 +209,7 @@
     <string name="change_record_type_limit_time_hint">לְהַגבִּיל</string>
     <string name="change_record_type_goal_target">ערך יעד</string>
     <string name="change_record_type_goal_set_target">הגדרת יעד</string>
+    <string name="change_record_type_goal_invalid_target">יש להזין ערך יעד גדול מאפס.</string>
     <string name="change_record_type_goal_not_set">לא הוגדר</string>
     <string name="change_record_type_additional_hint">נוסף</string>
     <string name="change_record_type_default_duration">משך ברירת מחדל</string>

@@ -209,6 +209,7 @@ Pozwala to zobaczyć, ile czasu spędzasz na produktywnych i nieproduktywnych ak
     <string name="change_record_type_limit_time_hint">Limit</string>
     <string name="change_record_type_goal_target">Wartość docelowa</string>
     <string name="change_record_type_goal_set_target">Ustaw wartość</string>
+    <string name="change_record_type_goal_invalid_target">Wprowadź wartość docelową większą od zera.</string>
     <string name="change_record_type_goal_not_set">Nie ustawiono</string>
     <string name="change_record_type_additional_hint">Dodatkowy</string>
     <string name="change_record_type_default_duration">Domyślny czas trwania</string>

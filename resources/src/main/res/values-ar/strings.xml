@@ -209,6 +209,7 @@
     <string name="change_record_type_limit_time_hint">حد</string>
     <string name="change_record_type_goal_target">القيمة المستهدفة</string>
     <string name="change_record_type_goal_set_target">تعيين القيمة</string>
+    <string name="change_record_type_goal_invalid_target">أدخل قيمة مستهدفة أكبر من الصفر.</string>
     <string name="change_record_type_goal_not_set">غير محددة</string>
     <string name="change_record_type_additional_hint">إضافي</string>
     <string name="change_record_type_default_duration">المدة الافتراضية</string>

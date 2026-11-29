@@ -171,6 +171,7 @@ class ChangeRecordTypeTest : BaseUiTest() {
         clickOnViewWithId(dialogsR.id.tvNumberKeyboard0)
         clickOnViewWithText(coreR.string.duration_dialog_save)
         tryAction { checkViewIsDisplayed(withText("10$minuteString")) }
+        GoalsTestUtils.saveGoal()
         openGoals()
 
         clickOnViewWithText(coreR.string.change_record_type_save)

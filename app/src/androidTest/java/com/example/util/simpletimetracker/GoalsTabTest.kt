@@ -2,10 +2,12 @@ package com.example.util.simpletimetracker
 
 import android.view.View
 import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.Espresso.pressBack
+import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.replaceText
 import androidx.test.espresso.contrib.PickerActions.setDate
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
-import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.withClassName
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withSubstring
@@ -156,7 +158,7 @@ class GoalsTabTest : BaseUiTest() {
             clickOnViewWithText(coreR.string.change_record_type_goal_time_hint)
             goalsToAdd.forEach { goal ->
                 checkGoal(goal)
-                NavUtils.disableGoalOnActivity(goal)
+                NavUtils.deleteGoalOnActivity(goal)
             }
             clickOnViewWithText(coreR.string.change_record_type_save)
         }
@@ -673,10 +675,20 @@ class GoalsTabTest : BaseUiTest() {
         // Both goals survive saving and reopening, despite sharing a range and type.
         openGoals()
         checkGoals(firstGoal.value, secondGoal.value)
-        GoalsTestUtils.expandGoal(firstGoal.range, firstGoal.type, timeMapper.formatDuration(firstGoal.value))
-        clickOnView(GoalsTestUtils.visibleGoalField(changeGoalsR.id.fieldChangeRecordTypeGoalDuration))
-        // Clear the existing duration before entering 00:15:00.
+        GoalsTestUtils.editGoal(firstGoal.range, firstGoal.type, timeMapper.formatDuration(firstGoal.value))
+        val durationField = GoalsTestUtils.visibleGoalField(changeGoalsR.id.fieldChangeRecordTypeGoalDuration)
+        clickOnView(durationField)
         longClickOnViewWithId(dialogsR.id.btnNumberKeyboardDelete)
+        clickOnViewWithText(coreR.string.duration_dialog_save)
+        GoalsTestUtils.saveGoal()
+        checkViewIsDisplayed(
+            allOf(
+                withText(coreR.string.change_record_type_goal_invalid_target),
+                withId(com.google.android.material.R.id.snackbar_text),
+            ),
+        ).perform(click())
+
+        clickOnView(durationField)
         listOf(
             dialogsR.id.tvNumberKeyboard0,
             dialogsR.id.tvNumberKeyboard0,
@@ -686,25 +698,62 @@ class GoalsTabTest : BaseUiTest() {
             dialogsR.id.tvNumberKeyboard0,
         ).forEach(::clickOnViewWithId)
         clickOnViewWithText(coreR.string.duration_dialog_save)
+        GoalsTestUtils.saveGoal()
         clickOnViewWithText(coreR.string.change_record_type_save)
 
         // Editing the first target leaves the second target intact.
         openGoals()
         checkGoals(editedDuration, secondGoal.value)
         checkViewDoesNotExist(card(firstGoal.value))
-        GoalsTestUtils.expandGoal(firstGoal.range, firstGoal.type, timeMapper.formatDuration(editedDuration))
-        clickOnView(
-            allOf(
-                withId(changeGoalsR.id.btnChangeRecordTypeGoalDelete),
-                isDescendantOfA(card(editedDuration)),
-            ),
-        )
+        GoalsTestUtils.editGoal(firstGoal.range, firstGoal.type, timeMapper.formatDuration(editedDuration))
+        GoalsTestUtils.deleteGoal()
         clickOnViewWithText(coreR.string.change_record_type_save)
 
         // Deleting the edited goal preserves the other goal after reopening.
         openGoals()
         checkGoals(secondGoal.value)
         checkViewDoesNotExist(card(editedDuration))
+    }
+
+    @Test
+    fun countGoalDraftSurvivesRotationAndRequiresParentSave() {
+        val name = "Count goal activity"
+        val goal = getDailyCountGoal(5)
+        val countField = GoalsTestUtils.visibleGoalField(changeGoalsR.id.etChangeRecordTypeGoalCountValue)
+
+        fun openGoals() {
+            tryAction { longClickOnView(withText(name)) }
+            onView(withId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)).perform(nestedScrollTo())
+            clickOnViewWithId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)
+        }
+
+        testUtils.addActivity(name = name, goals = listOf(goal))
+        openGoals()
+        GoalsTestUtils.editGoal(goal.range, goal.type)
+        onView(countField).perform(click(), replaceText("7"))
+
+        activityScenarioRule.scenario.recreate()
+        checkViewIsDisplayed(allOf(countField, withText("7")))
+        GoalsTestUtils.dismissGoalEditor()
+
+        GoalsTestUtils.editGoal(goal.range, goal.type)
+        checkViewIsDisplayed(allOf(countField, withText("5")))
+        onView(countField).perform(click(), replaceText("0"))
+        GoalsTestUtils.saveGoal()
+        checkViewIsDisplayed(
+            allOf(
+                withText(coreR.string.change_record_type_goal_invalid_target),
+                withId(com.google.android.material.R.id.snackbar_text),
+            ),
+        ).perform(click())
+        onView(countField).perform(click(), replaceText("9"))
+        GoalsTestUtils.saveGoal()
+
+        pressBack()
+        pressBack()
+        openGoals()
+        GoalsTestUtils.editGoal(goal.range, goal.type)
+        checkViewIsDisplayed(allOf(countField, withText("5")))
     }
 
     private fun scrollTo(

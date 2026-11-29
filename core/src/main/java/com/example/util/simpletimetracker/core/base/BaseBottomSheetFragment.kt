@@ -6,14 +6,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.lifecycleScope
 import androidx.viewbinding.ViewBinding
 import com.example.util.simpletimetracker.core.R
-import com.example.util.simpletimetracker.core.utils.applyNavBarInsets
 import com.example.util.simpletimetracker.core.utils.doOnApplyWindowInsetsListener
+import com.example.util.simpletimetracker.core.utils.getNavBarInsetsBottom
 import com.example.util.simpletimetracker.core.utils.getStatusBarInsetsTop
 import com.example.util.simpletimetracker.navigation.Router
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -65,11 +66,11 @@ abstract class BaseBottomSheetFragment<T : ViewBinding> : BottomSheetDialogFragm
 
     override fun onResume() {
         super.onResume()
-        router.bindDialog(dialog)
+        dialog?.let(router::bindDialog)
     }
 
     override fun onPause() {
-        router.unbindDialog()
+        dialog?.let(router::unbindDialog)
         super.onPause()
     }
 
@@ -100,8 +101,14 @@ abstract class BaseBottomSheetFragment<T : ViewBinding> : BottomSheetDialogFragm
         observe(viewLifecycleOwner) { onChanged(it) }
     }
 
+    protected open fun getBottomInset(insets: WindowInsetsCompat): Int {
+        return insets.getNavBarInsetsBottom()
+    }
+
     private fun initInsets() {
-        _binding?.root?.applyNavBarInsets()
+        _binding?.root?.doOnApplyWindowInsetsListener { insets ->
+            updatePadding(bottom = getBottomInset(insets))
+        }
     }
 
     private fun getCustomDialog(): Dialog {

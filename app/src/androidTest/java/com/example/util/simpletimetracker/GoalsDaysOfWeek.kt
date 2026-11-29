@@ -1,11 +1,8 @@
 package com.example.util.simpletimetracker
 
-import android.view.View
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
-import androidx.test.espresso.ViewInteraction
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
-import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -22,7 +19,6 @@ import com.example.util.simpletimetracker.utils.BaseUiTest
 import com.example.util.simpletimetracker.utils.NavUtils
 import com.example.util.simpletimetracker.utils.checkViewDoesNotExist
 import com.example.util.simpletimetracker.utils.checkViewIsDisplayed
-import com.example.util.simpletimetracker.utils.checkViewIsNotDisplayed
 import com.example.util.simpletimetracker.utils.clickOnPrevDate
 import com.example.util.simpletimetracker.utils.clickOnView
 import com.example.util.simpletimetracker.utils.clickOnViewWithId
@@ -34,7 +30,6 @@ import com.example.util.simpletimetracker.utils.tryAction
 import com.example.util.simpletimetracker.utils.withCardColor
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.hamcrest.CoreMatchers.allOf
-import org.hamcrest.Matcher
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.Calendar
@@ -49,21 +44,6 @@ class GoalsDaysOfWeek : BaseUiTest() {
 
     @Test
     fun daysVisibility() {
-        fun checkString(
-            range: RecordTypeGoal.Range,
-            textMatcher: Matcher<View>,
-            visibilityMatcher: (Matcher<View>) -> ViewInteraction,
-        ) {
-            visibilityMatcher(
-                allOf(
-                    textMatcher,
-                    isDescendantOfA(
-                        GoalsTestUtils.goalCard(range, RecordTypeGoal.Type.Duration(1)),
-                    ),
-                ),
-            )
-        }
-
         val name = "Test"
 
         // Add data
@@ -83,53 +63,26 @@ class GoalsDaysOfWeek : BaseUiTest() {
         onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
         clickOnViewWithText(R.string.change_record_type_goal_time_hint)
 
-        GoalsTestUtils.expandGoal(RecordTypeGoal.Range.Session, RecordTypeGoal.Type.Duration(1))
-        checkString(
+        listOf(
             RecordTypeGoal.Range.Session,
-            withText("1$secondString"),
-            ::checkViewIsDisplayed,
-        )
-        checkString(
-            RecordTypeGoal.Range.Session,
-            withText(R.string.day_of_week_sunday),
-            ::checkViewDoesNotExist,
-        )
-
-        GoalsTestUtils.expandGoal(RecordTypeGoal.Range.Daily, RecordTypeGoal.Type.Duration(1))
-        checkString(
             RecordTypeGoal.Range.Daily,
-            withText("1$secondString"),
-            ::checkViewIsDisplayed,
-        )
-        checkString(
-            RecordTypeGoal.Range.Daily,
-            withText(R.string.day_of_week_sunday),
-            ::checkViewIsDisplayed,
-        )
-
-        GoalsTestUtils.expandGoal(RecordTypeGoal.Range.Weekly, RecordTypeGoal.Type.Duration(1))
-        checkString(
             RecordTypeGoal.Range.Weekly,
-            withText("1$secondString"),
-            ::checkViewIsDisplayed,
-        )
-        checkString(
-            RecordTypeGoal.Range.Weekly,
-            withText(R.string.day_of_week_sunday),
-            ::checkViewDoesNotExist,
-        )
-
-        GoalsTestUtils.expandGoal(RecordTypeGoal.Range.Monthly, RecordTypeGoal.Type.Duration(1))
-        checkString(
             RecordTypeGoal.Range.Monthly,
-            withText("1$secondString"),
-            ::checkViewIsDisplayed,
-        )
-        checkString(
-            RecordTypeGoal.Range.Monthly,
-            withText(R.string.day_of_week_sunday),
-            ::checkViewDoesNotExist,
-        )
+        ).forEach { range ->
+            GoalsTestUtils.editGoal(range, RecordTypeGoal.Type.Duration(1))
+            checkViewIsDisplayed(
+                allOf(
+                    withId(changeGoalsR.id.tvChangeRecordTypeGoalDurationValue),
+                    withText("1$secondString"),
+                ),
+            )
+            if (range == RecordTypeGoal.Range.Daily) {
+                checkViewIsDisplayed(withText(R.string.day_of_week_sunday))
+            } else {
+                checkViewDoesNotExist(withText(R.string.day_of_week_sunday))
+            }
+            GoalsTestUtils.dismissGoalEditor()
+        }
     }
 
     @Test
@@ -154,16 +107,6 @@ class GoalsDaysOfWeek : BaseUiTest() {
 
         checkViewIsDisplayed(withText("1$secondString"))
         daysResIdList.forEach { checkTypeDay(stringResId = it, colorResId = R.color.colorActive) }
-
-        // Disable goal
-        clickOnView(GoalsTestUtils.visibleGoalField(changeGoalsR.id.fieldChangeRecordTypeGoalDuration))
-        clickOnViewWithText(R.string.duration_dialog_disable)
-        checkViewIsNotDisplayed(withId(changeGoalsR.id.rvChangeRecordTypeGoalDays))
-
-        // Change days
-        clickOnView(GoalsTestUtils.visibleGoalField(changeGoalsR.id.fieldChangeRecordTypeGoalDuration))
-        clickOnViewWithId(dialogsR.id.tvNumberKeyboard1)
-        clickOnViewWithText(R.string.duration_dialog_save)
 
         daysResIdList.forEach {
             clickOnView(withText(it))
@@ -204,17 +147,18 @@ class GoalsDaysOfWeek : BaseUiTest() {
         tryAction { longClickOnView(withText(name1)) }
         onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
         clickOnViewWithText(R.string.change_record_type_goal_time_hint)
-        GoalsTestUtils.expandGoal(RecordTypeGoal.Range.Daily, RecordTypeGoal.Type.Duration(1))
+        GoalsTestUtils.editGoal(RecordTypeGoal.Range.Daily, RecordTypeGoal.Type.Duration(1))
         clickOnView(withText(R.string.day_of_week_monday))
         clickOnView(withText(R.string.day_of_week_wednesday))
         clickOnView(withText(R.string.day_of_week_friday))
+        GoalsTestUtils.saveGoal()
         clickOnViewWithText(R.string.change_record_type_save)
 
         // Days are saved
         tryAction { longClickOnView(withText(name1)) }
         onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
         clickOnViewWithText(R.string.change_record_type_goal_time_hint)
-        GoalsTestUtils.expandGoal(RecordTypeGoal.Range.Daily, RecordTypeGoal.Type.Duration(1))
+        GoalsTestUtils.editGoal(RecordTypeGoal.Range.Daily, RecordTypeGoal.Type.Duration(1))
         checkTypeDay(stringResId = R.string.day_of_week_sunday, colorResId = R.color.colorActive)
         checkTypeDay(stringResId = R.string.day_of_week_monday, colorResId = R.color.colorInactive)
         checkTypeDay(stringResId = R.string.day_of_week_tuesday, colorResId = R.color.colorActive)
@@ -222,14 +166,45 @@ class GoalsDaysOfWeek : BaseUiTest() {
         checkTypeDay(stringResId = R.string.day_of_week_thursday, colorResId = R.color.colorActive)
         checkTypeDay(stringResId = R.string.day_of_week_friday, colorResId = R.color.colorInactive)
         checkTypeDay(stringResId = R.string.day_of_week_saturday, colorResId = R.color.colorActive)
+        GoalsTestUtils.dismissGoalEditor()
         pressBack()
         pressBack()
 
         tryAction { longClickOnView(withText(name2)) }
         onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
         clickOnViewWithText(R.string.change_record_type_goal_time_hint)
-        GoalsTestUtils.expandGoal(RecordTypeGoal.Range.Daily, RecordTypeGoal.Type.Duration(1))
+        GoalsTestUtils.editGoal(RecordTypeGoal.Range.Daily, RecordTypeGoal.Type.Duration(1))
         daysResIdList.forEach { checkTypeDay(stringResId = it, colorResId = R.color.colorActive) }
+    }
+
+    @Test
+    fun goalWithNoDaysCanBeSavedAndDeleted() {
+        val name = "Goal without weekdays"
+        val goal = GoalsTestUtils.getDailyDurationGoal(1)
+
+        fun openGoals() {
+            tryAction { longClickOnView(withText(name)) }
+            onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
+            clickOnViewWithText(R.string.change_record_type_goal_time_hint)
+        }
+
+        testUtils.addActivity(name = name, goals = listOf(goal))
+        openGoals()
+        GoalsTestUtils.editGoal(goal.range, goal.type)
+        daysResIdList.forEach { clickOnViewWithText(it) }
+        GoalsTestUtils.saveGoal()
+        checkViewDoesNotExist(withId(changeGoalsR.id.btnGoalEditorSave))
+        clickOnViewWithText(R.string.change_record_type_save)
+
+        openGoals()
+        GoalsTestUtils.editGoal(goal.range, goal.type)
+        daysResIdList.forEach { checkTypeDay(stringResId = it, colorResId = R.color.colorInactive) }
+        GoalsTestUtils.deleteGoal()
+        checkViewDoesNotExist(withId(changeGoalsR.id.btnGoalEditorSave))
+        clickOnViewWithText(R.string.change_record_type_save)
+
+        openGoals()
+        checkViewDoesNotExist(GoalsTestUtils.goalCard(goal.range, goal.type))
     }
 
     @Test

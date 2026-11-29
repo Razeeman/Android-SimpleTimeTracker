@@ -20,6 +20,7 @@ import com.example.util.simpletimetracker.navigation.params.screen.RangeLengthPa
 import com.example.util.simpletimetracker.navigation.params.screen.RangeParams
 import com.example.util.simpletimetracker.navigation.params.screen.RecordTagParam
 import com.example.util.simpletimetracker.navigation.params.screen.RecordTagSelectionParams
+import com.example.util.simpletimetracker.navigation.params.screen.RecordTypeGoalParams
 import com.example.util.simpletimetracker.navigation.params.screen.RecordTypeIconParams
 import com.example.util.simpletimetracker.navigation.params.screen.RecordsFilterParam
 
@@ -75,7 +76,7 @@ fun ChangeRunningRecordParams.Preview.GoalTimeParams.toViewData(): GoalTimeViewD
 fun GoalTimeViewData.toParams(): ChangeRunningRecordParams.Preview.GoalTimeParams {
     return ChangeRunningRecordParams.Preview.GoalTimeParams(
         text = this.text,
-        state = this.state?.toParams(),
+        state = this.state?.toPreviewParams(),
     )
 }
 
@@ -86,7 +87,7 @@ fun ChangeRunningRecordParams.Preview.GoalSubtypeParams.toViewData(): RecordType
     }
 }
 
-fun RecordTypeGoal.Subtype.toParams(): ChangeRunningRecordParams.Preview.GoalSubtypeParams {
+private fun RecordTypeGoal.Subtype.toPreviewParams(): ChangeRunningRecordParams.Preview.GoalSubtypeParams {
     return when (this) {
         is RecordTypeGoal.Subtype.Goal -> ChangeRunningRecordParams.Preview.GoalSubtypeParams.Goal
         is RecordTypeGoal.Subtype.Limit -> ChangeRunningRecordParams.Preview.GoalSubtypeParams.Limit
@@ -296,6 +297,56 @@ fun RangeLength.toParams(): RangeLengthParams {
         is RangeLength.Last -> RangeLengthParams.Last(
             days = days,
         )
+    }
+}
+
+fun RecordTypeGoalParams.Range.toModel(): RecordTypeGoal.Range {
+    return when (this) {
+        RecordTypeGoalParams.Range.Session -> RecordTypeGoal.Range.Session
+        RecordTypeGoalParams.Range.Daily -> RecordTypeGoal.Range.Daily
+        RecordTypeGoalParams.Range.Weekly -> RecordTypeGoal.Range.Weekly
+        RecordTypeGoalParams.Range.Monthly -> RecordTypeGoal.Range.Monthly
+        RecordTypeGoalParams.Range.Yearly -> RecordTypeGoal.Range.Yearly
+        RecordTypeGoalParams.Range.Overall -> RecordTypeGoal.Range.Overall
+    }
+}
+
+fun RecordTypeGoal.Range.toParams(): RecordTypeGoalParams.Range {
+    return when (this) {
+        RecordTypeGoal.Range.Session -> RecordTypeGoalParams.Range.Session
+        RecordTypeGoal.Range.Daily -> RecordTypeGoalParams.Range.Daily
+        RecordTypeGoal.Range.Weekly -> RecordTypeGoalParams.Range.Weekly
+        RecordTypeGoal.Range.Monthly -> RecordTypeGoalParams.Range.Monthly
+        RecordTypeGoal.Range.Yearly -> RecordTypeGoalParams.Range.Yearly
+        RecordTypeGoal.Range.Overall -> RecordTypeGoalParams.Range.Overall
+    }
+}
+
+fun RecordTypeGoalParams.Type.toModel(): RecordTypeGoal.Type {
+    return when (this) {
+        is RecordTypeGoalParams.Type.Duration -> RecordTypeGoal.Type.Duration(value)
+        is RecordTypeGoalParams.Type.Count -> RecordTypeGoal.Type.Count(value)
+    }
+}
+
+fun RecordTypeGoal.Type.toParams(): RecordTypeGoalParams.Type {
+    return when (this) {
+        is RecordTypeGoal.Type.Duration -> RecordTypeGoalParams.Type.Duration(value)
+        is RecordTypeGoal.Type.Count -> RecordTypeGoalParams.Type.Count(value)
+    }
+}
+
+fun RecordTypeGoalParams.Subtype.toModel(): RecordTypeGoal.Subtype {
+    return when (this) {
+        RecordTypeGoalParams.Subtype.Goal -> RecordTypeGoal.Subtype.Goal
+        RecordTypeGoalParams.Subtype.Limit -> RecordTypeGoal.Subtype.Limit
+    }
+}
+
+fun RecordTypeGoal.Subtype.toParams(): RecordTypeGoalParams.Subtype {
+    return when (this) {
+        RecordTypeGoal.Subtype.Goal -> RecordTypeGoalParams.Subtype.Goal
+        RecordTypeGoal.Subtype.Limit -> RecordTypeGoalParams.Subtype.Limit
     }
 }
 

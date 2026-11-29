@@ -209,6 +209,7 @@ This allows you to see how much time you\'re spending on productive versus unpro
     <string name="change_record_type_limit_time_hint">Limit</string>
     <string name="change_record_type_goal_target">Target</string>
     <string name="change_record_type_goal_set_target">Set target</string>
+    <string name="change_record_type_goal_invalid_target">Enter a target greater than zero.</string>
     <string name="change_record_type_goal_not_set">Not set</string>
     <string name="change_record_type_additional_hint">Additional</string>
     <string name="change_record_type_default_duration">Default duration</string>

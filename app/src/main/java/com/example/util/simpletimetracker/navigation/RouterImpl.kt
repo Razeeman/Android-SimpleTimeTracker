@@ -31,7 +31,7 @@ class RouterImpl @Inject constructor(
 
     private var navController: NavController? = null
     private var activity: Activity? = null
-    private var dialog: Dialog? = null
+    private val dialogs = linkedSetOf<Dialog>()
 
     override fun onCreate(activity: ComponentActivity) {
         actionResolver.registerResultListeners(activity)
@@ -42,12 +42,12 @@ class RouterImpl @Inject constructor(
         this.activity = activity
     }
 
-    override fun bindDialog(dialog: Dialog?) {
-        this.dialog = dialog
+    override fun bindDialog(dialog: Dialog) {
+        dialogs.add(dialog)
     }
 
-    override fun unbindDialog() {
-        this.dialog = null
+    override fun unbindDialog(dialog: Dialog) {
+        dialogs.remove(dialog)
     }
 
     override fun navigate(data: ScreenParams, sharedElements: Map<Any, String>?) {
@@ -64,6 +64,7 @@ class RouterImpl @Inject constructor(
     }
 
     override fun show(data: NotificationParams, anchor: Any?) {
+        val dialog = dialogs.lastOrNull { it.isShowing }
         notificationResolver.show(activity, dialog, data, anchor)
     }
 

@@ -209,6 +209,7 @@ Ini memungkinkan Anda melihat berapa banyak waktu yang dihabiskan untuk aktivita
     <string name="change_record_type_limit_time_hint">Membatasi</string>
     <string name="change_record_type_goal_target">Target</string>
     <string name="change_record_type_goal_set_target">Tetapkan target</string>
+    <string name="change_record_type_goal_invalid_target">Masukkan nilai target yang lebih besar dari nol.</string>
     <string name="change_record_type_goal_not_set">Belum ditetapkan</string>
     <string name="change_record_type_additional_hint">Tambahan</string>
     <string name="change_record_type_default_duration">Durasi bawaan</string>

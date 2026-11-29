@@ -204,6 +204,7 @@ class AddRecordTagTest : BaseUiTest() {
         clickOnViewWithId(dialogsR.id.tvNumberKeyboard0)
         clickOnViewWithText(coreR.string.duration_dialog_save)
         checkViewIsDisplayed(withText("10$minuteString"))
+        GoalsTestUtils.saveGoal()
         openGoals()
 
         // Adding note
@@ -228,13 +229,14 @@ class AddRecordTagTest : BaseUiTest() {
         // Check goals saved
         Thread.sleep(1000)
         openGoals()
-        GoalsTestUtils.expandGoal(RecordTypeGoal.Range.Session, RecordTypeGoal.Type.Duration(1))
+        GoalsTestUtils.editGoal(RecordTypeGoal.Range.Session, RecordTypeGoal.Type.Duration(1))
         checkViewIsDisplayed(
             allOf(
                 GoalsTestUtils.visibleGoalField(changeGoalsR.id.tvChangeRecordTypeGoalDurationValue),
                 withText("10$minuteString"),
             ),
         )
+        GoalsTestUtils.dismissGoalEditor()
         openGoals()
     }
 

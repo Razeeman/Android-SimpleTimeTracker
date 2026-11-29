@@ -17,7 +17,6 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.util.simpletimetracker.core.base.BaseFragment
 import com.example.util.simpletimetracker.feature_dialogs.api.ColorSelectionDialogListener
-import com.example.util.simpletimetracker.feature_dialogs.api.DurationDialogListener
 import com.example.util.simpletimetracker.feature_dialogs.api.EmojiSelectionDialogListener
 import com.example.util.simpletimetracker.feature_dialogs.api.StandardDialogListener
 import com.example.util.simpletimetracker.feature_dialogs.api.TypesSelectionDialogListener
@@ -48,6 +47,8 @@ import com.example.util.simpletimetracker.feature_base_adapter.hintBig.createHin
 import com.example.util.simpletimetracker.feature_base_adapter.info.createInfoAdapterDelegate
 import com.example.util.simpletimetracker.feature_base_adapter.recordType.createRecordTypeAdapterDelegate
 import com.example.util.simpletimetracker.feature_change_goals.api.ChangeRecordTypeGoalsViewData
+import com.example.util.simpletimetracker.feature_change_goals.api.GoalEditorData
+import com.example.util.simpletimetracker.feature_change_goals.api.GoalEditorDialogListener
 import com.example.util.simpletimetracker.feature_change_goals.api.viewDelegate.GoalsViewDelegateProvider
 import com.example.util.simpletimetracker.feature_change_record_tag.R
 import com.example.util.simpletimetracker.feature_change_record_tag.viewData.ChangeRecordTagChooserState.Closed
@@ -86,7 +87,7 @@ class ChangeRecordTagFragment :
     ColorSelectionDialogListener,
     TypesSelectionDialogListener,
     StandardDialogListener,
-    DurationDialogListener {
+    GoalEditorDialogListener {
 
     override val inflater: (LayoutInflater, ViewGroup?, Boolean) -> Binding =
         Binding::inflate
@@ -296,16 +297,12 @@ class ChangeRecordTagFragment :
         viewModel.onCustomColorSelected(tag = tag, colorInt = colorInt)
     }
 
-    override fun onDurationSet(durationSeconds: Long, tag: String?) {
-        viewModel.onGoalDurationSet(
-            tag = tag,
-            duration = durationSeconds,
-            anchor = binding.btnChangeRecordTagSave,
-        )
+    override fun onGoalApplied(key: Long?, goal: GoalEditorData) {
+        viewModel.onGoalApply(key, goal, binding.btnChangeRecordTagSave)
     }
 
-    override fun onDisable(tag: String?) {
-        viewModel.onGoalDurationDisabled(tag)
+    override fun onGoalDeleted(key: Long) {
+        viewModel.onGoalRemove(key)
     }
 
     override fun onDataSelected(

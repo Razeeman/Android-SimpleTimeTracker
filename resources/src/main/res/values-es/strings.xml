@@ -209,6 +209,7 @@ Esto te permite ver cuánto tiempo estás dedicando a actividades productivas fr
     <string name="change_record_type_limit_time_hint">Límite</string>
     <string name="change_record_type_goal_target">Valor objetivo</string>
     <string name="change_record_type_goal_set_target">Fijar valor</string>
+    <string name="change_record_type_goal_invalid_target">Introduce un valor objetivo mayor que cero.</string>
     <string name="change_record_type_goal_not_set">Sin definir</string>
     <string name="change_record_type_additional_hint">Adicional</string>
     <string name="change_record_type_default_duration">Duración predeterminada</string>

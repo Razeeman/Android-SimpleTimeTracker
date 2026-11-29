@@ -13,7 +13,6 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.viewModels
 import com.example.util.simpletimetracker.core.base.BaseFragment
 import com.example.util.simpletimetracker.feature_dialogs.api.ColorSelectionDialogListener
-import com.example.util.simpletimetracker.feature_dialogs.api.DurationDialogListener
 import com.example.util.simpletimetracker.core.extension.addOnBackPressedListener
 import com.example.util.simpletimetracker.core.extension.hideKeyboard
 import com.example.util.simpletimetracker.core.extension.observeOnce
@@ -42,6 +41,8 @@ import com.example.util.simpletimetracker.feature_change_category.viewData.Chang
 import com.example.util.simpletimetracker.feature_change_category.viewData.ChangeCategoryTypesViewData
 import com.example.util.simpletimetracker.feature_change_category.viewModel.ChangeCategoryViewModel
 import com.example.util.simpletimetracker.feature_change_goals.api.ChangeRecordTypeGoalsViewData
+import com.example.util.simpletimetracker.feature_change_goals.api.GoalEditorData
+import com.example.util.simpletimetracker.feature_change_goals.api.GoalEditorDialogListener
 import com.example.util.simpletimetracker.feature_change_goals.api.viewDelegate.GoalsViewDelegateProvider
 import com.example.util.simpletimetracker.feature_views.extension.animateColor
 import com.example.util.simpletimetracker.feature_views.extension.setOnClick
@@ -61,7 +62,7 @@ import com.example.util.simpletimetracker.feature_change_category.databinding.Ch
 class ChangeCategoryFragment :
     BaseFragment<Binding>(),
     ColorSelectionDialogListener,
-    DurationDialogListener {
+    GoalEditorDialogListener {
 
     override val inflater: (LayoutInflater, ViewGroup?, Boolean) -> Binding =
         Binding::inflate
@@ -186,16 +187,16 @@ class ChangeCategoryFragment :
         viewModel.onCustomColorSelected(tag = tag, colorInt = colorInt)
     }
 
-    override fun onDurationSet(durationSeconds: Long, tag: String?) {
-        viewModel.onDurationSet(
-            tag = tag,
-            duration = durationSeconds,
+    override fun onGoalApplied(key: Long?, goal: GoalEditorData) {
+        viewModel.onGoalApply(
+            key = key,
+            goal = goal,
             anchor = binding.btnChangeCategorySave,
         )
     }
 
-    override fun onDisable(tag: String?) {
-        viewModel.onDurationDisabled(tag)
+    override fun onGoalDeleted(key: Long) {
+        viewModel.onGoalRemove(key)
     }
 
     private fun updateUi(item: CategoryViewData) = with(binding) {

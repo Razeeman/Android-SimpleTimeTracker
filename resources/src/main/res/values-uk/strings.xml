@@ -209,6 +209,7 @@
     <string name="change_record_type_limit_time_hint">Ліміт</string>
     <string name="change_record_type_goal_target">Цільове значення</string>
     <string name="change_record_type_goal_set_target">Задати значення</string>
+    <string name="change_record_type_goal_invalid_target">Введіть цільове значення, яке більше за нуль.</string>
     <string name="change_record_type_goal_not_set">Не задано</string>
     <string name="change_record_type_additional_hint">Додатково</string>
     <string name="change_record_type_default_duration">Тривалість за замовчуванням</string>

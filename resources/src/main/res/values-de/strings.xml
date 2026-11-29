@@ -209,6 +209,7 @@ Dies ermöglicht es dir, zu sehen, wie viel Zeit du insgesamt für produktive ve
     <string name="change_record_type_limit_time_hint">Limit</string>
     <string name="change_record_type_goal_target">Zielwert</string>
     <string name="change_record_type_goal_set_target">Zielwert festlegen</string>
+    <string name="change_record_type_goal_invalid_target">Gib einen Zielwert größer als null ein.</string>
     <string name="change_record_type_goal_not_set">Nicht festgelegt</string>
     <string name="change_record_type_additional_hint">Zusätzlich</string>
     <string name="change_record_type_default_duration">Standarddauer</string>

@@ -209,6 +209,7 @@ Detta gör att du kan se hur mycket tid du spenderar på produktiva kontra icke-
     <string name="change_record_type_limit_time_hint">Begränsa</string>
     <string name="change_record_type_goal_target">Målvärde</string>
     <string name="change_record_type_goal_set_target">Ange målvärde</string>
+    <string name="change_record_type_goal_invalid_target">Ange ett målvärde som är större än noll.</string>
     <string name="change_record_type_goal_not_set">Ej angivet</string>
     <string name="change_record_type_additional_hint">Ytterligare</string>
     <string name="change_record_type_default_duration">Standardvaraktighet</string>

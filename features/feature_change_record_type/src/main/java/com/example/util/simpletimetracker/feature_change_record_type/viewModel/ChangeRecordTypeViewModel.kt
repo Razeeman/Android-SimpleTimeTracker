@@ -318,13 +318,11 @@ class ChangeRecordTypeViewModel @Inject constructor(
         }
     }
 
-    fun onDurationSet(tag: String?, duration: Long, anchor: Any) {
-        goalsViewModelDelegate.onGoalDurationSet(tag, duration, anchor)
+    fun onDurationSet(tag: String?, duration: Long) {
         onDefaultDurationSet(tag, duration)
     }
 
     fun onDurationDisabled(tag: String?) {
-        goalsViewModelDelegate.onGoalDurationDisabled(tag)
         onDefaultDurationSet(tag, 0)
     }
 

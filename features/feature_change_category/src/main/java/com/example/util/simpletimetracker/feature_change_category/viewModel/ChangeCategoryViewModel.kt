@@ -250,14 +250,6 @@ class ChangeCategoryViewModel @Inject constructor(
         }
     }
 
-    fun onDurationSet(tag: String?, duration: Long, anchor: Any) {
-        goalsViewModelDelegate.onGoalDurationSet(tag, duration, anchor)
-    }
-
-    fun onDurationDisabled(tag: String?) {
-        goalsViewModelDelegate.onGoalDurationDisabled(tag)
-    }
-
     private suspend fun saveTypes(categoryId: Long) {
         val addedTypes = newTypes.filterNot { it in initialTypes }
         val removedTypes = initialTypes.filterNot { it in newTypes }

@@ -209,6 +209,7 @@
     <string name="change_record_type_limit_time_hint">Giới hạn</string>
     <string name="change_record_type_goal_target">Giá trị mục tiêu</string>
     <string name="change_record_type_goal_set_target">Đặt mục tiêu</string>
+    <string name="change_record_type_goal_invalid_target">Nhập giá trị mục tiêu lớn hơn 0.</string>
     <string name="change_record_type_goal_not_set">Chưa đặt</string>
     <string name="change_record_type_additional_hint">Thêm vào</string>
     <string name="change_record_type_default_duration">Thời lượng mặc định</string>

@@ -47,6 +47,10 @@ fun WindowInsetsCompat.getNavBarInsetsBottom(): Int {
     return getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
 }
 
+fun WindowInsetsCompat.getNavBarAndKeyboardInsetsBottom(): Int {
+    return getInsets(WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.ime()).bottom
+}
+
 // Need windowSoftInputMode="adjustResize" on activity in order to work on api < 30.
 fun WindowInsetsCompat.isKeyboardInsetsVisible(): Boolean {
     return isVisible(WindowInsetsCompat.Type.ime())

@@ -209,6 +209,7 @@ Això et permet veure quant de temps dediques a activitats productives versus no
     <string name="change_record_type_limit_time_hint">Límit</string>
     <string name="change_record_type_goal_target">Valor objectiu</string>
     <string name="change_record_type_goal_set_target">Definiu el valor</string>
+    <string name="change_record_type_goal_invalid_target">Introduïu un valor objectiu superior a zero.</string>
     <string name="change_record_type_goal_not_set">Sense definir</string>
     <string name="change_record_type_additional_hint">Addicional</string>
     <string name="change_record_type_default_duration">Durada per defecte</string>

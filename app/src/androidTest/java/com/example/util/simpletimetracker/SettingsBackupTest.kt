@@ -396,20 +396,15 @@ class SettingsBackupTest : BaseUiTest() {
         onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
         clickOnViewWithText(R.string.change_record_type_goal_time_hint)
         val countGoalType = RecordTypeGoal.Type.Count(5)
-        GoalsTestUtils.expandGoal(RecordTypeGoal.Range.Daily, countGoalType)
+        GoalsTestUtils.editGoal(RecordTypeGoal.Range.Daily, countGoalType)
         onView(
             allOf(
-                GoalsTestUtils.goalField(
-                    RecordTypeGoal.Range.Daily,
-                    countGoalType,
-                    changeGoalsR.id.etChangeRecordTypeGoalCountValue,
-                ),
+                GoalsTestUtils.visibleGoalField(changeGoalsR.id.etChangeRecordTypeGoalCountValue),
                 withText("5"),
             ),
         ).check(matches(isDisplayed()))
         onView(
             allOf(
-                isDescendantOfA(GoalsTestUtils.goalCard(RecordTypeGoal.Range.Daily, countGoalType)),
                 withId(R.id.btnButtonsRowView),
                 when (databaseVersion) {
                     DatabaseVersion.VER_23 -> withText(R.string.change_record_type_goal_time_hint)
@@ -418,6 +413,7 @@ class SettingsBackupTest : BaseUiTest() {
                 withTag(ButtonsRowViewData.SELECTED_BUTTON_TEST_TAG),
             ),
         ).check(matches(isDisplayed()))
+        GoalsTestUtils.dismissGoalEditor()
         pressBack()
         pressBack()
         pressBack()

@@ -209,6 +209,7 @@
     <string name="change_record_type_limit_time_hint">限制</string>
     <string name="change_record_type_goal_target">目标值</string>
     <string name="change_record_type_goal_set_target">设置目标值</string>
+    <string name="change_record_type_goal_invalid_target">请输入大于零的目标值。</string>
     <string name="change_record_type_goal_not_set">未设置</string>
     <string name="change_record_type_additional_hint">更多设置</string>
     <string name="change_record_type_default_duration">默认持续时间</string>

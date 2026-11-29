@@ -209,6 +209,7 @@ Les <b>Étiquettes</b> permettent d\'ajouter plus de détails sur un enregistrem
     <string name="change_record_type_limit_time_hint">Limite</string>
     <string name="change_record_type_goal_target">Valeur cible</string>
     <string name="change_record_type_goal_set_target">Définir la cible</string>
+    <string name="change_record_type_goal_invalid_target">Saisissez une valeur cible supérieure à zéro.</string>
     <string name="change_record_type_goal_not_set">Non définie</string>
     <string name="change_record_type_additional_hint">Supplémentaire</string>
     <string name="change_record_type_default_duration">Durée par défaut</string>

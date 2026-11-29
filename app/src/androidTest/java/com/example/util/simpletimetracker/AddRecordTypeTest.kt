@@ -155,6 +155,7 @@ class AddRecordTypeTest : BaseUiTest() {
         clickOnViewWithId(dialogsR.id.tvNumberKeyboard0)
         clickOnViewWithText(coreR.string.duration_dialog_save)
         checkViewIsDisplayed(withText("10$minuteString"))
+        GoalsTestUtils.saveGoal()
         openGoals()
 
         // Adding note

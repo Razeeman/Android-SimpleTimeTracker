@@ -18,7 +18,7 @@ class GoalsViewDelegateImpl(
     override fun initUi(): Unit = with(binding) {
         val goalsAdapter = BaseRecyclerAdapter(
             createGoalsHeaderAdapterDelegate(viewModel::onNotificationsHintClick),
-            createGoalAdapterDelegate(viewModel),
+            createGoalAdapterDelegate(viewModel::onGoalEdit),
             createGoalsFooterAdapterDelegate(viewModel::onGoalAdd),
         )
         rvChangeRecordTypeGoals.apply {

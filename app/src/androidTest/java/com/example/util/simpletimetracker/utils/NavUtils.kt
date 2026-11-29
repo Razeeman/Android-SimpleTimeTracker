@@ -223,7 +223,7 @@ object NavUtils {
         when (goal.type) {
             is RecordTypeGoal.Type.Duration -> {
                 clickOnView(GoalsTestUtils.visibleGoalField(changeGoalsR.id.fieldChangeRecordTypeGoalDuration))
-                if (goal.type.value == 0L) disableDuration() else enterDuration(goal.type.value)
+                enterDuration(goal.type.value)
             }
             is RecordTypeGoal.Type.Count -> {
                 onView(GoalsTestUtils.visibleGoalField(changeGoalsR.id.etChangeRecordTypeGoalCountValue))
@@ -232,23 +232,12 @@ object NavUtils {
         }
 
         closeSoftKeyboard()
+        GoalsTestUtils.saveGoal()
     }
 
-    fun disableGoalOnActivity(
-        goal: RecordTypeGoal,
-    ) {
-        GoalsTestUtils.expandGoal(goal.range, goal.type)
-        when (goal.type) {
-            is RecordTypeGoal.Type.Duration -> {
-                clickOnView(GoalsTestUtils.visibleGoalField(changeGoalsR.id.fieldChangeRecordTypeGoalDuration))
-                disableDuration()
-            }
-            is RecordTypeGoal.Type.Count -> {
-                onView(GoalsTestUtils.visibleGoalField(changeGoalsR.id.etChangeRecordTypeGoalCountValue))
-                    .perform(replaceText("0"))
-            }
-        }
-        closeSoftKeyboard()
+    fun deleteGoalOnActivity(goal: RecordTypeGoal) {
+        GoalsTestUtils.editGoal(goal.range, goal.type)
+        GoalsTestUtils.deleteGoal()
     }
 
     fun addCategory(
@@ -452,10 +441,6 @@ object NavUtils {
         clickOnViewWithId(dialogsR.id.btnDateTimeDialogPositive)
 
         clickOnViewWithId(dialogsR.id.btnCustomRangeSelection)
-    }
-
-    private fun disableDuration() {
-        clickOnViewWithText(coreR.string.duration_dialog_disable)
     }
 
     private fun enterDuration(

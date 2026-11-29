@@ -209,6 +209,7 @@
     <string name="change_record_type_limit_time_hint">限界</string>
     <string name="change_record_type_goal_target">目標値</string>
     <string name="change_record_type_goal_set_target">目標値を設定</string>
+    <string name="change_record_type_goal_invalid_target">0より大きい目標値を入力してください。</string>
     <string name="change_record_type_goal_not_set">未設定</string>
     <string name="change_record_type_additional_hint">追加</string>
     <string name="change_record_type_default_duration">デフォルトの期間</string>

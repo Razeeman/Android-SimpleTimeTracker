@@ -209,6 +209,7 @@
     <string name="change_record_type_limit_time_hint">한계</string>
     <string name="change_record_type_goal_target">목표값</string>
     <string name="change_record_type_goal_set_target">목표값 설정</string>
+    <string name="change_record_type_goal_invalid_target">0보다 큰 목표값을 입력하세요.</string>
     <string name="change_record_type_goal_not_set">미설정</string>
     <string name="change_record_type_additional_hint">추가의</string>
     <string name="change_record_type_default_duration">기본 기간</string>

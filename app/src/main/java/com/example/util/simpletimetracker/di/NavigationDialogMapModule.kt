@@ -2,6 +2,7 @@ package com.example.util.simpletimetracker.di
 
 import com.example.util.simpletimetracker.R
 import com.example.util.simpletimetracker.feature_data_edit.dialog.DataEditTagSelectionDialogFragment
+import com.example.util.simpletimetracker.feature_change_goals.view.GoalEditorDialogFragment
 import com.example.util.simpletimetracker.feature_dialogs.archive.view.ArchiveDialogFragment
 import com.example.util.simpletimetracker.feature_dialogs.cardOrder.view.CardOrderDialogFragment
 import com.example.util.simpletimetracker.feature_dialogs.chartFilter.view.ChartFilterDialogFragment
@@ -42,6 +43,7 @@ import com.example.util.simpletimetracker.navigation.params.screen.DateTimeDialo
 import com.example.util.simpletimetracker.navigation.params.screen.DebugMenuDialogParams
 import com.example.util.simpletimetracker.navigation.params.screen.DefaultTypesSelectionDialogParams
 import com.example.util.simpletimetracker.navigation.params.screen.DurationDialogParams
+import com.example.util.simpletimetracker.navigation.params.screen.GoalEditorDialogParams
 import com.example.util.simpletimetracker.navigation.params.screen.EmojiSelectionDialogParams
 import com.example.util.simpletimetracker.navigation.params.screen.HelpDialogParams
 import com.example.util.simpletimetracker.navigation.params.screen.OptionsListParams
@@ -82,6 +84,16 @@ class NavigationDialogMapModule {
         return NavigationData(
             R.id.dateTimeDialog,
             bundleCreatorDelegate(DateTimeDialogFragment::createBundle),
+        )
+    }
+
+    @IntoMap
+    @Provides
+    @ScreenKey(GoalEditorDialogParams::class)
+    fun goalEditorDialog(): NavigationData {
+        return NavigationData(
+            R.id.goalEditorDialogFragment,
+            bundleCreatorDelegate(GoalEditorDialogFragment::createBundle),
         )
     }
 

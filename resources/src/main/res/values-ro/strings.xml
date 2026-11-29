@@ -209,6 +209,7 @@ Acest lucru îți permite să vezi cât timp petreci în activități productive
     <string name="change_record_type_limit_time_hint">Limită</string>
     <string name="change_record_type_goal_target">Valoare țintă</string>
     <string name="change_record_type_goal_set_target">Setează ținta</string>
+    <string name="change_record_type_goal_invalid_target">Introdu o valoare țintă mai mare decât zero.</string>
     <string name="change_record_type_goal_not_set">Nesetată</string>
     <string name="change_record_type_additional_hint">Adiţional</string>
     <string name="change_record_type_default_duration">Durată implicită</string>

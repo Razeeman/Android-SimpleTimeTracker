@@ -209,6 +209,7 @@
     <string name="change_record_type_limit_time_hint">محدود کنید</string>
     <string name="change_record_type_goal_target">مقدار هدف</string>
     <string name="change_record_type_goal_set_target">تعیین مقدار هدف</string>
+    <string name="change_record_type_goal_invalid_target">مقدار هدفی بزرگ‌تر از صفر وارد کنید.</string>
     <string name="change_record_type_goal_not_set">تعیین نشده</string>
     <string name="change_record_type_additional_hint">اضافی</string>
     <string name="change_record_type_default_duration">مدت زمان پیش فرض</string>

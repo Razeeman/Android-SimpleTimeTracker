@@ -6,9 +6,8 @@ import com.example.util.simpletimetracker.core.mapper.DayOfWeekViewDataMapper
 import com.example.util.simpletimetracker.core.mapper.GoalViewDataMapper
 import com.example.util.simpletimetracker.core.mapper.TimeMapper
 import com.example.util.simpletimetracker.core.repo.ResourceRepo
-import com.example.util.simpletimetracker.domain.extension.orEmpty
-import com.example.util.simpletimetracker.domain.extension.orZero
 import com.example.util.simpletimetracker.domain.daysOfWeek.model.DayOfWeek
+import com.example.util.simpletimetracker.domain.extension.orZero
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.dayOfWeek.DayOfWeekViewData
@@ -16,8 +15,10 @@ import com.example.util.simpletimetracker.feature_change_goals.R
 import com.example.util.simpletimetracker.feature_change_goals.adapter.GoalsFooterViewData
 import com.example.util.simpletimetracker.feature_change_goals.adapter.GoalsHeaderViewData
 import com.example.util.simpletimetracker.feature_change_goals.api.ChangeRecordTypeGoalsViewData
+import com.example.util.simpletimetracker.feature_change_goals.api.GoalEditorData
 import com.example.util.simpletimetracker.feature_change_goals.viewData.ChangeRecordTypeGoalSubtypeViewData
-import com.example.util.simpletimetracker.feature_change_goals.viewData.ChangeRecordTypeGoalsState
+import com.example.util.simpletimetracker.feature_change_goals.viewData.GoalEditorViewData
+import com.example.util.simpletimetracker.feature_change_goals.viewData.GoalListItem
 import com.example.util.simpletimetracker.feature_views.extension.joinToSpannable
 import com.example.util.simpletimetracker.feature_views.extension.setSpan
 import com.example.util.simpletimetracker.feature_views.extension.toSpannableString
@@ -31,88 +32,57 @@ class GoalsViewDataMapper @Inject constructor(
     private val goalViewDataMapper: GoalViewDataMapper,
 ) {
 
-    private val goalTypeList: List<ChangeRecordTypeGoalsViewData.Type> = listOf(
-        ChangeRecordTypeGoalsViewData.Type.Duration,
-        ChangeRecordTypeGoalsViewData.Type.Count,
-    )
-    private val goalRangeList: List<RecordTypeGoal.Range> = listOf(
-        RecordTypeGoal.Range.Session,
-        RecordTypeGoal.Range.Daily,
-        RecordTypeGoal.Range.Weekly,
-        RecordTypeGoal.Range.Monthly,
-        RecordTypeGoal.Range.Yearly,
-        RecordTypeGoal.Range.Overall,
+    private val goalTypeList: List<GoalEditorViewData.Type> = listOf(
+        GoalEditorViewData.Type.Duration,
+        GoalEditorViewData.Type.Count,
     )
 
     fun toGoalType(position: Int): RecordTypeGoal.Type {
         return when (goalTypeList.getOrNull(position) ?: goalTypeList.first()) {
-            is ChangeRecordTypeGoalsViewData.Type.Duration -> {
+            is GoalEditorViewData.Type.Duration -> {
                 RecordTypeGoal.Type.Duration(0)
             }
-            is ChangeRecordTypeGoalsViewData.Type.Count -> {
+            is GoalEditorViewData.Type.Count -> {
                 RecordTypeGoal.Type.Count(0)
             }
         }
     }
 
     fun toGoalRange(position: Int): RecordTypeGoal.Range {
-        return goalRangeList.getOrNull(position) ?: goalRangeList.first()
+        return goalRangeOrder.getOrNull(position) ?: goalRangeOrder.first()
     }
 
     fun mapGoalsState(
-        goalsState: ChangeRecordTypeGoalsState,
+        goalsState: List<GoalListItem>,
         notificationsHintVisible: Boolean,
-        isDarkTheme: Boolean,
         firstDayOfWeek: DayOfWeek,
     ): ChangeRecordTypeGoalsViewData {
         val viewData = mutableListOf<ViewHolderType>()
         viewData += GoalsHeaderViewData(notificationsHintVisible)
-        viewData += goalsState.data.map {
-            mapGoalViewData(
-                state = it,
-                isExpanded = it.key == goalsState.expandedGoalKey,
-                isDarkTheme = isDarkTheme,
-                firstDayOfWeek = firstDayOfWeek,
+        viewData += goalsState.map { item ->
+            ChangeRecordTypeGoalsViewData.GoalViewData(
+                key = item.key,
+                summary = mapSummary(item.goal, firstDayOfWeek),
             )
         }
         viewData += GoalsFooterViewData
-
         return ChangeRecordTypeGoalsViewData(
-            selectedCount = goalsState.data.count { it.type.value > 0 },
+            selectedCount = goalsState.count { it.goal.type.value > 0L },
             viewData = viewData,
         )
     }
 
-    fun getDefaultGoalState(): ChangeRecordTypeGoalsState {
-        return ChangeRecordTypeGoalsState(
-            data = emptyList(),
-            expandedGoalKey = null,
-        )
-    }
-
-    fun getDefaultGoal(key: Long): ChangeRecordTypeGoalsState.GoalState {
-        return ChangeRecordTypeGoalsState.GoalState(
-            key = key,
-            id = 0L,
-            range = RecordTypeGoal.Range.Daily,
-            type = RecordTypeGoal.Type.Duration(0),
-            subtype = RecordTypeGoal.Subtype.Goal,
-            daysOfWeek = DayOfWeek.entries.toSet(),
-            requestScroll = true,
-        )
-    }
-
-    private fun mapGoalViewData(
-        state: ChangeRecordTypeGoalsState.GoalState,
-        isExpanded: Boolean,
+    fun mapGoalEditorViewData(
+        state: GoalEditorData,
+        countText: String,
         isDarkTheme: Boolean,
         firstDayOfWeek: DayOfWeek,
-    ): ChangeRecordTypeGoalsViewData.GoalViewData {
+    ): GoalEditorViewData {
         val goal = state.type
 
         val goalViewData = when (goal) {
-            is RecordTypeGoal.Type.Duration -> ChangeRecordTypeGoalsViewData.Type.Duration
-            is RecordTypeGoal.Type.Count -> ChangeRecordTypeGoalsViewData.Type.Count
+            is RecordTypeGoal.Type.Duration -> GoalEditorViewData.Type.Duration
+            is RecordTypeGoal.Type.Count -> GoalEditorViewData.Type.Count
         }
 
         // Type Duration / Count
@@ -120,19 +90,19 @@ class GoalsViewDataMapper @Inject constructor(
             goalTypeList
         } else {
             // No count goal for session.
-            listOf(ChangeRecordTypeGoalsViewData.Type.Duration)
+            listOf(GoalEditorViewData.Type.Duration)
         }
         val typeSelectedPosition = availableGoalTypes.indexOf(goalViewData)
             .takeUnless { it == -1 }.orZero()
         val value = when (goal) {
             is RecordTypeGoal.Type.Duration -> goal.value.takeIf { it > 0L }
                 ?.let { timeMapper.formatDuration(it) }.orEmpty()
-            is RecordTypeGoal.Type.Count -> goal.value.takeUnless { it == 0L }?.toString().orEmpty()
+            is RecordTypeGoal.Type.Count -> countText
         }
         val typeItems = availableGoalTypes.map {
             when (it) {
-                is ChangeRecordTypeGoalsViewData.Type.Duration -> R.string.change_record_type_goal_duration
-                is ChangeRecordTypeGoalsViewData.Type.Count -> R.string.change_record_type_goal_count
+                is GoalEditorViewData.Type.Duration -> R.string.change_record_type_goal_duration
+                is GoalEditorViewData.Type.Count -> R.string.change_record_type_goal_count
             }.let(resourceRepo::getString)
         }.map(CustomSpinner::CustomSpinnerTextItem)
 
@@ -145,18 +115,18 @@ class GoalsViewDataMapper @Inject constructor(
             ChangeRecordTypeGoalSubtypeViewData(
                 subtype = it,
                 name = name,
-                isSelected = it::class.java == state.subtype::class.java,
+                isSelected = it == state.subtype,
                 textSizeSp = null,
             )
         }
 
         // Range
-        val rangeItems = goalRangeList.map {
+        val rangeItems = goalRangeOrder.map {
             val name = goalViewDataMapper.mapType(it)
             CustomSpinner.CustomSpinnerTextItem(name)
         }
-        val rangeSelectedPosition = goalRangeList
-            .indexOfFirst { it::class.java == state.range::class.java }
+        val rangeSelectedPosition = goalRangeOrder
+            .indexOf(state.range)
             .takeUnless { it == -1 }.orZero()
 
         // Days
@@ -172,8 +142,7 @@ class GoalsViewDataMapper @Inject constructor(
             emptyList()
         }
 
-        return ChangeRecordTypeGoalsViewData.GoalViewData(
-            key = state.key,
+        return GoalEditorViewData(
             rangeItems = rangeItems,
             rangeSelectedPosition = rangeSelectedPosition,
             typeItems = typeItems,
@@ -182,14 +151,11 @@ class GoalsViewDataMapper @Inject constructor(
             subtypeItems = subtypeItems,
             value = value,
             daysOfWeek = daysOfWeek,
-            summary = mapSummary(state, firstDayOfWeek),
-            isExpanded = isExpanded,
-            requestScroll = state.requestScroll,
         )
     }
 
     private fun mapSummary(
-        state: ChangeRecordTypeGoalsState.GoalState,
+        state: GoalEditorData,
         firstDayOfWeek: DayOfWeek,
     ): CharSequence {
         val subtype = goalViewDataMapper.mapSubtype(state.subtype)
@@ -224,5 +190,16 @@ class GoalsViewDataMapper @Inject constructor(
             days,
             value,
         ).joinToSpannable(separator = " · ")
+    }
+
+    companion object {
+        val goalRangeOrder = listOf(
+            RecordTypeGoal.Range.Session,
+            RecordTypeGoal.Range.Daily,
+            RecordTypeGoal.Range.Weekly,
+            RecordTypeGoal.Range.Monthly,
+            RecordTypeGoal.Range.Yearly,
+            RecordTypeGoal.Range.Overall,
+        )
     }
 }

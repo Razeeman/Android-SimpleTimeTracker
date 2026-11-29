@@ -14,9 +14,9 @@ interface Router {
 
     fun bind(activity: Activity)
 
-    fun bindDialog(dialog: Dialog?)
+    fun bindDialog(dialog: Dialog)
 
-    fun unbindDialog()
+    fun unbindDialog(dialog: Dialog)
 
     fun navigate(
         data: ScreenParams,

@@ -209,6 +209,7 @@ Dit stelt je in staat om te zien hoeveel tijd je in totaal besteedt aan producti
     <string name="change_record_type_limit_time_hint">Beperken</string>
     <string name="change_record_type_goal_target">Streefwaarde</string>
     <string name="change_record_type_goal_set_target">Streefwaarde instellen</string>
+    <string name="change_record_type_goal_invalid_target">Voer een streefwaarde groter dan nul in.</string>
     <string name="change_record_type_goal_not_set">Niet ingesteld</string>
     <string name="change_record_type_additional_hint">Aanvullend</string>
     <string name="change_record_type_default_duration">Standaardduur</string>
