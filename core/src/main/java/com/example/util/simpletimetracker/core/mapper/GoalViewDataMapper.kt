@@ -6,14 +6,12 @@ import com.example.util.simpletimetracker.core.interactor.GetGoalCompletionEstim
 import com.example.util.simpletimetracker.core.repo.ResourceRepo
 import com.example.util.simpletimetracker.core.viewData.StatisticsDataHolder
 import com.example.util.simpletimetracker.domain.base.DurationFormat
-import com.example.util.simpletimetracker.domain.extension.orFalse
 import com.example.util.simpletimetracker.domain.extension.orZero
 import com.example.util.simpletimetracker.domain.recordType.extension.adjustedValue
 import com.example.util.simpletimetracker.domain.recordType.extension.getCounts
 import com.example.util.simpletimetracker.domain.recordType.extension.getDurations
 import com.example.util.simpletimetracker.domain.recordType.extension.isReached
 import com.example.util.simpletimetracker.domain.recordType.extension.value
-import com.example.util.simpletimetracker.domain.recordType.model.RecordType
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
 import com.example.util.simpletimetracker.domain.statistics.model.ChartFilterType
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
@@ -159,7 +157,6 @@ class GoalViewDataMapper @Inject constructor(
 
     fun mapStatisticsList(
         goals: List<RecordTypeGoal>,
-        types: Map<Long, RecordType>,
         filterType: ChartFilterType,
         filteredIds: List<Long>,
         rangeLength: RangeLength,
@@ -195,11 +192,7 @@ class GoalViewDataMapper @Inject constructor(
 
         return currentGoals
             .filter {
-                val typeId = (it.idData as? RecordTypeGoal.IdData.Type)?.value.orZero()
-                val type = types[typeId.orZero()]
                 when {
-                    typeId != 0L && type == null -> false
-                    typeId != 0L && type?.hidden.orFalse() -> false
                     it.idData.value in filteredIds -> false
                     rangeLength is RangeLength.Day -> it.range is RecordTypeGoal.Range.Daily
                     rangeLength is RangeLength.Week -> it.range is RecordTypeGoal.Range.Weekly

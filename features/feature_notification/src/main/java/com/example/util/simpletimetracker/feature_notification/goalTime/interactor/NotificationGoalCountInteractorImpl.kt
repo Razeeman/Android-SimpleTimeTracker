@@ -39,7 +39,8 @@ class NotificationGoalCountInteractorImpl @Inject constructor(
     }
 
     private suspend fun checkAndShowType(typeId: Long) {
-        if (!filterActiveGoalsInteractor.isActive(RecordTypeGoal.IdData.Type(typeId))) return
+        val owner = RecordTypeGoal.IdData.Type(typeId)
+        if (!filterActiveGoalsInteractor.isActive(owner)) return
         val runningRecord = runningRecordInteractor.get(typeId) ?: return
         val goals = filterGoalsByDayOfWeekInteractor
             .execute(recordTypeGoalInteractor.getByType(typeId))

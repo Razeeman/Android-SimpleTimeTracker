@@ -193,7 +193,6 @@ class GoalsViewDataInteractor @Inject constructor(
             )
             goalViewDataMapper.mapStatisticsList(
                 goals = goals,
-                types = types,
                 filterType = filterType,
                 filteredIds = emptyList(),
                 rangeLength = rangeLength,

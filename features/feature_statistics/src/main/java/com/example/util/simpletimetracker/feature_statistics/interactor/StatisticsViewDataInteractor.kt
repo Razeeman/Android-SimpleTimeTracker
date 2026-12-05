@@ -134,7 +134,6 @@ class StatisticsViewDataInteractor @Inject constructor(
             )
             goalViewDataMapper.mapStatisticsList(
                 goals = goals,
-                types = types,
                 filterType = filterType,
                 filteredIds = filteredIds,
                 rangeLength = rangeLength,

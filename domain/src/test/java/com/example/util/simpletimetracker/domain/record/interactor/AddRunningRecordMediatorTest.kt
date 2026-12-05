@@ -64,6 +64,7 @@ class AddRunningRecordMediatorTest {
     private val updateExternalViewsInteractor = UpdateExternalViewsInteractor(
         recordTypeCategoryInteractor = mock(),
         runningRecordInteractor = runningRecordInteractor,
+        filterActiveGoalsInteractor = mock(),
         notificationTypeInteractor = mock(),
         notificationActivitySwitchInteractor = notificationActivitySwitchInteractor,
         notificationInactivityInteractor = mock(),

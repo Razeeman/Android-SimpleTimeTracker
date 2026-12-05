@@ -9,12 +9,14 @@ import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteracto
 import com.example.util.simpletimetracker.domain.record.interactor.RunningRecordInteractor
 import com.example.util.simpletimetracker.domain.record.model.RecordBase
 import com.example.util.simpletimetracker.domain.record.model.RecordTimerEvent
+import com.example.util.simpletimetracker.domain.recordType.interactor.FilterActiveGoalsInteractor
 import com.example.util.simpletimetracker.domain.widget.interactor.WidgetInteractor
 import javax.inject.Inject
 
 class UpdateExternalViewsInteractor @Inject constructor(
     private val recordTypeCategoryInteractor: RecordTypeCategoryInteractor,
     private val runningRecordInteractor: RunningRecordInteractor,
+    private val filterActiveGoalsInteractor: FilterActiveGoalsInteractor,
     private val notificationTypeInteractor: NotificationTypeInteractor,
     private val notificationActivitySwitchInteractor: NotificationActivitySwitchInteractor,
     private val notificationInactivityInteractor: NotificationInactivityInteractor,
@@ -55,9 +57,11 @@ class UpdateExternalViewsInteractor @Inject constructor(
     }
 
     suspend fun onTypeArchive(typeId: Long) {
+        val owner = RecordTypeGoal.IdData.Type(typeId)
+        val shouldCancelGoals = !filterActiveGoalsInteractor.isActive(owner)
         runUpdates(
-            Update.GoalCancelByOwners(listOf(RecordTypeGoal.IdData.Type(typeId))),
-            Update.GoalRangeEndReschedule,
+            Update.GoalCancelByOwners(listOf(owner)).takeIf { shouldCancelGoals },
+            Update.GoalRangeEndReschedule.takeIf { shouldCancelGoals },
             Update.NotificationTypes,
             Update.NotificationWithControls,
             Update.Wear,
@@ -292,9 +296,11 @@ class UpdateExternalViewsInteractor @Inject constructor(
     }
 
     suspend fun onTagArchive(tagId: Long) {
+        val owner = RecordTypeGoal.IdData.Tag(tagId)
+        val shouldCancelGoals = !filterActiveGoalsInteractor.isActive(owner)
         runUpdates(
-            Update.GoalCancelByOwners(listOf(RecordTypeGoal.IdData.Tag(tagId))),
-            Update.GoalRangeEndReschedule,
+            Update.GoalCancelByOwners(listOf(owner)).takeIf { shouldCancelGoals },
+            Update.GoalRangeEndReschedule.takeIf { shouldCancelGoals },
             Update.NotificationTypes,
             Update.NotificationWithControls,
             Update.Wear,

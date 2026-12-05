@@ -111,8 +111,9 @@ class NotificationGoalTimeInteractorImpl @Inject constructor(
     }
 
     private suspend fun checkAndRescheduleType(typeId: Long) {
-        cancel(RecordTypeGoal.IdData.Type(typeId))
-        if (!filterActiveGoalsInteractor.isActive(RecordTypeGoal.IdData.Type(typeId))) return
+        val owner = RecordTypeGoal.IdData.Type(typeId)
+        cancel(owner)
+        if (!filterActiveGoalsInteractor.isActive(owner)) return
 
         val runningRecord = runningRecordInteractor.get(typeId) ?: return
         val goals = filterGoalsByDayOfWeekInteractor

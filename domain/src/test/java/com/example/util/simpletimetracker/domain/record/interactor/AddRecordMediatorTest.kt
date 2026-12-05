@@ -34,6 +34,7 @@ class AddRecordMediatorTest {
         externalViewsInteractor = UpdateExternalViewsInteractor(
             recordTypeCategoryInteractor = mock(),
             runningRecordInteractor = mock(),
+            filterActiveGoalsInteractor = mock(),
             notificationTypeInteractor = mock(),
             notificationActivitySwitchInteractor = notificationActivitySwitchInteractor,
             notificationInactivityInteractor = mock(),
