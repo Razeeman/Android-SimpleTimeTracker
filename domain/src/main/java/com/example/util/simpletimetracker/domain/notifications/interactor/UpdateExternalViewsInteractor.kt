@@ -29,30 +29,31 @@ class UpdateExternalViewsInteractor @Inject constructor(
     private val prefsInteractor: PrefsInteractor,
 ) {
 
-    // Also removes running records and records.
-    // Categories are affected.
     // Activity reminder is not called intentionally, because it is called from running record remove
     // which is called just before this type remove call.
     suspend fun onTypeRemove(
         typeId: Long,
         fromArchive: Boolean,
         removedGoalIds: List<Long>,
+        affectedCategoryIds: Set<Long>,
     ) {
         val runningRecordIds = runningRecordInteractor.getAll().map(RunningRecord::id)
 
         runUpdates(
             Update.GoalCancelByIds(removedGoalIds),
-            Update.GoalCancelByOwners(listOf(RecordTypeGoal.IdData.Type(typeId))),
+            Update.GoalCancelByOwners(
+                listOf(RecordTypeGoal.IdData.Type(typeId)) +
+                    affectedCategoryIds.map(RecordTypeGoal.IdData::Category),
+            ),
             Update.GoalReschedule(runningRecordIds + typeId),
             Update.GoalTagReschedule(),
             Update.WidgetStatistics,
-            Update.WidgetSingleTypes.takeIf { getRetroactiveTrackingMode() }
-                ?: Update.WidgetSingleType(listOf(typeId)),
-            Update.WidgetUniversal.takeIf { getRetroactiveTrackingMode() },
-            Update.WidgetGrid.takeIf { !fromArchive },
-            Update.Wear.takeIf { !fromArchive || getRetroactiveTrackingMode() },
+            Update.WidgetSingleTypes,
+            Update.WidgetUniversal,
+            Update.WidgetGrid,
+            Update.Wear,
             Update.NotificationTypes.takeIf { !fromArchive },
-            Update.NotificationWithControls.takeIf { !fromArchive },
+            Update.NotificationWithControls,
         )
     }
 

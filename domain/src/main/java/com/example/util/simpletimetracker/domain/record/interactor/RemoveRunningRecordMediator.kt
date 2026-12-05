@@ -60,7 +60,6 @@ class RemoveRunningRecordMediator @Inject constructor(
         )
         removeInternal(
             runningRecord = runningRecord,
-            typeId = runningRecord.id,
             updateWidgets = updateWidgets,
             updateNotificationSwitch = updateNotificationSwitch,
             lifecycleEvent = RecordTimerEvent.STOPPED.takeIf { recordWasSaved },
@@ -74,10 +73,9 @@ class RemoveRunningRecordMediator @Inject constructor(
         checkPomodoroStop: Boolean = true,
         lifecycleEvent: RecordTimerEvent? = null,
     ) = mutex.withLock {
-        val runningRecord = runningRecordInteractor.get(typeId)
+        val runningRecord = runningRecordInteractor.get(typeId) ?: return@withLock
         removeInternal(
             runningRecord = runningRecord,
-            typeId = typeId,
             updateWidgets = updateWidgets,
             updateNotificationSwitch = updateNotificationSwitch,
             checkPomodoroStop = checkPomodoroStop,
@@ -86,17 +84,17 @@ class RemoveRunningRecordMediator @Inject constructor(
     }
 
     private suspend fun removeInternal(
-        runningRecord: RunningRecord?,
-        typeId: Long,
+        runningRecord: RunningRecord,
         updateWidgets: Boolean,
         updateNotificationSwitch: Boolean,
         checkPomodoroStop: Boolean = true,
         lifecycleEvent: RecordTimerEvent?,
     ) {
+        val typeId = runningRecord.id
         runningRecordInteractor.remove(typeId)
         updateExternalViewsInteractor.onRunningRecordRemove(
             typeId = typeId,
-            tagIds = runningRecord?.tags.orEmpty().map(RecordBase.Tag::tagId),
+            tagIds = runningRecord.tags.map(RecordBase.Tag::tagId),
             updateWidgets = updateWidgets,
             updateNotificationSwitch = updateNotificationSwitch,
             lifecycleEvent = lifecycleEvent,

@@ -337,7 +337,6 @@ class ChangeRecordTypeViewModel @Inject constructor(
         deleteButtonEnabled.set(false)
         viewModelScope.launch {
             if (recordTypeId != 0L) {
-                removeRunningRecordMediator.remove(recordTypeId)
                 removeRecordTypeMediator.remove(recordTypeId, fromArchive = false)
                 showMessage(R.string.archive_activity_deleted)
                 keyboardVisibility.set(false)
