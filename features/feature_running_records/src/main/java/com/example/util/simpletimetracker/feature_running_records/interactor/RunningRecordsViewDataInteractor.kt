@@ -62,7 +62,7 @@ class RunningRecordsViewDataInteractor @Inject constructor(
         val useMilitaryTime = prefsInteractor.getUseMilitaryTimeFormat()
         val showSeconds = prefsInteractor.getShowSeconds()
         val durationFormat = prefsInteractor.getDurationFormat()
-        val showFirstEnterHint = recordTypes.filterNot(RecordType::hidden).isEmpty()
+        val showFirstEnterHint = runningRecords.isEmpty() && recordTypes.all(RecordType::hidden)
         val showDefaultTypesButton = !prefsInteractor.getDefaultTypesHidden()
         val showPomodoroButton = prefsInteractor.getEnablePomodoroMode()
         val showRepeatButton = prefsInteractor.getEnableRepeatButton()
