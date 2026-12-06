@@ -34,6 +34,8 @@
                 <action android:name="com.razeeman.util.simpletimetracker.ACTION_RESTART_ACTIVITY" />
                 <action android:name="com.razeeman.util.simpletimetracker.ACTION_ADD_RECORD" />
                 <action android:name="com.razeeman.util.simpletimetracker.ACTION_CHANGE_RECORD" />
+                <action android:name="com.razeeman.util.simpletimetracker.ACTION_UPDATE_RECORD" />
+                <action android:name="com.razeeman.util.simpletimetracker.ACTION_REMOVE_RECORD" />
                 <action android:name="com.razeeman.util.simpletimetracker.ACTION_CREATE_TAG" />
                 <action android:name="com.razeeman.util.simpletimetracker.ACTION_EXTERNAL_AUTOMATIC_BACKUP" />
                 <action android:name="com.razeeman.util.simpletimetracker.ACTION_EXTERNAL_AUTOMATIC_EXPORT" />
