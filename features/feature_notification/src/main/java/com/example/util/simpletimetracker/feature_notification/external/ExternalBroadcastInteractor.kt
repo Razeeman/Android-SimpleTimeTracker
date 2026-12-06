@@ -263,8 +263,9 @@ class ExternalBroadcastInteractor @Inject constructor(
 
     /**
      * Moves the start of the running [name] to [timeStarted] (not later than now), the
-     * way the running record editor saves it: comment, tags and timer stay. With
-     * [expectedTimeStarted], only if it still starts then.
+     * way the running record editor saves it: comment and tags stay, a running pomodoro
+     * carries on, and no start reminders fire. With [expectedTimeStarted], only if it
+     * still starts then.
      */
     suspend fun onRunningRecordUpdate(
         name: String?,
