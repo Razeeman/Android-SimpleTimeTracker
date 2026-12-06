@@ -146,6 +146,50 @@ class NotificationExternalBroadcastController @Inject constructor(
         }
     }
 
+    suspend fun onActionExternalRecordUpdate(
+        id: String?,
+        expectedTimeStarted: String?,
+        name: String?,
+        timeStarted: String?,
+        timeEnded: String?,
+    ): String {
+        return mutex.withLock {
+            externalBroadcastInteractor.onRecordUpdate(
+                id = id,
+                expectedTimeStarted = expectedTimeStarted,
+                name = name,
+                timeStarted = timeStarted,
+                timeEnded = timeEnded,
+            )
+        }
+    }
+
+    suspend fun onActionExternalRecordRemove(
+        id: String?,
+        expectedTimeStarted: String?,
+    ): String {
+        return mutex.withLock {
+            externalBroadcastInteractor.onRecordRemove(
+                id = id,
+                expectedTimeStarted = expectedTimeStarted,
+            )
+        }
+    }
+
+    suspend fun onActionExternalRunningRecordUpdate(
+        name: String?,
+        expectedTimeStarted: String?,
+        timeStarted: String?,
+    ): String {
+        return mutex.withLock {
+            externalBroadcastInteractor.onRunningRecordUpdate(
+                name = name,
+                expectedTimeStarted = expectedTimeStarted,
+                timeStarted = timeStarted,
+            )
+        }
+    }
+
     suspend fun onActionExternalRecordTagAdd(
         name: String?,
         icon: String?,
@@ -162,26 +206,26 @@ class NotificationExternalBroadcastController @Inject constructor(
         }
     }
 
-    suspend fun onActionExternalQueryActivities(answerType: String?) {
-        mutex.withLock {
+    suspend fun onActionExternalQueryActivities(answerType: String?): String? {
+        return mutex.withLock {
             externalQueryBroadcastInteractor.onActionQueryActivities(answerType)
         }
     }
 
-    suspend fun onActionExternalQueryRunning(answerType: String?) {
-        mutex.withLock {
+    suspend fun onActionExternalQueryRunning(answerType: String?): String? {
+        return mutex.withLock {
             externalQueryBroadcastInteractor.onActionQueryRunning(answerType)
         }
     }
 
-    suspend fun onActionExternalQueryRecords(shift: Int) {
-        mutex.withLock {
+    suspend fun onActionExternalQueryRecords(shift: Int): String? {
+        return mutex.withLock {
             externalQueryBroadcastInteractor.onActionQueryRecords(shift)
         }
     }
 
-    suspend fun onActionExternalQueryStatistics(shift: Int, filterType: String?) {
-        mutex.withLock {
+    suspend fun onActionExternalQueryStatistics(shift: Int, filterType: String?): String? {
+        return mutex.withLock {
             externalQueryBroadcastInteractor.onActionQueryStatistics(shift, filterType)
         }
     }

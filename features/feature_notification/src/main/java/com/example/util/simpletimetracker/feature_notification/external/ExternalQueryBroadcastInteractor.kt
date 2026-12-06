@@ -43,8 +43,8 @@ class ExternalQueryBroadcastInteractor @Inject constructor(
     // TODO get from DI
     private val gson = Gson()
 
-    suspend fun onActionQueryActivities(answerTypeData: String?) {
-        if (!prefsInteractor.getAutomatedTrackingReceiveQueries()) return
+    suspend fun onActionQueryActivities(answerTypeData: String?): String? {
+        if (!prefsInteractor.getAutomatedTrackingReceiveQueries()) return null
         val answerType = mapAnswerType(answerTypeData)
 
         val types = recordTypeInteractor.getAll()
@@ -62,10 +62,11 @@ class ExternalQueryBroadcastInteractor @Inject constructor(
         }
 
         sendResponse(ACTION_EXTERNAL_RESPONSE_ACTIVITIES, data)
+        return data
     }
 
-    suspend fun onActionQueryRunning(answerTypeData: String?) {
-        if (!prefsInteractor.getAutomatedTrackingReceiveQueries()) return
+    suspend fun onActionQueryRunning(answerTypeData: String?): String? {
+        if (!prefsInteractor.getAutomatedTrackingReceiveQueries()) return null
         val answerType = mapAnswerType(answerTypeData)
 
         val runningRecords = runningRecordInteractor.getAll()
@@ -88,31 +89,36 @@ class ExternalQueryBroadcastInteractor @Inject constructor(
         }
 
         sendResponse(ACTION_EXTERNAL_RESPONSE_RUNNING, data)
+        return data
     }
 
     /**
      * Mirrors wear api: records of a single day, shifted from today. Always json.
      */
-    suspend fun onActionQueryRecords(shift: Int) {
-        if (!prefsInteractor.getAutomatedTrackingReceiveQueries()) return
+    suspend fun onActionQueryRecords(shift: Int): String? {
+        if (!prefsInteractor.getAutomatedTrackingReceiveQueries()) return null
 
-        val records = wearQueryInteractor.queryRecords(shift)
+        val data = gson.toJson(wearQueryInteractor.queryRecords(shift))
 
-        sendResponse(ACTION_EXTERNAL_RESPONSE_RECORDS, gson.toJson(records))
+        sendResponse(ACTION_EXTERNAL_RESPONSE_RECORDS, data)
+        return data
     }
 
     /**
      * Mirrors wear api: statistics of a single day, shifted from today. Always json.
      */
-    suspend fun onActionQueryStatistics(shift: Int, filterTypeData: String?) {
-        if (!prefsInteractor.getAutomatedTrackingReceiveQueries()) return
+    suspend fun onActionQueryStatistics(shift: Int, filterTypeData: String?): String? {
+        if (!prefsInteractor.getAutomatedTrackingReceiveQueries()) return null
 
         val filterType = WearChartFilterTypeDTO.entries
             .firstOrNull { it.name.equals(filterTypeData, ignoreCase = true) }
             ?: WearChartFilterTypeDTO.ACTIVITY
         val statistics = wearQueryInteractor.queryStatistics(shift, filterType)
 
-        sendResponse(ACTION_EXTERNAL_RESPONSE_STATISTICS, gson.toJson(statistics))
+        val data = gson.toJson(statistics)
+
+        sendResponse(ACTION_EXTERNAL_RESPONSE_STATISTICS, data)
+        return data
     }
 
     private fun mapAnswerType(data: String?): ExternalAnswerType {
