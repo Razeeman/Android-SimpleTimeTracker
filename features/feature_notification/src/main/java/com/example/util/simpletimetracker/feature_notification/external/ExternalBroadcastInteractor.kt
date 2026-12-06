@@ -10,8 +10,8 @@ import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTyp
 import com.example.util.simpletimetracker.domain.record.interactor.RecordsUpdateInteractor
 import com.example.util.simpletimetracker.domain.record.interactor.RemoveRecordMediator
 import com.example.util.simpletimetracker.domain.record.interactor.RemoveRunningRecordMediator
-import com.example.util.simpletimetracker.domain.notifications.interactor.UpdateExternalViewsInteractor
 import com.example.util.simpletimetracker.domain.record.interactor.RunningRecordInteractor
+import com.example.util.simpletimetracker.domain.notifications.interactor.UpdateExternalViewsInteractor
 import com.example.util.simpletimetracker.domain.notifications.model.ExternalActionCommentMode
 import com.example.util.simpletimetracker.domain.notifications.model.ExternalActionFindRecordMode
 import com.example.util.simpletimetracker.domain.notifications.model.ExternalCommandStatus
@@ -258,6 +258,39 @@ class ExternalBroadcastInteractor @Inject constructor(
             tagIds = record.tags.map(RecordBase.Tag::tagId).distinct(),
         )
         recordsUpdateInteractor.send()
+        return ANSWER_OK
+    }
+
+    /**
+     * Moves the start of the running [name] to [timeStarted] (not later than now), the
+     * way the running record editor saves it: comment, tags and timer stay. With
+     * [expectedTimeStarted], only if it still starts then.
+     */
+    suspend fun onRunningRecordUpdate(
+        name: String?,
+        expectedTimeStarted: String?,
+        timeStarted: String?,
+    ): String {
+        val typeId = name?.let { getTypeIdByName(it) } ?: return ANSWER_NOT_FOUND
+        val record = runningRecordInteractor.get(typeId) ?: return ANSWER_NOT_FOUND
+        if (expectedTimeStarted != null && parseTimestamp(expectedTimeStarted) != record.timeStarted) {
+            return ANSWER_NOT_FOUND
+        }
+        val newTimeStarted = timeStarted?.let(::parseTimestamp) ?: return ANSWER_INVALID
+        if (newTimeStarted > System.currentTimeMillis()) return ANSWER_INVALID
+
+        removeRunningRecordMediator.remove(
+            typeId = typeId,
+            updateWidgets = false,
+            updateNotificationSwitch = false,
+            checkPomodoroStop = false,
+        )
+        addRunningRecordMediator.addAfterChange(
+            typeId = typeId,
+            timeStarted = newTimeStarted,
+            comment = record.comment,
+            tags = record.tags,
+        )
         return ANSWER_OK
     }
 

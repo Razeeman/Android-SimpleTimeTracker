@@ -7,16 +7,20 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_REMOVE_RECORD
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_UPDATE_RECORD
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_UPDATE_RUNNING_RECORD
 import com.example.util.simpletimetracker.core.utils.EXTRA_ACTIVITY_NAME
 import com.example.util.simpletimetracker.core.utils.EXTRA_FIND_RECORD_TIME_STARTED
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_ID
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_TIME_ENDED
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_TIME_STARTED
+import com.example.util.simpletimetracker.domain.record.interactor.RunningRecordInteractor
 import com.example.util.simpletimetracker.domain.record.model.Record
+import com.example.util.simpletimetracker.domain.record.model.RunningRecord
 import com.example.util.simpletimetracker.utils.BaseUiTest
 import dagger.hilt.android.testing.HiltAndroidTest
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import javax.inject.Inject
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -25,8 +29,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Covers ACTION_EXTERNAL_UPDATE_RECORD / ACTION_EXTERNAL_REMOVE_RECORD end to end: sends the
- * broadcast ordered, reads its answer from the result data, and checks the records left.
+ * Covers ACTION_EXTERNAL_UPDATE_RECORD, ACTION_EXTERNAL_REMOVE_RECORD and
+ * ACTION_EXTERNAL_UPDATE_RUNNING_RECORD end to end: sends the broadcast ordered, reads its
+ * answer from the result data, and checks the records left.
  */
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
@@ -35,7 +40,11 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
     private val context: Context
         get() = ApplicationProvider.getApplicationContext()
 
+    @Inject
+    lateinit var runningRecordInteractor: RunningRecordInteractor
+
     private val hour = TimeUnit.HOURS.toMillis(1)
+
     // Whole seconds, as STT keeps them and reports them.
     private val start = (System.currentTimeMillis() - 3 * hour) / 1000 * 1000
 
@@ -172,6 +181,47 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
         assertEquals("not_found", send(ACTION_EXTERNAL_REMOVE_RECORD, EXTRA_RECORD_ID to activityId.toString()))
         assertNull(records().firstOrNull())
     }
+
+    @Test
+    fun updateRunningMovesItsStartAndKeepsComment() {
+        testUtils.addActivity("work")
+        testUtils.addRunningRecord("work", timeStarted = start, comment = "keep me")
+
+        val answer = send(
+            ACTION_EXTERNAL_UPDATE_RUNNING_RECORD,
+            EXTRA_ACTIVITY_NAME to "work",
+            EXTRA_FIND_RECORD_TIME_STARTED to start.toString(),
+            EXTRA_RECORD_TIME_STARTED to (start - hour).toString(),
+        )
+
+        assertEquals("ok", answer)
+        val running = runningRecords().single()
+        assertEquals(typeId("work"), running.id)
+        assertEquals(start - hour, running.timeStarted)
+        assertEquals("keep me", running.comment)
+        assertTrue("nothing was stopped", records().isEmpty())
+    }
+
+    @Test
+    fun updateRunningRejectsOldDataFutureStartAndWhatIsNotRunning() {
+        testUtils.addActivity("work")
+        testUtils.addActivity("rest")
+        testUtils.addRunningRecord("work", timeStarted = start)
+        fun update(name: String, seen: Long, newStart: Long) = send(
+            ACTION_EXTERNAL_UPDATE_RUNNING_RECORD,
+            EXTRA_ACTIVITY_NAME to name,
+            EXTRA_FIND_RECORD_TIME_STARTED to seen.toString(),
+            EXTRA_RECORD_TIME_STARTED to newStart.toString(),
+        )
+
+        assertEquals("not_found", update("work", start - 1000, start - hour))
+        assertEquals("not_found", update("rest", start, start - hour))
+        assertEquals("not_found", update("nobody", start, start - hour))
+        assertEquals("invalid", update("work", start, System.currentTimeMillis() + hour))
+        assertEquals(start, runningRecords().single().timeStarted)
+    }
+
+    private fun runningRecords(): List<RunningRecord> = runBlocking { runningRecordInteractor.getAll() }
 
     private fun records(): List<Record> = runBlocking { testUtils.recordInteractor.getAll() }
 

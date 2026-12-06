@@ -8,29 +8,30 @@ import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_ADD_RECORD
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_AUTOMATIC_BACKUP
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_AUTOMATIC_EXPORT
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_CHANGE_RECORD
-import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_REMOVE_RECORD
-import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_UPDATE_RECORD
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_CREATE_RECORD_TAG
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_ACTIVITIES
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_RECORDS
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_RUNNING
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_STATISTICS
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_REMOVE_RECORD
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_RESTART_ACTIVITY
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_START_ACTIVITY
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_ACTIVITY
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_ALL_ACTIVITIES
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_LONGEST_ACTIVITY
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_SHORTEST_ACTIVITY
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_UPDATE_RECORD
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_UPDATE_RUNNING_RECORD
 import com.example.util.simpletimetracker.core.utils.EXTERNAL_ACTIONS
 import com.example.util.simpletimetracker.core.utils.EXTRA_ACTIVITY_NAME
 import com.example.util.simpletimetracker.core.utils.EXTRA_ANSWER_TYPE
 import com.example.util.simpletimetracker.core.utils.EXTRA_FILTER_TYPE
 import com.example.util.simpletimetracker.core.utils.EXTRA_FIND_RECORD_MODE
 import com.example.util.simpletimetracker.core.utils.EXTRA_FIND_RECORD_TIME_STARTED
-import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_ID
 import com.example.util.simpletimetracker.core.utils.EXTRA_FIND_RECORD_WITH_ACTIVITY_NAME
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_COMMENT
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_COMMENT_MODE
+import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_ID
 import com.example.util.simpletimetracker.core.utils.EXTRA_COLOR
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_TAG_NAME
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_TIME_ENDED
@@ -157,7 +158,7 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
                     commentMode = commentMode,
                 )
             }
-            // Answered in the result data too, so the caller knows it happened.
+            // These answer in the result data: ok, not_found or invalid.
             ACTION_EXTERNAL_UPDATE_RECORD -> {
                 result.resultData = externalController.onActionExternalRecordUpdate(
                     id = intent.getStringExtra(EXTRA_RECORD_ID),
@@ -171,6 +172,13 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
                 result.resultData = externalController.onActionExternalRecordRemove(
                     id = intent.getStringExtra(EXTRA_RECORD_ID),
                     expectedTimeStarted = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED),
+                )
+            }
+            ACTION_EXTERNAL_UPDATE_RUNNING_RECORD -> {
+                result.resultData = externalController.onActionExternalRunningRecordUpdate(
+                    name = intent.getStringExtra(EXTRA_ACTIVITY_NAME),
+                    expectedTimeStarted = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED),
+                    timeStarted = intent.getStringExtra(EXTRA_RECORD_TIME_STARTED),
                 )
             }
             ACTION_EXTERNAL_CREATE_RECORD_TAG -> {

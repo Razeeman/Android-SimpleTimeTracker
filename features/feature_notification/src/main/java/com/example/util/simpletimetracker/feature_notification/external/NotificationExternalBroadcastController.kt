@@ -176,6 +176,20 @@ class NotificationExternalBroadcastController @Inject constructor(
         }
     }
 
+    suspend fun onActionExternalRunningRecordUpdate(
+        name: String?,
+        expectedTimeStarted: String?,
+        timeStarted: String?,
+    ): String {
+        return mutex.withLock {
+            externalBroadcastInteractor.onRunningRecordUpdate(
+                name = name,
+                expectedTimeStarted = expectedTimeStarted,
+                timeStarted = timeStarted,
+            )
+        }
+    }
+
     suspend fun onActionExternalRecordTagAdd(
         name: String?,
         icon: String?,
