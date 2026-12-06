@@ -21,6 +21,7 @@ interface StatisticsDetailViewModelDelegate {
 
     fun attach(parent: Parent)
     fun getViewData(): StatisticsDetailViewData? = null
+    fun getViewDataBlocks(): List<StatisticsDetailViewData> = listOfNotNull(getViewData())
     fun updateViewData(animate: Boolean = true) = Unit
     fun initialize(extra: StatisticsDetailParams) = Unit
     fun onVisible() = Unit

@@ -12,7 +12,6 @@ import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTyp
 import com.example.util.simpletimetracker.domain.recordType.model.RecordType
 import com.example.util.simpletimetracker.domain.statistics.mapper.StatisticsDurationWithoutOverlapsMapper
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
-import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCardDoubleViewData
@@ -39,7 +38,7 @@ class StatisticsDetailStatsInteractor @Inject constructor(
         showComparison: Boolean,
         rangeLength: RangeLength,
         rangePosition: Int,
-    ): List<ViewHolderType> = withContext(Dispatchers.Default) {
+    ): StatsViewData = withContext(Dispatchers.Default) {
         val isDarkTheme = prefsInteractor.getDarkMode()
         val firstDayOfWeek = prefsInteractor.getFirstDayOfWeek()
         val startOfDayShift = prefsInteractor.getStartOfDayShift()
@@ -77,7 +76,7 @@ class StatisticsDetailStatsInteractor @Inject constructor(
         )
     }
 
-    fun getEmptyStatsViewData(): List<ViewHolderType> {
+    fun getEmptyStatsViewData(): StatsViewData {
         return mapToStatsViewData(
             totalDuration = "",
             compareTotalDuration = "",
@@ -111,7 +110,7 @@ class StatisticsDetailStatsInteractor @Inject constructor(
         useMilitaryTime: Boolean,
         durationFormat: DurationFormat,
         showSeconds: Boolean,
-    ): List<ViewHolderType> {
+    ): StatsViewData {
         val typesMap = types.associateBy { it.id }
         val recordsSorted = records.sortedBy { it.timeStarted }
         val durations = records.map(RecordBase::duration)
@@ -308,7 +307,7 @@ class StatisticsDetailStatsInteractor @Inject constructor(
         compareLastRecord: String,
         firstRecordClickMessage: String?,
         lastRecordClickMessage: String?,
-    ): List<ViewHolderType> {
+    ): StatsViewData {
         val totalDuration = listOf(
             StatisticsDetailCardInternalViewData(
                 value = totalDuration,
@@ -373,24 +372,31 @@ class StatisticsDetailStatsInteractor @Inject constructor(
             ),
         )
 
-        return listOf(
-            StatisticsDetailCardDoubleViewData(
+        return StatsViewData(
+            total = StatisticsDetailCardDoubleViewData(
                 block = StatisticsDetailBlock.Total,
                 first = totalDuration,
                 second = timesTracked,
             ),
-            StatisticsDetailCardViewData(
-                block = StatisticsDetailBlock.Average,
-                title = resourceRepo.getString(R.string.statistics_detail_record_length),
-                marginTopDp = 4,
-                data = averageRecord,
-            ),
-            StatisticsDetailCardViewData(
-                block = StatisticsDetailBlock.Dates,
-                title = resourceRepo.getString(R.string.statistics_detail_record_time),
-                marginTopDp = 4,
-                data = datesTracked,
+            details = listOf(
+                StatisticsDetailCardViewData(
+                    block = StatisticsDetailBlock.Average,
+                    title = resourceRepo.getString(R.string.statistics_detail_record_length),
+                    marginTopDp = 4,
+                    data = averageRecord,
+                ),
+                StatisticsDetailCardViewData(
+                    block = StatisticsDetailBlock.Dates,
+                    title = resourceRepo.getString(R.string.statistics_detail_record_time),
+                    marginTopDp = 4,
+                    data = datesTracked,
+                ),
             ),
         )
     }
+
+    data class StatsViewData(
+        val total: StatisticsDetailCardDoubleViewData,
+        val details: List<StatisticsDetailCardViewData>,
+    )
 }

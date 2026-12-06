@@ -4,8 +4,9 @@ import androidx.lifecycle.LiveData
 import com.example.util.simpletimetracker.core.base.ViewModelDelegate
 import com.example.util.simpletimetracker.core.extension.lazySuspend
 import com.example.util.simpletimetracker.core.extension.set
-import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_statistics_detail.interactor.StatisticsDetailStatsInteractor
+import com.example.util.simpletimetracker.feature_statistics_detail.interactor.StatisticsDetailStatsInteractor.StatsViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.mapper.mapItem
 import com.example.util.simpletimetracker.feature_statistics_detail.mapper.mapItems
 import com.example.util.simpletimetracker.feature_statistics_detail.mapper.mapToViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailViewData
@@ -16,7 +17,7 @@ class StatisticsDetailStatsViewModelDelegate @Inject constructor(
     private val statsInteractor: StatisticsDetailStatsInteractor,
 ) : StatisticsDetailViewModelDelegate, ViewModelDelegate() {
 
-    val viewData: LiveData<List<ViewHolderType>> by lazySuspend {
+    private val viewData: LiveData<StatsViewData?> by lazySuspend {
         loadEmptyViewData().also { parent?.updateContent() }
     }
 
@@ -26,8 +27,12 @@ class StatisticsDetailStatsViewModelDelegate @Inject constructor(
         this.parent = parent
     }
 
-    override fun getViewData(): StatisticsDetailViewData? {
-        return viewData.value?.mapItems()?.let(::mapToViewData)
+    override fun getViewDataBlocks(): List<StatisticsDetailViewData> {
+        val data = viewData.value ?: return emptyList()
+        return listOf(
+            Total.mapToViewData(listOf(data.total.mapItem())),
+            Details.mapToViewData(data.details.mapItems()),
+        )
     }
 
     override fun updateViewData(animate: Boolean) {
@@ -37,12 +42,12 @@ class StatisticsDetailStatsViewModelDelegate @Inject constructor(
         }
     }
 
-    private fun loadEmptyViewData(): List<ViewHolderType> {
+    private fun loadEmptyViewData(): StatsViewData {
         return statsInteractor.getEmptyStatsViewData()
     }
 
-    private suspend fun loadViewData(): List<ViewHolderType> {
-        val parent = parent ?: return emptyList()
+    private suspend fun loadViewData(): StatsViewData? {
+        val parent = parent ?: return null
 
         return statsInteractor.getStatsViewData(
             records = parent.records,
@@ -53,5 +58,7 @@ class StatisticsDetailStatsViewModelDelegate @Inject constructor(
         )
     }
 
-    companion object : StatisticsDetailViewData.Key
+    object Total : StatisticsDetailViewData.Key
+
+    object Details : StatisticsDetailViewData.Key
 }

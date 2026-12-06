@@ -24,24 +24,24 @@ class StatisticsDetailContentInteractor @Inject constructor() {
         delegates: List<StatisticsDetailViewModelDelegate>,
     ): List<ViewHolderType> {
         val viewData = delegates
-            .mapNotNull { it.getViewData() }
+            .flatMap { it.getViewDataBlocks() }
             .associateBy { it.key }
 
         return getBlocksOrder()
-            .mapNotNull { key -> viewData[key]?.data }
-            .flatten()
+            .flatMap { key -> viewData[key]?.data.orEmpty() }
             .map { item -> item.itemProducer?.invoke(previewViewData) ?: item.item }
     }
 
     private fun getBlocksOrder(): List<StatisticsDetailViewData.Key> {
         return listOf(
             StatisticsDetailPreviewViewModelDelegate,
+            StatisticsDetailStatsViewModelDelegate.Total,
             StatisticsDetailChartViewModelDelegate,
             StatisticsDetailDailyCalendarViewModelDelegate,
-            StatisticsDetailStatsViewModelDelegate,
+            StatisticsDetailStatsViewModelDelegate.Details,
+            StatisticsDetailDurationSplitViewModelDelegate,
             StatisticsDetailStreaksViewModelDelegate,
             StatisticsDetailSplitChartViewModelDelegate,
-            StatisticsDetailDurationSplitViewModelDelegate,
             StatisticsDetailNextActivitiesViewModelDelegate,
             StatisticsDetailGoalsViewModelDelegate,
             StatisticsDetailTagValueViewModelDelegate,
