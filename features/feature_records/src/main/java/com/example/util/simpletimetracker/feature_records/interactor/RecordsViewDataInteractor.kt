@@ -85,7 +85,8 @@ class RecordsViewDataInteractor @Inject constructor(
         val firstDayOfWeek = prefsInteractor.getFirstDayOfWeek()
         val showUntrackedInRecords = prefsInteractor.getShowUntrackedInRecords()
         val reverseOrder = prefsInteractor.getReverseOrderInCalendar()
-        val recordTypes = recordTypeInteractor.getAll().associateBy(RecordType::id)
+        val orderedRecordTypes = recordTypeInteractor.getAll()
+        val recordTypes = orderedRecordTypes.associateBy(RecordType::id)
         val filterType = prefsInteractor.getListFilterType()
         val recordTags = recordTagInteractor.getAll()
         val goals = recordTypeGoalInteractor.getAllTypeGoals().groupBy { it.idData.value }
@@ -142,8 +143,10 @@ class RecordsViewDataInteractor @Inject constructor(
             )
         }.let { data ->
             if (isCalendarView) {
+                val activityRanks = orderedRecordTypes.mapIndexed { rank, type -> type.id to rank }.toMap()
                 mapCalendarData(
                     data = data,
+                    activityRanks = activityRanks,
                     calendar = calendar,
                     startOfDayShift = startOfDayShift,
                     shift = shift,
@@ -165,6 +168,7 @@ class RecordsViewDataInteractor @Inject constructor(
 
     private fun mapCalendarData(
         data: List<ViewDataIntermediate>,
+        activityRanks: Map<Long, Int>,
         calendar: Calendar,
         startOfDayShift: Long,
         shift: Int,
@@ -198,6 +202,7 @@ class RecordsViewDataInteractor @Inject constructor(
                 val points = column.records.map { record ->
                     mapToCalendarPoint(
                         holder = record,
+                        activityRank = activityRanks[record.typeId],
                         calendar = calendar,
                         startOfDayShift = startOfDayShift,
                         rangeStart = column.rangeStart,
@@ -397,6 +402,7 @@ class RecordsViewDataInteractor @Inject constructor(
 
     private fun mapToCalendarPoint(
         holder: RecordHolder<Data>,
+        activityRank: Int?,
         calendar: Calendar,
         startOfDayShift: Long,
         rangeStart: Long,
@@ -436,6 +442,7 @@ class RecordsViewDataInteractor @Inject constructor(
             start = start - startOfDayShift,
             end = end - startOfDayShift,
             isSelected = isSelected,
+            activityRank = activityRank,
             data = when (val data = holder.data) {
                 is Data.RecordData -> {
                     RecordsCalendarViewData.Point.Data.RecordData(data.value)
