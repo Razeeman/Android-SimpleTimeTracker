@@ -8,8 +8,10 @@ import com.example.util.simpletimetracker.domain.recordTag.interactor.GetSelecta
 import com.example.util.simpletimetracker.domain.record.interactor.RecordInteractor
 import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTypeInteractor
 import com.example.util.simpletimetracker.domain.record.interactor.RecordsUpdateInteractor
+import com.example.util.simpletimetracker.domain.record.interactor.RemoveRecordMediator
 import com.example.util.simpletimetracker.domain.record.interactor.RemoveRunningRecordMediator
 import com.example.util.simpletimetracker.domain.record.interactor.RunningRecordInteractor
+import com.example.util.simpletimetracker.domain.notifications.interactor.UpdateExternalViewsInteractor
 import com.example.util.simpletimetracker.domain.notifications.model.ExternalActionCommentMode
 import com.example.util.simpletimetracker.domain.notifications.model.ExternalActionFindRecordMode
 import com.example.util.simpletimetracker.domain.notifications.model.ExternalCommandStatus
@@ -35,6 +37,8 @@ class ExternalBroadcastInteractor @Inject constructor(
     private val recordsUpdateInteractor: RecordsUpdateInteractor,
     private val recordTagInteractor: RecordTagInteractor,
     private val recordTypeToTagInteractor: RecordTypeToTagInteractor,
+    private val removeRecordMediator: RemoveRecordMediator,
+    private val externalViewsInteractor: UpdateExternalViewsInteractor,
 ) {
 
     suspend fun onActionActivityStart(
@@ -210,6 +214,94 @@ class ExternalBroadcastInteractor @Inject constructor(
         }
     }
 
+    /**
+     * Changes one finished record, found by [id], the way the record editor saves it: its
+     * activity ([name]), start and end, each only if given. Comment and tags stay. With
+     * [expectedTimeStarted], only if the record still starts then, so a caller working
+     * from old data changes nothing.
+     */
+    suspend fun onRecordUpdate(
+        id: String?,
+        expectedTimeStarted: String?,
+        name: String?,
+        timeStarted: String?,
+        timeEnded: String?,
+    ): String {
+        val record = findRecord(id, expectedTimeStarted) ?: return ANSWER_NOT_FOUND
+        val typeId = if (name != null) getTypeIdByName(name) ?: return ANSWER_INVALID else record.typeId
+        val newTimeStarted = if (timeStarted != null) parseTimestamp(timeStarted) ?: return ANSWER_INVALID else record.timeStarted
+        val newTimeEnded = if (timeEnded != null) parseTimestamp(timeEnded) ?: return ANSWER_INVALID else record.timeEnded
+        if (newTimeEnded <= newTimeStarted) return ANSWER_INVALID
+
+        addRecordMediator.add(
+            record.copy(typeId = typeId, timeStarted = newTimeStarted, timeEnded = newTimeEnded),
+        )
+        if (typeId != record.typeId) {
+            externalViewsInteractor.onRecordChangeType(listOf(record.typeId))
+        }
+        recordsUpdateInteractor.send()
+        return ANSWER_OK
+    }
+
+    /**
+     * Removes one finished record, found by [id], the way deleting it in the app does.
+     * With [expectedTimeStarted], only if it still starts then.
+     */
+    suspend fun onRecordRemove(
+        id: String?,
+        expectedTimeStarted: String?,
+    ): String {
+        val record = findRecord(id, expectedTimeStarted) ?: return ANSWER_NOT_FOUND
+        removeRecordMediator.remove(
+            recordIds = listOf(record.id),
+            typeIds = listOf(record.typeId),
+            tagIds = record.tags.map(RecordBase.Tag::tagId).distinct(),
+        )
+        recordsUpdateInteractor.send()
+        return ANSWER_OK
+    }
+
+    /**
+     * Moves the start of the running [name] to [timeStarted] (not later than now), the
+     * way the running record editor saves it: comment and tags stay, a running pomodoro
+     * carries on, and no start reminders fire. With [expectedTimeStarted], only if it
+     * still starts then.
+     */
+    suspend fun onRunningRecordUpdate(
+        name: String?,
+        expectedTimeStarted: String?,
+        timeStarted: String?,
+    ): String {
+        val typeId = name?.let { getTypeIdByName(it) } ?: return ANSWER_NOT_FOUND
+        val record = runningRecordInteractor.get(typeId) ?: return ANSWER_NOT_FOUND
+        if (expectedTimeStarted != null && parseTimestamp(expectedTimeStarted) != record.timeStarted) {
+            return ANSWER_NOT_FOUND
+        }
+        val newTimeStarted = timeStarted?.let(::parseTimestamp) ?: return ANSWER_INVALID
+        if (newTimeStarted > System.currentTimeMillis()) return ANSWER_INVALID
+
+        removeRunningRecordMediator.remove(
+            typeId = typeId,
+            updateWidgets = false,
+            updateNotificationSwitch = false,
+            checkPomodoroStop = false,
+        )
+        addRunningRecordMediator.addAfterChange(
+            typeId = typeId,
+            timeStarted = newTimeStarted,
+            comment = record.comment,
+            tags = record.tags,
+        )
+        return ANSWER_OK
+    }
+
+    // Finished records only: a running record's id is its activity's id, not a record's.
+    private suspend fun findRecord(id: String?, expectedTimeStarted: String?): Record? {
+        val record = id?.toLongOrNull()?.let { recordInteractor.get(it) } ?: return null
+        if (expectedTimeStarted != null && parseTimestamp(expectedTimeStarted) != record.timeStarted) return null
+        return record
+    }
+
     suspend fun onRecordTagAdd(
         name: String?,
         icon: String?,
@@ -301,5 +393,9 @@ class ExternalBroadcastInteractor @Inject constructor(
 
     companion object {
         private val dateTimeFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
+
+        private const val ANSWER_OK = "ok"
+        private const val ANSWER_NOT_FOUND = "not_found"
+        private const val ANSWER_INVALID = "invalid"
     }
 }

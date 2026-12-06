@@ -13,20 +13,25 @@ import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_ACTIV
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_RECORDS
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_RUNNING
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_STATISTICS
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_REMOVE_RECORD
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_RESTART_ACTIVITY
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_START_ACTIVITY
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_ACTIVITY
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_ALL_ACTIVITIES
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_LONGEST_ACTIVITY
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_SHORTEST_ACTIVITY
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_UPDATE_RECORD
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_UPDATE_RUNNING_RECORD
 import com.example.util.simpletimetracker.core.utils.EXTERNAL_ACTIONS
 import com.example.util.simpletimetracker.core.utils.EXTRA_ACTIVITY_NAME
 import com.example.util.simpletimetracker.core.utils.EXTRA_ANSWER_TYPE
 import com.example.util.simpletimetracker.core.utils.EXTRA_FILTER_TYPE
 import com.example.util.simpletimetracker.core.utils.EXTRA_FIND_RECORD_MODE
+import com.example.util.simpletimetracker.core.utils.EXTRA_FIND_RECORD_TIME_STARTED
 import com.example.util.simpletimetracker.core.utils.EXTRA_FIND_RECORD_WITH_ACTIVITY_NAME
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_COMMENT
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_COMMENT_MODE
+import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_ID
 import com.example.util.simpletimetracker.core.utils.EXTRA_COLOR
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_TAG_NAME
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_TIME_ENDED
@@ -56,10 +61,14 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
         val action = intent?.action ?: return
         if (action !in EXTERNAL_ACTIONS) return
-        goAsync { handleIntent(intent, action) }
+        goAsync { result -> handleIntent(intent, action, result) }
     }
 
-    private suspend fun handleIntent(intent: Intent, action: String) {
+    private suspend fun handleIntent(
+        intent: Intent,
+        action: String,
+        result: BroadcastReceiver.PendingResult,
+    ) {
         when (action) {
             ACTION_EXTERNAL_AUTOMATIC_BACKUP -> {
                 try {
@@ -149,6 +158,29 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
                     commentMode = commentMode,
                 )
             }
+            // These answer in the result data: ok, not_found or invalid.
+            ACTION_EXTERNAL_UPDATE_RECORD -> {
+                result.resultData = externalController.onActionExternalRecordUpdate(
+                    id = intent.getStringExtra(EXTRA_RECORD_ID),
+                    expectedTimeStarted = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED),
+                    name = intent.getStringExtra(EXTRA_ACTIVITY_NAME),
+                    timeStarted = intent.getStringExtra(EXTRA_RECORD_TIME_STARTED),
+                    timeEnded = intent.getStringExtra(EXTRA_RECORD_TIME_ENDED),
+                )
+            }
+            ACTION_EXTERNAL_REMOVE_RECORD -> {
+                result.resultData = externalController.onActionExternalRecordRemove(
+                    id = intent.getStringExtra(EXTRA_RECORD_ID),
+                    expectedTimeStarted = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED),
+                )
+            }
+            ACTION_EXTERNAL_UPDATE_RUNNING_RECORD -> {
+                result.resultData = externalController.onActionExternalRunningRecordUpdate(
+                    name = intent.getStringExtra(EXTRA_ACTIVITY_NAME),
+                    expectedTimeStarted = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED),
+                    timeStarted = intent.getStringExtra(EXTRA_RECORD_TIME_STARTED),
+                )
+            }
             ACTION_EXTERNAL_CREATE_RECORD_TAG -> {
                 val name = intent.getStringExtra(EXTRA_RECORD_TAG_NAME)
                 val icon = intent.getStringExtra(EXTRA_RECORD_TYPE_ICON)
@@ -162,21 +194,23 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
                     color = color,
                 )
             }
+            // Answer is also set as result data, so ordered broadcasts
+            // (ex. "adb shell am broadcast") can read it without a receiver.
             ACTION_EXTERNAL_QUERY_ACTIVITIES -> {
                 val answerType = intent.getStringExtra(EXTRA_ANSWER_TYPE)
-                externalController.onActionExternalQueryActivities(answerType)
+                result.resultData = externalController.onActionExternalQueryActivities(answerType)
             }
             ACTION_EXTERNAL_QUERY_RUNNING -> {
                 val answerType = intent.getStringExtra(EXTRA_ANSWER_TYPE)
-                externalController.onActionExternalQueryRunning(answerType)
+                result.resultData = externalController.onActionExternalQueryRunning(answerType)
             }
             ACTION_EXTERNAL_QUERY_RECORDS -> {
-                externalController.onActionExternalQueryRecords(
+                result.resultData = externalController.onActionExternalQueryRecords(
                     shift = intent.getShiftExtra(),
                 )
             }
             ACTION_EXTERNAL_QUERY_STATISTICS -> {
-                externalController.onActionExternalQueryStatistics(
+                result.resultData = externalController.onActionExternalQueryStatistics(
                     shift = intent.getShiftExtra(),
                     filterType = intent.getStringExtra(EXTRA_FILTER_TYPE),
                 )

@@ -144,6 +144,20 @@ class ExternalQueryBroadcastTest : BaseUiTest() {
         assertTrue(jsonData.contains("\"id\""))
     }
 
+    @Test
+    fun queryRunningOrderedReturnsResultData() {
+        enableReceiveQueries()
+        testUtils.addActivity("work")
+        val timeStarted = System.currentTimeMillis() - TimeUnit.MINUTES.toMillis(5)
+        testUtils.addRunningRecord("work", timeStarted = timeStarted)
+
+        val data = sendOrderedAndAwaitResult(
+            queryAction = ACTION_EXTERNAL_QUERY_RUNNING,
+        )
+
+        assertEquals("work:${timeStarted / 1000}", data)
+    }
+
     private fun enableReceiveQueries() = runBlocking {
         prefsInteractor.setAutomatedTrackingReceiveQueries(true)
     }
@@ -177,6 +191,25 @@ class ExternalQueryBroadcastTest : BaseUiTest() {
         } finally {
             context.unregisterReceiver(receiver)
         }
+        return data
+    }
+
+    private fun sendOrderedAndAwaitResult(
+        queryAction: String,
+        timeoutSeconds: Long = 5,
+    ): String? {
+        val latch = CountDownLatch(1)
+        var data: String? = null
+        val resultReceiver = object : BroadcastReceiver() {
+            override fun onReceive(receiverContext: Context?, intent: Intent?) {
+                data = resultData
+                latch.countDown()
+            }
+        }
+        Intent(queryAction).apply {
+            setPackage(context.packageName)
+        }.let { context.sendOrderedBroadcast(it, null, resultReceiver, null, 0, null, null) }
+        latch.await(timeoutSeconds, TimeUnit.SECONDS)
         return data
     }
 }
