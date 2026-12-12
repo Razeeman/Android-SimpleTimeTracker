@@ -282,11 +282,12 @@ class StatisticsDetailTagValueTest : BaseUiTest() {
 
     private fun BaseUiTest.checkRangeAverages(
         rangeId: Int,
-        average: String = "",
+        average: String,
         averageNonEmpty: String,
     ) {
         checkRangeAverages(
             block = StatisticsDetailBlock.TagValuesRangeAverages,
+            nonEmptyBlock = StatisticsDetailBlock.TagValuesRangeAveragesNonEmpty,
             rangeId = rangeId,
             average = average,
             averageNonEmpty = averageNonEmpty,
@@ -298,9 +299,30 @@ class StatisticsDetailTagValueTest : BaseUiTest() {
         total: String?,
         max: String,
     ) {
-        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.TagValuesTotals)
-        checkCard(coreR.string.records_filter_duration_min, min)
-        total?.let { checkCard(coreR.string.statistics_detail_total_duration, total) }
-        checkCard(coreR.string.records_filter_duration_max, max)
+        val blocks = listOfNotNull(
+            StatisticsDetailBlock.TagValuesMin,
+            StatisticsDetailBlock.TagValuesTotal.takeIf { total != null },
+            StatisticsDetailBlock.TagValuesMax,
+        )
+        checkStatisticsValueRowOrder(*blocks.toTypedArray())
+        checkStatisticsValueRow(
+            block = StatisticsDetailBlock.TagValuesMin,
+            label = getString(coreR.string.records_filter_duration_min),
+            value = min,
+        )
+        if (total == null) {
+            checkNoStatisticsValueRows(StatisticsDetailBlock.TagValuesTotal)
+        } else {
+            checkStatisticsValueRow(
+                block = StatisticsDetailBlock.TagValuesTotal,
+                label = getString(coreR.string.statistics_detail_total_duration),
+                value = total,
+            )
+        }
+        checkStatisticsValueRow(
+            block = StatisticsDetailBlock.TagValuesMax,
+            label = getString(coreR.string.records_filter_duration_max),
+            value = max,
+        )
     }
 }
