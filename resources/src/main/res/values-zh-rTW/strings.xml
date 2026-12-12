@@ -19,29 +19,29 @@
     <string name="something_preselected">已預選</string>
     <string name="select_all">全選</string>
     <string name="select_nothing">不選擇任何內容</string>
-    <string name="no_data">沒有數據</string>
+    <string name="no_data">沒有資料</string>
     <string name="general_error">出了點問題。請重試或重新啟動應用程式。</string>
     <string name="copied_to_clipboard">已複製到剪貼簿</string>
     <string name="search_hint">搜尋</string>
     <string name="enable_search_hint">啟用搜尋</string>
-    <string name="help">幫助</string>
+    <string name="help">說明</string>
 
     <!--  Range selection  -->
     <string name="title_yesterday">昨天</string>
     <string name="title_today">今天</string>
     <string name="title_tomorrow">明天</string>
-    <string name="title_this_week">本周</string>
+    <string name="title_this_week">本週</string>
     <string name="title_this_month">這個月</string>
     <string name="title_this_year">今年</string>
 
     <string name="range_day">日</string>
-    <string name="range_week">周</string>
+    <string name="range_week">週</string>
     <string name="range_month">月</string>
     <string name="range_year">年</string>
     <string name="range_overall">全部</string>
     <string name="range_custom">範圍</string>
-    <string name="range_select_day">選擇日</string>
-    <string name="range_select_week">選擇周</string>
+    <string name="range_select_day">選擇日期</string>
+    <string name="range_select_week">選擇週</string>
     <string name="range_select_month">選擇月</string>
     <string name="range_select_year">選擇年</string>
     <string name="range_select_range">選擇範圍</string>
@@ -53,7 +53,7 @@
         <!--        <item quantity="two">最後 %s 天</item>-->
         <!--        <item quantity="few">最後 %s 天</item>-->
         <!--        <item quantity="many">最後 %s 天</item>-->
-        <item quantity="other">最後 %s 天</item>
+        <item quantity="other">最近 %s 天</item>
     </plurals>
 
     <string name="ok">確定</string>
@@ -68,21 +68,21 @@
     <string name="hours">小時</string>
     <string name="minutes">分鐘</string>
 
-    <string name="untracked_time_name">不追蹤</string>
+    <string name="untracked_time_name">未追蹤</string>
     <string name="uncategorized_time_name">未分類</string>
     <string name="multitask_time_name">多任務</string>
-    <string name="record_types_empty">未有已加入的活動</string>
+    <string name="record_types_empty">尚未新增任何活動</string>
     <string name="record_tag_selection_hint">選擇記錄標記</string>
     <string name="time_now">現在</string>
     <string name="cannot_be_in_the_future">時間不能為未來</string>
 
     <!--  Records  -->
     <string name="record_removed">紀錄 %s 已移除</string>
-    <string name="record_removed_undo">撤銷</string>
+    <string name="record_removed_undo">復原</string>
     <string name="records_hint">點擊紀錄來編輯</string>
     <string name="records_add_record">新增紀錄</string>
-    <string name="records_switch_to_calendar">切換到行事曆視圖</string>
-    <string name="records_switch_to_list">切換到列表視圖</string>
+    <string name="records_switch_to_calendar">切換到行事曆檢視</string>
+    <string name="records_switch_to_list">切換到清單檢視</string>
     <string name="no_records_exist">記錄將顯示在這裡</string>
     <string name="record_add_hint">點擊%s以新增記錄</string>
     <string name="record_date_hint">點擊日期按鈕以選擇日期</string>
@@ -90,9 +90,9 @@
     <!--  Statistics  -->
     <string name="statistics_total_tracked">總計已追蹤</string>
     <string name="statistics_total_tracked_short">總計</string>
-    <string name="statistics_hint">點擊於卡片上來檢視詳細統計</string>
+    <string name="statistics_hint">點擊卡片檢視詳細統計</string>
     <string name="statistics_daily_calendar_hint">每日日曆</string>
-    <string name="no_statistics_exist">統計數據將顯示在這裡</string>
+    <string name="no_statistics_exist">統計資料將顯示在這裡</string>
 
     <!--  Goals  -->
     <string name="no_goals_exist">目標將顯示在此處</string>
@@ -105,8 +105,8 @@
     <!--  Categories  -->
     <string name="categories_title">分類與標記</string>
     <string name="categories_edit_hint">點選卡片編輯</string>
-    <string name="categories_record_type_hint">指派一樣分類來區別不同活動檢視它們的群組統計</string>
-    <string name="categories_record_hint">指派不同標記來記錄它們不同之處</string>
+    <string name="categories_record_type_hint">將相同分類指派給不同活動，即可檢視它們的合併統計</string>
+    <string name="categories_record_hint">指派不同標記給記錄，以便區分</string>
     <string name="categories_add_category">新增分類</string>
     <string name="categories_add_record_tag">新增紀錄標記</string>
     <string name="categories_show_relations">顯示關聯</string>
@@ -115,7 +115,7 @@
 • <custom-color-3>高效</custom-color-3>分類可能包括<custom-color-3>閱讀</custom-color-3>和<custom-color-3>健身</custom-color-3>。<br><br>
 • <custom-color-1>休閒</custom-color-1>分類可能包括<custom-color-1>電視</custom-color-1>和<custom-color-1>遊戲</custom-color-1>。<br><br>
 這能讓你了解自己總共花了多少時間在高效與低效的活動上。<br><br>
-<b>標籤</b>可以讓你為特定活動添加更多細節。例如：<br><br>
+<b>標籤</b>可以讓你為特定活動新增更多細節。例如：<br><br>
 • 對於<custom-color-3>閱讀</custom-color-3>活動，可以使用<custom-color-3>一九八四</custom-color-3>或<custom-color-3>哈利波特</custom-color-3>等標籤來追蹤閱讀每本書的時間。<br><br>
 • 對於<custom-color-10>工作</custom-color-10>活動，可以使用<custom-color-10>在家</custom-color-10>和<custom-color-10>辦公室</custom-color-10>等標籤來區分工作地點。<br>
     ]]></string>
@@ -128,12 +128,12 @@
     <string name="change_category_message_choose_name">選擇名稱</string>
 
     <!--  Change record tag  -->
-    <string name="change_record_tag_archived">標記已歸檔</string>
+    <string name="change_record_tag_archived">標記已封存</string>
     <string name="change_record_tag_default_hint">預設分配</string>
     <string name="change_record_tag_type_general">通用</string>
-    <string name="change_record_tag_type_general_hint">已能指派任何活動給紀錄</string>
+    <string name="change_record_tag_type_general_hint">可指派給任何活動的紀錄</string>
     <string name="change_record_tag_type_typed_hint">只能指派給指定活動的紀錄</string>
-    <string name="change_record_tag_select_activity_hint">從活動中獲取顏色和圖標</string>
+    <string name="change_record_tag_select_activity_hint">取用活動的顏色和圖示</string>
     <string name="change_record_tag_default_types_hint">當啟動選定活動的計時器時，預設會指派標籤</string>
     <string name="change_record_type_value_type_field">數值</string>
     <string name="change_record_type_value_type_hint">在使用此標籤標記紀錄時分配一個數值。可用於追蹤心情、生產力、閱讀頁數、步行步數等。</string>
@@ -147,24 +147,24 @@
     <string name="change_record_comment_field">註解</string>
     <string name="change_record_comment_hint">輸入新註解</string>
     <string name="change_record_actions_hint">動作</string>
-    <string name="change_record_last_comments_hint">最後註解</string>
+    <string name="change_record_last_comments_hint">最近的註解</string>
     <string name="change_record_favourite_comments_hint">最喜歡的</string>
-    <string name="change_record_favourite_comments_hint_long">收藏評論</string>
+    <string name="change_record_favourite_comments_hint_long">收藏的註解</string>
     <string name="change_record_favourite_activity_selection">僅對所選活動設為收藏</string>
-    <string name="change_record_similar_comments_hint">類似評論</string>
+    <string name="change_record_similar_comments_hint">類似註解</string>
     <string name="change_record_categories_empty">沒有新增紀錄標記</string>
     <string name="change_record_save">儲存</string>
-    <string name="change_record_untagged">已取消標記</string>
+    <string name="change_record_untagged">未標記</string>
     <string name="change_record_tag_from_other_activity">分配給其他活動</string>
     <string name="change_running_record_removed">執行中的活動已移除</string>
-    <string name="change_record_split">相除</string>
-    <string name="change_record_split_hint">現有紀錄將會切成兩個指定的時間點</string>
+    <string name="change_record_split">分割</string>
+    <string name="change_record_split_hint">將在指定的時間點把目前紀錄切成兩筆</string>
     <string name="change_record_continue">繼續</string>
-    <string name="change_record_continue_hint">現有紀錄將會移除與繼續追總此活動</string>
+    <string name="change_record_continue_hint">將移除目前紀錄，並繼續追蹤此活動</string>
     <string name="change_record_repeat">@string/running_records_repeat</string>
     <string name="change_record_repeat_hint">將重複追蹤此活動</string>
     <string name="change_record_duplicate">複製</string>
-    <string name="change_record_duplicate_hint">將創建此記錄的副本</string>
+    <string name="change_record_duplicate_hint">將建立此記錄的副本</string>
     <string name="change_record_move">移動</string>
     <string name="change_record_move_hint">將更改開始時間而不改變持續時間</string>
     <string name="change_record_merge">合併</string>
@@ -176,19 +176,19 @@
     <string name="change_record_shortcut_hint">將在主頁籤建立一個包含預先選擇的標籤和註解的捷徑，以便更快存取</string>
     <string name="change_record_change_prev_record">也會改變前筆紀錄的時間</string>
     <string name="change_record_change_adjacent_records">也會改變鄰近紀錄的時間</string>
-    <string name="change_record_change_prev">以前的</string>
-    <string name="change_record_change_next">下一個</string>
+    <string name="change_record_change_prev">上一筆</string>
+    <string name="change_record_change_next">下一筆</string>
     <string name="change_record_change_overlapped">重疊</string>
     <string name="change_record_change_overlapped_hint">記錄完全重疊，將刪除</string>
     <string name="change_record_untracked_time_hint">未追蹤時間是指沒有追蹤任何活動的時間。</string>
-    <string name="change_record_previous_not_found">未找到先前的記錄</string>
-    <string name="change_record_next_not_found">未找到下一紀錄</string>
+    <string name="change_record_previous_not_found">找不到上一筆記錄</string>
+    <string name="change_record_next_not_found">找不到下一筆記錄</string>
     <string name="change_record_date_time_start">開始</string>
-    <string name="change_record_date_time_end">結尾</string>
-    <string name="change_record_date_time_duration">期間</string>
+    <string name="change_record_date_time_end">結束</string>
+    <string name="change_record_date_time_duration">時長</string>
 
     <!--  Change record type  -->
-    <string name="change_record_type_archived">已備存活動</string>
+    <string name="change_record_type_archived">活動已封存</string>
     <string name="change_record_type_name_hint">輸入新名稱</string>
     <string name="change_record_type_new_icon_text_hint">輸入新文字</string>
     <string name="change_record_type_color_hint">顏色</string>
@@ -198,7 +198,7 @@
     <string name="change_record_type_icon_emoji_hint">表情符號</string>
     <string name="change_record_type_icon_search_hint">搜尋（英文）</string>
     <string name="change_record_type_no_icon">無圖示</string>
-    <string name="change_record_favourite_icons_hint">最喜歡的圖標</string>
+    <string name="change_record_favourite_icons_hint">最喜歡的圖示</string>
     <string name="change_record_type_save">儲存</string>
     <string name="change_record_message_choose_name">選擇名稱</string>
     <string name="change_record_message_name_exist">名稱已被使用</string>
@@ -216,14 +216,14 @@
     <string name="change_record_type_default_duration_hint">點擊後會立即追蹤具有預設持續時間的活動。</string>
     <string name="change_record_type_goal_time_description">達到目標後將顯示通知</string>
     <string name="change_record_type_duplicate_hint">將建立此活動的副本</string>
-    <string name="change_record_type_session_goal_time">節段</string>
+    <string name="change_record_type_session_goal_time">單次</string>
     <string name="change_record_type_daily_goal_time">@string/range_day</string>
     <string name="change_record_type_weekly_goal_time">@string/range_week</string>
     <string name="change_record_type_monthly_goal_time">@string/range_month</string>
     <string name="change_record_type_yealy_goal_time">@string/range_year</string>
     <string name="change_record_type_overall_goal_time">@string/range_overall</string>
-    <string name="change_record_type_goal_duration">期間</string>
-    <string name="change_record_type_goal_count">數數</string>
+    <string name="change_record_type_goal_duration">時長</string>
+    <string name="change_record_type_goal_count">次數</string>
     <string name="change_record_type_delete_alert">刪除？</string>
     <string name="change_record_type_more_fields">更多</string>
     <string name="change_record_type_less_fields">更少</string>
@@ -236,31 +236,31 @@
     <!--  Complex rules  -->
     <string name="complex_rules_hint">允許對某些設定進行更精細的調整</string>
     <string name="complex_rules_disable">停用</string>
-    <string name="complex_rules_enable">使能夠</string>
+    <string name="complex_rules_enable">啟用</string>
     <string name="complex_rules_action_disallow_only_previous_detail">僅前一個</string>
 
     <!--  Change complex rules  -->
-    <string name="change_complex_actions_title">行動</string>
-    <string name="change_complex_actions_hint">將應用於起始活動</string>
+    <string name="change_complex_actions_title">動作</string>
+    <string name="change_complex_actions_hint">將套用於起始活動</string>
     <string name="change_complex_action_assign_tag">分配標籤</string>
-    <string name="change_complex_conditions_title">狀況</string>
+    <string name="change_complex_conditions_title">條件</string>
     <string name="change_complex_starting_activity">起始活動</string>
     <string name="change_complex_previous_activity">之前的活動</string>
     <string name="change_complex_disallow_only_previous">僅停止所選活動</string>
     <string name="change_complex_rule_removed">規則已刪除</string>
-    <string name="change_complex_rule_choose_action">選擇行動</string>
+    <string name="change_complex_rule_choose_action">選擇動作</string>
     <string name="change_complex_rule_choose_condition">選擇條件</string>
     <string name="change_complex_tag_value_dialog_message">選擇何時設定數值</string>
     <string name="change_complex_tag_value_set_later">開始時</string>
 
     <!--  Activity suggestions  -->
     <string name="activity_suggestions_hint">根據目前或上一個活動顯示下一個活動的建議</string>
-    <string name="activity_suggestions_calculate">從統計數據計算</string>
+    <string name="activity_suggestions_calculate">從統計資料計算</string>
     <string name="activity_suggestions_select_activity_hint">將顯示所選活動的建議</string>
 
     <!--  Activity filters  -->
     <string name="change_activity_filters_hint">活動過濾器</string>
-    <string name="change_activity_filter_removed">過濾已移除</string>
+    <string name="change_activity_filter_removed">過濾器已移除</string>
     <string name="change_activity_filter_save">儲存</string>
     <string name="change_activity_filter_type">過濾類型</string>
 
@@ -276,7 +276,7 @@
     <string name="card_size_default">預設寬度</string>
     <string name="card_size_hint">每列卡片數</string>
 
-    <string name="card_order_hint">拖放給紀錄者</string>
+    <string name="card_order_hint">拖曳即可重新排序</string>
 
     <string name="chart_filter_hint">過濾</string>
     <string name="types_compare_hint">比較</string>
@@ -288,7 +288,7 @@
     <string name="chart_filter_categories_empty">未加入標記</string>
 
     <string name="duration_dialog_save">儲存</string>
-    <string name="duration_dialog_disable">刪除</string>
+    <string name="duration_dialog_disable">停用</string>
 
     <string name="color_selection_base_color_hint">選擇基本顏色</string>
     <string name="color_selection_adjust_color_hint">調整顏色</string>
@@ -296,13 +296,13 @@
 
     <string name="csv_export_settings_filename_hint">自訂檔案名稱</string>
     <string name="csv_export_settings_filename_default">預設</string>
-    <string name="csv_export_settings_hint">選擇時間範圍 或 匯出所有紀錄</string>
+    <string name="csv_export_settings_hint">選擇時間範圍，或匯出所有紀錄</string>
 
-    <string name="schedule_exact_alarms">為了排程更多鬧鐘，系統設定應開啟給此應用程式</string>
-    <string name="post_notifications">應為此應用程序啟用系統設置才能顯示通知</string>
+    <string name="schedule_exact_alarms">需為此應用程式開啟系統設定，才能排定精確鬧鐘</string>
+    <string name="post_notifications">需為此應用程式開啟系統設定，才能顯示通知</string>
     <string name="schedule_exact_alarms_open_settings">開啟</string>
 
-    <string name="default_types_selection_title">選擇要添加的活動</string>
+    <string name="default_types_selection_title">選擇要新增的活動</string>
     <string name="default_types_selection_hide">不再顯示</string>
 
     <string name="record_tag_selection_exclude_activities_title">排除活動</string>
@@ -314,30 +314,30 @@
     <!--  Records all  -->
     <string name="records_all_sort_order">排序紀錄</string>
     <string name="records_all_sort_time_started">開始時間</string>
-    <string name="records_all_sort_duration">期間</string>
+    <string name="records_all_sort_duration">時長</string>
     <string name="records_all_days_without_records">無記錄天數 - %s</string>
 
     <!--  Running records  -->
-    <string name="running_records_types_empty">要開始跟踪，請單擊 %s 按鈕添加活動，或單擊 %s 按鈕使用默認預設</string>
-    <string name="running_records_empty">點擊於活動來開始追蹤</string>
-    <string name="running_records_empty_inverted">長按於活動來開始追蹤</string>
-    <string name="running_records_has_timers">單擊卡片以停止跟踪</string>
-    <string name="running_records_has_timers_inverted">長按卡片以停止跟踪</string>
+    <string name="running_records_types_empty">要開始追蹤，請點擊 %s 按鈕新增活動，或點擊 %s 按鈕使用預設組合</string>
+    <string name="running_records_empty">點擊活動開始追蹤</string>
+    <string name="running_records_empty_inverted">長按活動開始追蹤</string>
+    <string name="running_records_has_timers">點擊卡片以停止追蹤</string>
+    <string name="running_records_has_timers_inverted">長按卡片以停止追蹤</string>
     <string name="running_records_empty_hint">長按編輯</string>
-    <string name="running_records_empty_hint_inverted">單擊編輯</string>
+    <string name="running_records_empty_hint_inverted">點擊編輯</string>
     <string name="running_records_add_type">新增</string>
-    <string name="running_records_add_filter">新增過濾</string>
-    <string name="running_records_add_default">默認</string>
+    <string name="running_records_add_filter">新增過濾器</string>
+    <string name="running_records_add_default">預設</string>
     <string name="running_records_repeat">重複</string>
     <string name="running_records_repeat_no_prev_record">沒有之前的記錄可以重新啟動</string>
-    <string name="running_records_repeat_already_tracking">已經在追踪此活動</string>
+    <string name="running_records_repeat_already_tracking">已經在追蹤此活動</string>
 
     <!--  Settings  -->
     <string name="settings_display_title">顯示設定</string>
     <string name="settings_additional_title">附加設定</string>
-    <string name="settings_notification_title">通知設置</string>
+    <string name="settings_notification_title">通知設定</string>
     <string name="settings_backup_title">備份</string>
-    <string name="settings_export_title">導出和導入</string>
+    <string name="settings_export_title">匯出與匯入</string>
     <string name="settings_sort_order">排序活動</string>
     <string name="settings_sort_order_category">對類別進行排序</string>
     <string name="settings_sort_order_tag">對標籤進行排序</string>
@@ -345,63 +345,63 @@
     <string name="settings_sort_by_color">顏色</string>
     <string name="settings_sort_manually">手動</string>
     <string name="settings_sort_activity">活動順序</string>
-    <string name="settings_first_day_of_week">每周第一天</string>
+    <string name="settings_first_day_of_week">每週第一天</string>
     <string name="settings_show_repeat_button">在主畫面上顯示重複按鈕</string>
     <string name="settings_repeat_button_type">模式</string>
     <string name="settings_repeat_last_record">重複上次記錄</string>
     <string name="settings_repeat_one_before_last">重複上次之前的記錄</string>
-    <string name="settings_show_untracked_time">顯示紀錄未追蹤時間</string>
-    <string name="settings_show_untracked_time_statistics">在統計中顯示未跟踪的時間</string>
-    <string name="settings_ignore_short_untracked">忽略短的未跟踪時間</string>
-    <string name="settings_ignore_short_untracked_hint">不要顯示比指定時間短的未跟踪時間。</string>
+    <string name="settings_show_untracked_time">在紀錄中顯示未追蹤時間</string>
+    <string name="settings_show_untracked_time_statistics">在統計中顯示未追蹤的時間</string>
+    <string name="settings_ignore_short_untracked">忽略短的未追蹤時間</string>
+    <string name="settings_ignore_short_untracked_hint">不要顯示比指定時間短的未追蹤時間。</string>
     <string name="settings_untracked_days_hint">僅計算所選日期中的未追蹤時間。</string>
-    <string name="settings_untracked_range">未追踪範圍</string>
-    <string name="settings_untracked_range_hint">僅在所選時間範圍內顯示未記錄的時間。</string>
-    <string name="settings_show_records_calendar">顯示月曆檢視紀錄</string>
+    <string name="settings_untracked_range">未追蹤範圍</string>
+    <string name="settings_untracked_range_hint">僅在所選時間範圍內顯示未追蹤的時間。</string>
+    <string name="settings_show_records_calendar">以行事曆檢視顯示紀錄</string>
     <string name="settings_reverse_order_in_calendar">反轉記錄順序</string>
     <string name="settings_days_in_calendar">日曆中的天數</string>
-    <string name="settings_widget_transparency">小部件背景透明度</string>
-    <string name="settings_always_show_widget_activity_colors">一律在小部件中顯示活動顏色</string>
-    <string name="settings_always_show_widget_activity_colors_hint">即使活動未在進行，也在活動小部件中顯示活動顏色。</string>
-    <string name="settings_show_activity_filters">主視窗上顯示活動過濾器</string>
+    <string name="settings_widget_transparency">小工具背景透明度</string>
+    <string name="settings_always_show_widget_activity_colors">一律在小工具中顯示活動顏色</string>
+    <string name="settings_always_show_widget_activity_colors_hint">即使活動未在進行，也在活動小工具中顯示活動顏色。</string>
+    <string name="settings_show_activity_filters">在主畫面上顯示活動過濾器</string>
     <string name="settings_allow_multiple_activity_filters">允許多個活動過濾器</string>
     <string name="settings_allow_multiple_activity_filters_hint">如果停用，選擇一個過濾器將停用其他活動過濾器。</string>
     <string name="settings_show_categories_as_predefined_filters">將類別顯示為預設篩選器</string>
     <string name="settings_enable_pomodoro_mode">在主畫面上顯示番茄鐘按鈕</string>
-    <string name="settings_show_goals_separately">在單獨的選項卡上顯示目標</string>
+    <string name="settings_show_goals_separately">在獨立分頁上顯示目標</string>
     <string name="settings_show_nav_bar_at_the_bottom">在底部顯示導覽列</string>
     <string name="settings_enable_search_on_main">在主畫面啟用搜尋</string>
     <string name="settings_allow_multitasking">允許多任務</string>
     <string name="settings_disallow_multitasking">禁止多工處理</string>
-    <string name="settings_allow_multitasking_hint">如果禁用啟動新計時器將自動停止其他活動。</string>
-    <string name="settings_show_notifications">顯示計時器提醒</string>
-    <string name="settings_show_notifications_hint">當計時器正在跑時，顯示提醒</string>
+    <string name="settings_allow_multitasking_hint">如果停用，啟動新計時器時會自動停止其他活動。</string>
+    <string name="settings_show_notifications">顯示計時器通知</string>
+    <string name="settings_show_notifications_hint">計時器執行中時顯示通知。</string>
     <string name="settings_show_notifications_controls">啟用從通知切換活動</string>
     <string name="settings_show_notifications_controls_hint">也可用於從鎖定畫面切換活動。</string>
     <string name="settings_show_notification_even_with_no_timers">即使沒有計時器運作也顯示</string>
     <string name="settings_keep_statistics_range">保持統計範圍</string>
-    <string name="settings_keep_statistics_range_hint">如果啟用，詳細統計訊息，將以在統計訊息中，選擇相同時間範圍打開</string>
+    <string name="settings_keep_statistics_range_hint">啟用後，開啟詳細統計時會沿用在統計頁選取的時間範圍。</string>
     <string name="settings_retroactive_tracking_mode">啟用追溯時間追蹤</string>
     <string name="settings_retroactive_tracking_mode_hint">透過選擇自上次以來已完成的活動而不是從現在起將完成的活動來追蹤時間。</string>
     <string name="settings_retroactive_multitasking_hint">多工已啟用。當追蹤某個活動時，所有最近的活動也將被追蹤。</string>
-    <string name="settings_start_of_day">推移開始</string>
-    <string name="settings_start_of_day_hint">一天的開始將根據標誌向前或向後移動指定的時間量。</string>
+    <string name="settings_start_of_day">調整一天的起始時間</string>
+    <string name="settings_start_of_day_hint">一天的起始時間會移動指定的時間量，往後或往前取決於正負號。</string>
     <string name="settings_start_of_day_hint_value">今天開始於 %s</string>
-    <string name="settings_inactivity_reminder">顯示未活動提醒器</string>
-    <string name="settings_inactivity_reminder_hint">如果沒有計時器在運行，則在指定時間後顯示通知</string>
-    <string name="settings_inactivity_reminder_recurrent">經常性的</string>
+    <string name="settings_inactivity_reminder">顯示閒置提醒</string>
+    <string name="settings_inactivity_reminder_hint">如果沒有計時器在執行，則在指定時間後顯示通知</string>
+    <string name="settings_inactivity_reminder_recurrent">重複</string>
     <string name="settings_reminder_active_days">啟用日期</string>
     <string name="settings_activity_reminder">顯示活動提醒</string>
-    <string name="settings_activity_reminder_hint">如果計時器正在運行，則在指定時間後顯示通知。</string>
+    <string name="settings_activity_reminder_hint">如果計時器正在執行，則在指定時間後顯示通知。</string>
     <string name="settings_do_not_disturb">請勿打擾</string>
     <string name="settings_notifications_system_settings">系統設定</string>
-    <string name="settings_notifications_system_settings_hint">聲音、振動、閃光等</string>
+    <string name="settings_notifications_system_settings_hint">聲音、震動、閃光等</string>
     <string name="settings_reminders_title">提醒</string>
     <string name="settings_reminders_hint">管理排定的提醒</string>
-    <string name="settings_ignore_short_records">忽略短時間</string>
-    <string name="settings_ignore_short_records_hint">短於指定時間，不要追蹤活動</string>
+    <string name="settings_ignore_short_records">忽略過短的紀錄</string>
+    <string name="settings_ignore_short_records_hint">不追蹤短於指定時間的活動。</string>
     <string name="settings_inactivity_reminder_disabled">已關閉</string>
-    <string name="settings_dark_mode">暗黑模式</string>
+    <string name="settings_dark_mode">深色模式</string>
     <string name="settings_dark_mode_system">系統</string>
     <string name="settings_dark_mode_enabled">啟用</string>
     <string name="settings_language">語言</string>
@@ -413,26 +413,26 @@
     <string name="settings_duration_format">時長格式</string>
     <string name="settings_duration_format_proportional">比例</string>
     <string name="settings_show_seconds">顯示秒數</string>
-    <string name="settings_keep_screen_on">保持螢幕長開</string>
+    <string name="settings_keep_screen_on">保持螢幕恆亮</string>
     <string name="settings_customize_options_menu">自訂選項選單</string>
     <string name="settings_detailed_statistics">詳細統計</string>
     <string name="settings_start_timer_by_long_click">長按以開始與停止計時器</string>
     <string name="settings_change_card_size">改變活動卡片尺寸</string>
-    <string name="settings_archive">備存</string>
-    <string name="settings_data_edit">數據編輯</string>
+    <string name="settings_archive">封存</string>
+    <string name="settings_data_edit">資料編輯</string>
     <string name="settings_complex_rules">複雜的規則</string>
     <string name="settings_activity_suggestions">活動建議</string>
     <string name="settings_edit_categories">編輯類別和標籤</string>
     <string name="settings_edit_categories_hint">為活動分配類別，為記錄分配標籤。</string>
     <string name="settings_show_record_tag_selection">顯示記錄標籤選擇</string>
-    <string name="settings_show_record_tag_selection_hint">啟動計時器時，如果活動有任何記錄標籤 - 將顯示一個選擇對話框。</string>
+    <string name="settings_show_record_tag_selection_hint">啟動計時器時，如果活動有任何記錄標籤 - 將顯示一個選擇對話方塊。</string>
     <string name="settings_show_record_tag_close_hint">選擇一個標籤後關閉</string>
-    <string name="settings_show_comment_input">顯示評論輸入</string>
+    <string name="settings_show_comment_input">顯示註解輸入欄</string>
     <string name="settings_show_comment_input_hint">啟動計時器時 - 將顯示註解輸入對話方塊。</string>
     <string name="settings_show_comment_suggestions">顯示建議</string>
-    <string name="settings_rate">給我們投票</string>
-    <string name="settings_rate_description">給我們的應用留下評分</string>
-    <string name="settings_support_development">支持發展</string>
+    <string name="settings_rate">為我們評分</string>
+    <string name="settings_rate_description">為應用程式評分並留下評論。</string>
+    <string name="settings_support_development">支持開發</string>
     <string name="settings_support_development_hint">不授予對任何數位內容或服務的存取權限。</string>
     <string name="settings_feedback">回饋</string>
     <string name="settings_feedback_description">有什麼建議嗎？ 找到臭蟲嗎？ 想要說什麼？ 寫給我們！</string>
@@ -442,31 +442,31 @@
     <string name="settings_contributors">其他貢獻者</string>
     <string name="settings_automated_tracking">自動追蹤</string>
     <string name="settings_automated_tracking_text"><![CDATA[
-透過與允許根據特定事件自動執行操作的第三方應用程序集成，可以實現自動跟踪。 這些應用程序，當特定事件發生時，可以向應用程序發送消息以啟動或停止活動計時器。<br/>
+透過與允許根據特定事件自動執行操作的第三方應用程式整合，可以實現自動追蹤。 這些應用程式，當特定事件發生時，可以向應用程式傳送訊息以啟動或停止活動計時器。<br/>
 <br/>
-一些事件示例：<br/>
-- 啟動某個應用程序。<br/>
+一些事件範例：<br/>
+- 啟動某個應用程式。<br/>
 - 掃描NFC標籤。<br/>
 - 前往特定地點。<br/>
 - 一天中的特定時間。<br/>
 - 連接到藍牙或 Wifi。<br/>
 <br/>
-要啟用此行為，這些應用程序應支持使用以下參數發送“意圖”或“廣播意圖”：<br/>
+要啟用此行為，這些應用程式應支援使用以下參數傳送「意圖」或「廣播意圖」：<br/>
 <br/>
-<b>行動</b> - \"%s\" 或 \"%s\"。<br/>
+<b>動作</b> - \"%s\" 或 \"%s\"。<br/>
 <b>Extra</b> - \"%s\" 具有應啟動或停止的活動名稱。<br/>
-<b>包</b> - \"%s\".<br/>
+<b>套件</b> - \"%s\".<br/>
     ]]></string>
-    <string name="settings_automated_tracking_send_events">發送事件</string>
+    <string name="settings_automated_tracking_send_events">傳送事件</string>
     <string name="settings_automated_tracking_send_events_text"><![CDATA[
-如果啟用<b>\"%s\"</b>設置，應用程式會將活動啟動或停止的事件發送到第三方應用程式以進行自動追蹤。
+如果啟用<b>\"%s\"</b>設定，應用程式會將活動啟動或停止的事件傳送到第三方應用程式以進行自動追蹤。
     ]]></string>
     <string name="settings_automated_tracking_receive_queries">回應查詢</string>
     <string name="settings_automated_tracking_receive_queries_text"><![CDATA[
 如果啟用<b>\"%s\"</b>設定，應用程式將使用資料回應第三方應用程式為自動追蹤而傳送的查詢廣播。<br/>
     ]]></string>
     <string name="settings_automated_tracking_available_actions">可用的操作：</string>
-    <string name="settings_automated_tracking_available_events">可用活動：</string>
+    <string name="settings_automated_tracking_available_events">可用事件：</string>
     <string name="settings_automated_tracking_available_queries">可用查詢：</string>
     <string name="settings_automated_tracking_extras_description">描述：</string>
     <string name="settings_automated_tracking_extra_name">具有應啟動或停止的活動名稱。</string>
@@ -478,7 +478,7 @@
     <string name="settings_automated_tracking_extra_command_action">命令回應中包含的原始啟動或停止操作。</string>
     <string name="settings_automated_tracking_extra_status">命令結果。</string>
     <string name="settings_automated_tracking_find_record_mode">選擇要變更的記錄。</string>
-    <string name="settings_automated_tracking_comment_mode">選擇如何變更所選記錄的註釋。</string>
+    <string name="settings_automated_tracking_comment_mode">選擇如何變更所選記錄的註解。</string>
     <string name="settings_automated_tracking_find_with_activity">如果有多個目前或最後的記錄，則也可以按活動名稱選擇記錄。</string>
     <string name="settings_automated_tracking_goal_type">目標類型。</string>
     <string name="settings_automated_tracking_goal_value">目標值，以秒為單位的持續時間或紀錄數。</string>
@@ -490,11 +490,11 @@
     ]]></string>
 
     <string name="settings_save_backup">儲存備份</string>
-    <string name="settings_save_description">在保存之前，請確保您已安裝最新版本的應用程序以避免衝突。</string>
+    <string name="settings_save_description">儲存前，請確認已安裝最新版本的應用程式，以免發生衝突。</string>
     <string name="settings_automatic_backup">啟用自動備份</string>
-    <string name="settings_automatic_export">啟用自動電子表格導出</string>
-    <string name="settings_automatic_description">文件將保存在選定的位置，覆蓋之前保存的文件。</string>
-    <string name="settings_automatic_last_save">最後保存：</string>
+    <string name="settings_automatic_export">啟用自動匯出試算表</string>
+    <string name="settings_automatic_description">檔案將儲存到選定的位置，並覆寫先前儲存的檔案。</string>
+    <string name="settings_automatic_last_save">上次儲存：</string>
     <string name="settings_automatic_save_time">儲存時間</string>
     <string name="settings_automatic_save_interval">重複間隔</string>
     <string name="settings_export_csv_format">試算表時間格式</string>
@@ -505,55 +505,55 @@
     <string name="settings_restore_description">目前資料會遺失</string>
     <string name="settings_backup_options">進階選項</string>
     <string name="settings_dialog_message">還原備份？</string>
-    <string name="settings_export_csv">匯出工作簿</string>
-    <string name="settings_export_csv_description">將活動記錄導出為 csv 文件，以便在首選電子表格應用程序中查看。</string>
-    <string name="settings_import_csv">電子表格導入</string>
-    <string name="settings_import_csv_description">從 csv 文件導入活動記錄。當前數據不會丟失。</string>
+    <string name="settings_export_csv">匯出試算表</string>
+    <string name="settings_export_csv_description">將活動記錄匯出為 csv 檔案，以便用慣用的試算表應用程式檢視。</string>
+    <string name="settings_import_csv">匯入試算表</string>
+    <string name="settings_import_csv_description">從 csv 檔案匯入活動記錄。目前的資料不會遺失。</string>
     <string name="settings_import_csv_help"><![CDATA[
-csv 文件必須包含以逗號分隔的這些列：<br/>
+csv 檔案必須包含以逗號分隔的這些欄位：<br/>
 <br/>
 - 引號中的活動名稱。<br/>
 - 記錄開始時間格式為\"yyyy-MM-dd HH:mm:ss\"<br/>
 - 記錄結束時間格式為\"yyyy-MM-dd HH:mm:ss\"<br/>
-- 評論用引號。<br/>
+- 以引號括住的註解。<br/>
 <br/>
-示例：<br/>
+範例：<br/>
 <br/>
 \"Reading\",2023-05-30 14:45:21,2023-05-30 15:45:21,\"Comment, comment\"
     ]]></string>
     <string name="settings_export_ics">匯出 ICS</string>
     <string name="settings_export_warning">此檔案不能用在備份上</string>
     <string name="settings_file_open_error">開啟檔案錯誤</string>
-    <string name="settings_file_create_error">創造檔案錯誤</string>
+    <string name="settings_file_create_error">建立檔案錯誤</string>
 
     <string name="message_backup_saved">已儲存備份</string>
     <string name="message_backup_restored">已還原備份</string>
     <string name="message_save_error">備份儲存發生錯誤</string>
     <string name="message_restore_error">備份還原發生錯誤</string>
-    <string name="message_app_not_found">應用未找到</string>
+    <string name="message_app_not_found">找不到應用程式</string>
     <string name="message_export_complete">已匯出成功</string>
     <string name="message_export_error">匯出錯誤</string>
-    <string name="message_import_complete">導入完成</string>
-    <string name="message_import_complete_hint">添加的記錄：%s</string>
-    <string name="message_import_error">導入錯誤</string>
+    <string name="message_import_complete">匯入完成</string>
+    <string name="message_import_complete_hint">已新增的記錄：%s</string>
+    <string name="message_import_error">匯入錯誤</string>
     <string name="message_action_share">分享</string>
     <string name="message_automatic_backup_error">自動備份出錯。</string>
-    <string name="message_automatic_export_error">自動導出時出錯。</string>
+    <string name="message_automatic_export_error">自動匯出時發生錯誤。</string>
     <string name="message_automatic_error_hint">嘗試選擇不同的位置</string>
 
     <!--  Backup options  -->
-    <string name="backup_options_import">進口</string>
-    <string name="backup_options_save_without_records">保存備份無記錄</string>
+    <string name="backup_options_import">匯入</string>
+    <string name="backup_options_save_without_records">儲存不含記錄的備份</string>
     <string name="backup_options_save_without_records_hint">可用於共享設定。</string>
-    <string name="backup_options_full_restore">完全恢復</string>
-    <string name="backup_options_full_restore_hint">恢復資料和設定。需要重新啟動應用程式。</string>
-    <string name="backup_options_partial_restore">從備份導入數據</string>
-    <string name="backup_options_partial_restore_hint">允許選擇要匯入的資料。當前資料不會遺失。</string>
+    <string name="backup_options_full_restore">完整還原</string>
+    <string name="backup_options_full_restore_hint">還原資料和設定。需要重新啟動應用程式。</string>
+    <string name="backup_options_partial_restore">從備份匯入資料</string>
+    <string name="backup_options_partial_restore_hint">允許選擇要匯入的資料。目前資料不會遺失。</string>
     <string name="backup_options_trigger_auto_backup">立即執行自動備份</string>
     <string name="backup_options_trigger_auto_export">立即執行自動匯出</string>
 
     <!--  Partial restore  -->
-    <string name="partial_restore_filter_hint">選擇將從文件中匯入哪些資料。</string>
+    <string name="partial_restore_filter_hint">選擇將從檔案中匯入哪些資料。</string>
 
     <!--  Statistics detail  -->
     <string name="statistics_detail_section_overview">概覽</string>
@@ -566,7 +566,7 @@ csv 文件必須包含以逗號分隔的這些列：<br/>
 
     <string name="statistics_detail_chart_hourly">每小時</string>
     <string name="statistics_detail_chart_daily">每天</string>
-    <string name="statistics_detail_chart_weekly">每周</string>
+    <string name="statistics_detail_chart_weekly">每週</string>
     <string name="statistics_detail_chart_monthly">每月</string>
     <string name="statistics_detail_chart_yearly">每年</string>
     <string name="statistics_detail_length_ten">10</string>
@@ -576,9 +576,9 @@ csv 文件必須包含以逗號分隔的這些列：<br/>
     <string name="statistics_detail_legend_hour_suffix">時</string>
     <string name="statistics_detail_chart_split">按活動劃分</string>
 
-    <string name="statistics_detail_range_averages_title">平均期間: %s</string>
-    <string name="statistics_detail_range_averages">整個時間</string>
-    <string name="statistics_detail_range_averages_non_empty">沒有空閒週期</string>
+    <string name="statistics_detail_range_averages_title">平均（%s）</string>
+    <string name="statistics_detail_range_averages">整個範圍</string>
+    <string name="statistics_detail_range_averages_non_empty">不含空白期間</string>
 
     <string name="statistics_detail_total_duration">總計</string>
     <string name="statistics_detail_total_without_overlaps">無重疊</string>
@@ -591,23 +591,23 @@ csv 文件必須包含以逗號分隔的這些列：<br/>
     <string name="statistics_detail_last_record">最後</string>
     <string name="statistics_detail_record_span">跨度</string>
     <string name="statistics_detail_time_since">已過時間</string>
-    <string name="statistics_detail_streaks">系列</string>
+    <string name="statistics_detail_streaks">連續紀錄</string>
     <string name="statistics_detail_streaks_longest">最久</string>
-    <string name="statistics_detail_streaks_current">現在</string>
+    <string name="statistics_detail_streaks_current">目前</string>
     <string name="statistics_detail_streaks_completion">完成率</string>
     <string name="statistics_detail_streaks_completion_percentage">百分比</string>
-    <string name="statistics_detail_streaks_completion_count">數數</string>
+    <string name="statistics_detail_streaks_completion_count">次數</string>
     <string name="statistics_detail_streaks_latest">最新</string>
     <string name="statistics_detail_streaks_any">任何持續時間</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_pie_chart">圓圈</string>
-    <string name="statistics_detail_data_split_bar_chart">專欄</string>
-    <string name="statistics_detail_duration_split_hint">紀錄期間分配</string>
-    <string name="statistics_detail_next_activities_hint">下一個熱門活動</string>
-    <string name="statistics_detail_multitasking_activities_hint">頂級多工處理</string>
+    <string name="statistics_detail_data_split_pie_chart">圓餅圖</string>
+    <string name="statistics_detail_data_split_bar_chart">長條圖</string>
+    <string name="statistics_detail_duration_split_hint">紀錄時長分配</string>
+    <string name="statistics_detail_next_activities_hint">最常接續的活動</string>
+    <string name="statistics_detail_multitasking_activities_hint">最常同時進行的活動</string>
     <string name="statistics_detail_goals_hint">目標超額或不足</string>
-    <string name="statistics_detail_goals_excess">過量的</string>
-    <string name="statistics_detail_goals_deficit">赤字</string>
+    <string name="statistics_detail_goals_excess">超額</string>
+    <string name="statistics_detail_goals_deficit">不足</string>
     <string name="statistics_detail_goals_balance">淨差額</string>
     <string name="statistics_detail_tag_values_hint">標籤值</string>
     <string name="statistics_detail_tag_values_multiply_duration">按時長相乘</string>
@@ -627,18 +627,18 @@ csv 文件必須包含以逗號分隔的這些列：<br/>
     <string name="widget_name">單一活動</string>
     <string name="widget_grid_name">網格</string>
     <string name="widget_universal_name">萬用</string>
-    <string name="widget_statistics_chart_name">統計表</string>
-    <string name="widget_quick_settings_name">快速設置</string>
+    <string name="widget_statistics_chart_name">統計圖表</string>
+    <string name="widget_quick_settings_name">快速設定</string>
     <string name="widget_load_error">未找到</string>
     <string name="widget_statistics_ignore_new_items">忽略稍後新增的項目</string>
     <string name="widget_universal_open_app">開啟應用程式</string>
 
     <!--  Notification  -->
-    <string name="notification_inactivity_title">無活動提示器</string>
-    <string name="notification_inactivity_text">無藥忘記追蹤你的時間</string>
+    <string name="notification_inactivity_title">閒置提醒</string>
+    <string name="notification_inactivity_text">別忘了追蹤你的時間</string>
     <string name="notification_activity_title">活動提醒</string>
     <string name="notification_activity_text">你還在做：%s？</string>
-    <string name="notification_goal_time_description">目標時達成</string>
+    <string name="notification_goal_time_description">已達成目標</string>
     <string name="notification_limit_time_description">達到限制</string>
     <string name="notification_time_started">開始於 %s</string>
     <string name="notification_time_ended">於 %s 完成</string>
@@ -646,47 +646,47 @@ csv 文件必須包含以逗號分隔的這些列：<br/>
     <string name="notification_pomodoro_subtitle">開始：%s (%s)</string>
 
     <!--  Archive  -->
-    <string name="something_was_archived_hint">要完全刪除 - 開啟存檔</string>
+    <string name="something_was_archived_hint">要完全刪除，請開啟「封存」</string>
     <string name="archive_hint">點擊卡片檢視詳細內容</string>
     <string name="archive_dialog_delete">刪除</string>
     <string name="archive_dialog_restore">還原</string>
-    <string name="archive_empty">活動為空</string>
+    <string name="archive_empty">沒有已封存的項目</string>
     <string name="archive_activity_restored">已還原活動</string>
     <string name="archive_tag_restored">已還原標記</string>
     <string name="archive_activity_deleted">已刪除活動</string>
-    <string name="archive_tag_deleted">已刪除標誌</string>
+    <string name="archive_tag_deleted">已刪除標記</string>
     <string name="archive_activity_deletion_message">此活動的所有記錄也將被刪除</string>
-    <string name="archive_tag_deletion_message">所有已標記紀錄會變成未標記</string>
-    <string name="archive_deletion_alert">你確定嗎？這動作無法被撤銷？</string>
+    <string name="archive_tag_deletion_message">所有使用此標記的紀錄都會變成未標記</string>
+    <string name="archive_deletion_alert">你確定嗎？此動作無法復原。</string>
     <string name="archive_records_count">紀錄</string>
     <string name="archive_tagged_records_count">已標記紀錄</string>
 
     <!--  Data edit  -->
-    <string name="data_edit_hint">這些更改無法撤消。確保在執行任何操作之前創建備份文件。</string>
+    <string name="data_edit_hint">這些變更無法復原。執行任何操作前，請務必先建立備份檔案。</string>
     <string name="data_edit_select_records">選擇記錄</string>
     <string name="data_edit_change_activity">更改活動</string>
     <string name="data_edit_change_tag">更改標籤</string>
-    <string name="data_edit_change_activity_hint">當前活動的標籤將被刪除。</string>
-    <string name="data_edit_change_comment">更改評論</string>
-    <string name="data_edit_change_add_tag">添加標籤</string>
+    <string name="data_edit_change_activity_hint">目前活動的標籤將被刪除。</string>
+    <string name="data_edit_change_comment">更改註解</string>
+    <string name="data_edit_change_add_tag">新增標籤</string>
     <string name="data_edit_change_remove_tag">刪除標籤</string>
     <string name="data_edit_button_change">改變</string>
     <string name="data_edit_button_delete_records">刪除所有記錄</string>
-    <string name="data_edit_button_delete_data">刪除所有數據</string>
-    <string name="data_edit_success_message">數據已更改</string>
+    <string name="data_edit_button_delete_data">刪除所有資料</string>
+    <string name="data_edit_success_message">資料已變更</string>
 
     <!--  Records filter  -->
     <string name="records_filter_duplications">重複</string>
     <string name="records_filter_select_tags">選擇標籤</string>
     <string name="records_filter_manually_filtered">已過濾</string>
-    <string name="records_filter_no_comment">沒有意見</string>
-    <string name="records_filter_any_comment">任何意見</string>
+    <string name="records_filter_no_comment">沒有註解</string>
+    <string name="records_filter_any_comment">任何註解</string>
     <string name="records_filter_select">選擇</string>
     <string name="records_filter_exclude">排除</string>
     <string name="records_filter_exclude_other">排除其他</string>
     <string name="records_filter_invert_selection">反轉選擇</string>
-    <string name="records_filter_duration_min">最低限度</string>
-    <string name="records_filter_duration_max">最大限度</string>
+    <string name="records_filter_duration_min">最小值</string>
+    <string name="records_filter_duration_max">最大值</string>
     <string name="records_filter_duplications_same_activity">相同的活動</string>
     <string name="records_filter_duplications_same_times">同一時間</string>
     <string name="records_filter_duplications_manually_fitler">過濾重複項</string>
@@ -694,10 +694,10 @@ csv 文件必須包含以逗號分隔的這些列：<br/>
     <string name="records_filter_filter_not_available">無法使用</string>
 
     <!--  Pomodoro  -->
-    <string name="pomodoro_state_focus">焦點</string>
-    <string name="pomodoro_state_break">中斷</string>
+    <string name="pomodoro_state_focus">專注</string>
+    <string name="pomodoro_state_break">休息</string>
     <string name="pomodoro_state_long_break">長時間休息</string>
-    <string name="pomodoro_settings_periods_until_long_break">長時間休息前的時間</string>
+    <string name="pomodoro_settings_periods_until_long_break">長時間休息前的週期數</string>
     <string name="pomodoro_settings_show_more_controls">顯示更多控制項</string>
 
     <!--  Retroactive tracking mode  -->
@@ -724,12 +724,12 @@ csv 文件必須包含以逗號分隔的這些列：<br/>
     <string name="imageGroupAv">音效影像</string>
     <string name="imageGroupCommunication">通訊</string>
     <string name="imageGroupContent">內容</string>
-    <string name="imageGroupDevice">設備</string>
+    <string name="imageGroupDevice">裝置</string>
     <string name="imageGroupEditor">編輯器</string>
     <string name="imageGroupFile">檔案</string>
     <string name="imageGroupImage">影像</string>
     <string name="imageGroupNavigation">導覽</string>
-    <string name="imageGroupNotification">提醒</string>
+    <string name="imageGroupNotification">通知</string>
     <string name="imageGroupToggle">切換</string>
 
     <!--  Shortcuts  -->
@@ -769,9 +769,9 @@ csv 文件必須包含以逗號分隔的這些列：<br/>
 
     <!--  Wear  -->
     <string name="wear_loading_error">檢查您的連線並重試</string>
-    <string name="wear_open_on_phone">在手機上打開</string>
+    <string name="wear_open_on_phone">在手機上開啟</string>
     <string name="wear_update_required">將手機和手錶應用程式更新到最新版本</string>
     <string name="wear_settings_title">設定</string>
-    <string name="wear_settings_title_show_compact_list">顯示緊湊列表</string>
+    <string name="wear_settings_title_show_compact_list">顯示精簡清單</string>
 
 </resources>
