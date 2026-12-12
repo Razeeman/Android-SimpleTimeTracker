@@ -247,7 +247,11 @@ class UpdateExternalViewsInteractor @Inject constructor(
         runUpdates(
             Update.NotificationType(originalTypeIds),
             Update.GoalReschedule(originalTypeIds),
-            Update.WidgetSingleType(originalTypeIds).takeIf { originalTypeIds.isNotEmpty() },
+            Update.WidgetSingleType(originalTypeIds).takeIf {
+                // An empty list refreshes all single widgets.
+                // Retroactive mode already does that on record add.
+                originalTypeIds.isNotEmpty() && !getRetroactiveTrackingMode()
+            },
         )
     }
 

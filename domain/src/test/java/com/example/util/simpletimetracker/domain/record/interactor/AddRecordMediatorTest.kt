@@ -29,23 +29,25 @@ class AddRecordMediatorTest {
     private val widgetInteractor: WidgetInteractor = mock()
     private val wearInteractor: WearInteractor = mock()
 
+    private val externalViewsInteractor = UpdateExternalViewsInteractor(
+        recordTypeCategoryInteractor = mock(),
+        runningRecordInteractor = mock(),
+        filterActiveGoalsInteractor = mock(),
+        notificationTypeInteractor = mock(),
+        notificationActivitySwitchInteractor = notificationActivitySwitchInteractor,
+        notificationInactivityInteractor = mock(),
+        notificationActivityInteractor = mock(),
+        notificationGoalTimeInteractor = notificationGoalTimeInteractor,
+        notificationGoalRangeEndInteractor = mock(),
+        scheduledReminderNotificationInteractor = mock(),
+        widgetInteractor = widgetInteractor,
+        wearInteractor = wearInteractor,
+        prefsInteractor = prefsInteractor,
+    )
+
     private val subject = AddRecordMediator(
         recordInteractor = recordInteractor,
-        externalViewsInteractor = UpdateExternalViewsInteractor(
-            recordTypeCategoryInteractor = mock(),
-            runningRecordInteractor = mock(),
-            filterActiveGoalsInteractor = mock(),
-            notificationTypeInteractor = mock(),
-            notificationActivitySwitchInteractor = notificationActivitySwitchInteractor,
-            notificationInactivityInteractor = mock(),
-            notificationActivityInteractor = mock(),
-            notificationGoalTimeInteractor = notificationGoalTimeInteractor,
-            notificationGoalRangeEndInteractor = mock(),
-            scheduledReminderNotificationInteractor = mock(),
-            widgetInteractor = widgetInteractor,
-            wearInteractor = wearInteractor,
-            prefsInteractor = prefsInteractor,
-        ),
+        externalViewsInteractor = externalViewsInteractor,
     )
 
     @Before
@@ -96,5 +98,26 @@ class AddRecordMediatorTest {
         verifyNoInteractions(recordInteractor)
         verify(notificationGoalTimeInteractor).checkAndReschedule(listOf(1L))
         verify(notificationGoalTimeInteractor, never()).checkAndRescheduleTags(any())
+    }
+
+    @Test
+    fun changingRecordTypeRefreshesSingleActivityWidgetsForBothTypes(): Unit = runBlocking {
+        val originalTypeId = 1L
+        val record = Record(
+            id = 3L,
+            typeId = 2L,
+            timeStarted = 1000L,
+            timeEnded = 2000L,
+            comment = "",
+            tags = emptyList(),
+        )
+
+        subject.add(record)
+        externalViewsInteractor.onRecordChangeType(listOf(originalTypeId))
+
+        val order = inOrder(recordInteractor, widgetInteractor)
+        order.verify(recordInteractor).add(record)
+        order.verify(widgetInteractor).updateSingleWidgets(listOf(record.typeId))
+        order.verify(widgetInteractor).updateSingleWidgets(listOf(originalTypeId))
     }
 }
