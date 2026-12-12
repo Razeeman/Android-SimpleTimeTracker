@@ -23,7 +23,6 @@
             android:layout_width="match_parent"
             android:layout_marginHorizontal="8dp"
             android:text="@string/change_record_type_no_icon"
-            android:textAllCaps="false"
             android:visibility="gone"
             app:layout_scrollFlags="scroll|snap"
             tools:visibility="visible" />

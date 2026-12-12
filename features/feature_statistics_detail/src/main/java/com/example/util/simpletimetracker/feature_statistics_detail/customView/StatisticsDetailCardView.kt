@@ -12,6 +12,7 @@ import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailCardInternalAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.databinding.StatisticsDetailCardViewBinding
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailCardInternalViewData
+import com.example.util.simpletimetracker.feature_views.extension.getThemedAttr
 import com.example.util.simpletimetracker.feature_views.extension.layoutInflater
 import com.example.util.simpletimetracker.feature_views.extension.setTextOptional
 import com.google.android.flexbox.FlexDirection
@@ -106,6 +107,17 @@ class StatisticsDetailCardView @JvmOverloads constructor(
                     )
                 }
                 .let { items = it }
+        }
+    }
+
+    fun setCardElevated(isElevated: Boolean) {
+        val backgroundAttr = if (isElevated) R.attr.appCardBackgroundColor else R.attr.appBackgroundColor
+        val elevationPx = if (isElevated) 4.dpToPx().toFloat() else 0f
+
+        binding.root.apply {
+            setCardBackgroundColor(context.getThemedAttr(backgroundAttr))
+            maxCardElevation = elevationPx
+            cardElevation = elevationPx
         }
     }
 

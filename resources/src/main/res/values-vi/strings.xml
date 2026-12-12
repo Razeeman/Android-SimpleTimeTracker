@@ -556,6 +556,14 @@ Ví dụ:<br/>
     <string name="partial_restore_filter_hint">Chọn dữ liệu nào sẽ được nhập từ tệp.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Tổng quan</string>
+    <string name="statistics_detail_section_records">Bản ghi</string>
+    <string name="statistics_detail_section_consistency">Mức độ đều đặn</string>
+    <string name="statistics_detail_section_time_patterns">Mẫu hình thời gian</string>
+    <string name="statistics_detail_section_related_activities">Hoạt động liên quan</string>
+    <string name="statistics_detail_section_goals">Mục tiêu</string>
+    <string name="statistics_detail_section_breakdown">Phân bổ</string>
+
     <string name="statistics_detail_chart_hourly">hàng giờ</string>
     <string name="statistics_detail_chart_daily">hàng ngày</string>
     <string name="statistics_detail_chart_weekly">hàng tuần</string>
@@ -592,10 +600,8 @@ Ví dụ:<br/>
     <string name="statistics_detail_streaks_latest">Mới nhất</string>
     <string name="statistics_detail_streaks_any">Bất kỳ thời lượng nào</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Phân bổ</string>
     <string name="statistics_detail_data_split_pie_chart">Vòng tròn</string>
     <string name="statistics_detail_data_split_bar_chart">Cột</string>
-    <string name="statistics_detail_day_split_hint">Phân bổ hàng ngày</string>
     <string name="statistics_detail_duration_split_hint">Phân bổ thời lượng bản ghi</string>
     <string name="statistics_detail_next_activities_hint">Hoạt động tiếp theo hàng đầu</string>
     <string name="statistics_detail_multitasking_activities_hint">Đa nhiệm hàng đầu</string>

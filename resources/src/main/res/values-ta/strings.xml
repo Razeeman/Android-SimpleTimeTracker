@@ -556,6 +556,14 @@
     <string name="partial_restore_filter_hint">கோப்பிலிருந்து எந்தத் தரவு இறக்குமதி செய்யப்படும் என்பதைத் தேர்ந்தெடு.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">கண்ணோட்டம்</string>
+    <string name="statistics_detail_section_records">பதிவுகள்</string>
+    <string name="statistics_detail_section_consistency">தொடர்ச்சி</string>
+    <string name="statistics_detail_section_time_patterns">நேர முறைகள்</string>
+    <string name="statistics_detail_section_related_activities">தொடர்புடைய செயல்பாடுகள்</string>
+    <string name="statistics_detail_section_goals">இலக்குகள்</string>
+    <string name="statistics_detail_section_breakdown">பகுப்பு</string>
+
     <string name="statistics_detail_chart_hourly">மணிநேரந்தோறும்</string>
     <string name="statistics_detail_chart_daily">தினந்தோறும்</string>
     <string name="statistics_detail_chart_weekly">வாரந்தோறும்</string>
@@ -592,10 +600,8 @@
     <string name="statistics_detail_streaks_latest">சமீபத்தியது</string>
     <string name="statistics_detail_streaks_any">எந்தக் கால அளவும்</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">பரவல்</string>
     <string name="statistics_detail_data_split_pie_chart">வட்டம்</string>
     <string name="statistics_detail_data_split_bar_chart">பட்டைகள்</string>
-    <string name="statistics_detail_day_split_hint">தினசரி பரவல்</string>
     <string name="statistics_detail_duration_split_hint">பதிவு கால அளவு பரவல்</string>
     <string name="statistics_detail_next_activities_hint">முதன்மை அடுத்த செயல்பாடுகள்</string>
     <string name="statistics_detail_multitasking_activities_hint">அதிகம் பல்பணி செய்யப்பட்டவை</string>

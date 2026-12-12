@@ -556,6 +556,14 @@ Exemple :<br/>
     <string name="partial_restore_filter_hint">Sélectionnez les données qui seront importées du fichier.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Vue d’ensemble</string>
+    <string name="statistics_detail_section_records">Enregistrements</string>
+    <string name="statistics_detail_section_consistency">Régularité</string>
+    <string name="statistics_detail_section_time_patterns">Tendances temporelles</string>
+    <string name="statistics_detail_section_related_activities">Activités liées</string>
+    <string name="statistics_detail_section_goals">Objectifs</string>
+    <string name="statistics_detail_section_breakdown">Répartition</string>
+
     <string name="statistics_detail_chart_hourly">par heure</string>
     <string name="statistics_detail_chart_daily">par jour</string>
     <string name="statistics_detail_chart_weekly">par semaine</string>
@@ -592,10 +600,8 @@ Exemple :<br/>
     <string name="statistics_detail_streaks_latest">Dernière</string>
     <string name="statistics_detail_streaks_any">Toute durée</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Répartition</string>
     <string name="statistics_detail_data_split_pie_chart">Secteurs</string>
     <string name="statistics_detail_data_split_bar_chart">Colonnes</string>
-    <string name="statistics_detail_day_split_hint">Répartition des enregistrements</string>
     <string name="statistics_detail_duration_split_hint">Répartition des enregistrements par durée</string>
     <string name="statistics_detail_next_activities_hint">Activités suivantes</string>
     <string name="statistics_detail_multitasking_activities_hint">Classement multi-tâches</string>

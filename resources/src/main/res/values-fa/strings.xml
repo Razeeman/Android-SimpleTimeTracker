@@ -556,6 +556,14 @@
     <string name="partial_restore_filter_hint">انتخاب کنید کدام داده از فایل وارد شود.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">نمای کلی</string>
+    <string name="statistics_detail_section_records">سوابق</string>
+    <string name="statistics_detail_section_consistency">تداوم</string>
+    <string name="statistics_detail_section_time_patterns">الگوهای زمانی</string>
+    <string name="statistics_detail_section_related_activities">فعالیت‌های مرتبط</string>
+    <string name="statistics_detail_section_goals">اهداف</string>
+    <string name="statistics_detail_section_breakdown">توزیع</string>
+
     <string name="statistics_detail_chart_hourly">هر ساعت</string>
     <string name="statistics_detail_chart_daily">هر روز</string>
     <string name="statistics_detail_chart_weekly">هر هفته</string>
@@ -592,10 +600,8 @@
     <string name="statistics_detail_streaks_latest">آخرین</string>
     <string name="statistics_detail_streaks_any">هر مدت</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">توزیع</string>
     <string name="statistics_detail_data_split_pie_chart">دایره</string>
     <string name="statistics_detail_data_split_bar_chart">ستون ها</string>
-    <string name="statistics_detail_day_split_hint">پراکندگی روزانه</string>
     <string name="statistics_detail_duration_split_hint">پراکندگی طول تاریخچه</string>
     <string name="statistics_detail_next_activities_hint">برترین فعالیت های بعدی</string>
     <string name="statistics_detail_multitasking_activities_hint">چند کاره برتر</string>

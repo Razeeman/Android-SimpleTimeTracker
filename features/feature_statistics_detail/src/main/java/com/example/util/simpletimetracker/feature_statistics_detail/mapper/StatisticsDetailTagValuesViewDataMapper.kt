@@ -10,15 +10,14 @@ import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBarChartViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailButtonViewData
-import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCardViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHintViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailValueRowViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.conts.TAG_VALUE_PRECISION
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartBarDataDuration
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartGrouping
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartLength
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartMode
 import com.example.util.simpletimetracker.domain.statistics.model.ChartValueMode
-import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailCardInternalViewData
 import javax.inject.Inject
 
 class StatisticsDetailTagValuesViewDataMapper @Inject constructor(
@@ -54,7 +53,9 @@ class StatisticsDetailTagValuesViewDataMapper @Inject constructor(
             useSingleColor = true,
             drawRoundCaps = true,
         )
-        val (title, rangeAverages) = statisticsDetailViewDataMapper.getRangeAverages(
+        val rangeAverages = statisticsDetailViewDataMapper.mapRangeAverages(
+            block = StatisticsDetailBlock.TagValuesRangeAverages,
+            nonEmptyBlock = StatisticsDetailBlock.TagValuesRangeAveragesNonEmpty,
             data = data,
             prevData = prevData,
             compareData = emptyList(),
@@ -74,25 +75,14 @@ class StatisticsDetailTagValuesViewDataMapper @Inject constructor(
             availableChartLengths = availableChartLengths,
             appliedChartLength = appliedChartLength,
         )
-        val totals = mapTagValuesTotals(
-            goalData = data,
-            chartValueMode = chartValueMode,
-        )
 
         if (chartData != null) {
-            val mainHint = resourceRepo.getString(R.string.statistics_detail_tag_values_hint)
-            val hint = if (valueSuffix.isEmpty()) {
-                mainHint
-            } else {
-                "$mainHint ($valueSuffix)"
+            if (valueSuffix.isNotEmpty()) {
+                items += StatisticsDetailHintViewData(
+                    block = StatisticsDetailBlock.TagValuesHint,
+                    text = valueSuffix,
+                )
             }
-            items += StatisticsDetailHintViewData(
-                block = StatisticsDetailBlock.TagValuesHint,
-                text = hint,
-            )
-        }
-
-        if (chartData != null) {
             items += StatisticsDetailBarChartViewData(
                 block = StatisticsDetailBlock.TagValuesChartData,
                 singleColor = null, // Replaced later.
@@ -119,81 +109,64 @@ class StatisticsDetailTagValuesViewDataMapper @Inject constructor(
 
         items += mapTagValuesSettingsItem(
             marginTopDp = getTopMargin(items),
-            isDarkTheme = isDarkTheme,
         )
 
-        if (rangeAverages.isNotEmpty()) {
-            items += StatisticsDetailCardViewData(
-                block = StatisticsDetailBlock.TagValuesRangeAverages,
-                title = title,
-                marginTopDp = 0,
-                data = rangeAverages,
-            )
-        }
+        items += rangeAverages
 
         if (chartData != null) {
-            items += StatisticsDetailCardViewData(
-                block = StatisticsDetailBlock.TagValuesTotals,
-                title = "",
-                marginTopDp = 0,
-                data = totals,
-            )
+            items += mapTagValueSummary(data, chartValueMode)
         }
 
         return items
     }
 
-    private fun mapTagValuesTotals(
-        goalData: List<ChartBarDataDuration>,
+    private fun mapTagValueSummary(
+        data: List<ChartBarDataDuration>,
         chartValueMode: ChartValueMode,
-    ): List<StatisticsDetailCardInternalViewData> {
+    ): List<StatisticsDetailValueRowViewData> {
         val emptyValue by lazy { resourceRepo.getString(R.string.statistics_detail_empty) }
+        val barValues = data.mapNotNull { bar -> bar.totalDuration }
 
-        val barValues = goalData.mapNotNull { bar -> bar.totalDuration }
-        val minValue = barValues.minOrNull()?.toFloat()?.div(TAG_VALUE_PRECISION)
-        val maxValue = barValues.maxOrNull()?.toFloat()?.div(TAG_VALUE_PRECISION)
-        val total = barValues.takeUnless { it.isEmpty() }?.sum()?.toFloat()?.div(TAG_VALUE_PRECISION)
+        fun formatValue(value: Long?): String {
+            return value?.toFloat()?.div(TAG_VALUE_PRECISION)?.toString()?.removeTrailingZeroes() ?: emptyValue
+        }
 
-        return listOfNotNull(
-            StatisticsDetailCardInternalViewData(
-                value = minValue?.toString()?.removeTrailingZeroes() ?: emptyValue,
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-                secondValue = "",
-                description = resourceRepo.getString(R.string.records_filter_duration_min),
-                titleTextSizeSp = 14,
-                subtitleTextSizeSp = 12,
-            ),
-            StatisticsDetailCardInternalViewData(
-                value = total?.toString()?.removeTrailingZeroes() ?: emptyValue,
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-                secondValue = "",
-                description = resourceRepo.getString(R.string.statistics_detail_total_duration),
-                titleTextSizeSp = 14,
-                subtitleTextSizeSp = 12,
-            ).takeUnless {
-                chartValueMode == ChartValueMode.AVERAGE
-            },
-            StatisticsDetailCardInternalViewData(
-                value = maxValue?.toString()?.removeTrailingZeroes() ?: emptyValue,
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-                secondValue = "",
-                description = resourceRepo.getString(R.string.records_filter_duration_max),
-                titleTextSizeSp = 14,
-                subtitleTextSizeSp = 12,
-            ),
-        )
+        return buildList {
+            add(
+                StatisticsDetailValueRowViewData(
+                    block = StatisticsDetailBlock.TagValuesMin,
+                    label = resourceRepo.getString(R.string.records_filter_duration_min),
+                    value = formatValue(barValues.minOrNull()),
+                ),
+            )
+            if (chartValueMode != ChartValueMode.AVERAGE) {
+                add(
+                    StatisticsDetailValueRowViewData(
+                        block = StatisticsDetailBlock.TagValuesTotal,
+                        label = resourceRepo.getString(R.string.statistics_detail_total_duration),
+                        value = formatValue(barValues.takeIf { it.isNotEmpty() }?.sum()),
+                    ),
+                )
+            }
+            add(
+                StatisticsDetailValueRowViewData(
+                    block = StatisticsDetailBlock.TagValuesMax,
+                    label = resourceRepo.getString(R.string.records_filter_duration_max),
+                    value = formatValue(barValues.maxOrNull()),
+                ),
+            )
+        }
     }
 
     private fun mapTagValuesSettingsItem(
         marginTopDp: Int,
-        isDarkTheme: Boolean,
     ): ViewHolderType {
         return StatisticsDetailButtonViewData(
             marginTopDp = marginTopDp,
             data = StatisticsDetailButtonViewData.Button(
                 block = StatisticsDetailBlock.TagValuesSettings,
                 text = resourceRepo.getString(R.string.shortcut_navigation_settings),
-                color = resourceRepo.getThemedAttr(R.attr.appInactiveColor, isDarkTheme),
+                isSelected = false,
             ),
             dataSecond = null,
         )

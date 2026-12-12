@@ -4,9 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardBackgroundColor="?appCardBackgroundColor"
+    app:cardBackgroundColor="?appBackgroundColor"
     app:cardCornerRadius="8dp"
-    app:cardElevation="2dp"
+    app:cardElevation="0dp"
     app:cardPreventCornerOverlap="false"
     app:cardUseCompatPadding="true">
 
@@ -21,6 +21,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
+            android:paddingHorizontal="8dp"
             android:paddingTop="4dp"
             tools:text="Card Description" />
 

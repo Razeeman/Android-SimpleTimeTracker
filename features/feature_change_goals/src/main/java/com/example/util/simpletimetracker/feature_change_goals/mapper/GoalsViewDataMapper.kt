@@ -125,7 +125,6 @@ class GoalsViewDataMapper @Inject constructor(
                 subtype = it,
                 name = name,
                 isSelected = it == state.subtype,
-                textSizeSp = null,
             )
         }
 

@@ -29,7 +29,7 @@ import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBarChartViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailButtonViewData
-import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCardViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailValueRowViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.conts.TAG_VALUE_PRECISION
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartBarDataDuration
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartBarDataRange
@@ -340,7 +340,9 @@ class StatisticsDetailViewDataMapper @Inject constructor(
                 data = it,
             )
         }?.mapItem(forComparison = true)
-        val rangeAverages = getRangeAverages(
+        val rangeAverages = mapRangeAverages(
+            block = StatisticsDetailBlock.RangeAverages,
+            nonEmptyBlock = StatisticsDetailBlock.RangeAveragesNonEmpty,
             data = data,
             prevData = prevData,
             compareData = compareData,
@@ -351,11 +353,7 @@ class StatisticsDetailViewDataMapper @Inject constructor(
             durationFormat = durationFormat,
             showSeconds = showSeconds,
             isDarkTheme = isDarkTheme,
-        ).takeIf {
-            it.second.isNotEmpty()
-        }?.let { (title, data) ->
-            mapRangeAveragesBlock(title, data)
-        }.let(::listOfNotNull)
+        )
         val chartGroupingViewData = mapToChartGroupingViewData(
             availableChartGroupings = availableChartGroupings,
             appliedChartGrouping = appliedChartGrouping,
@@ -371,7 +369,6 @@ class StatisticsDetailViewDataMapper @Inject constructor(
             mapSplitByActivityItems(
                 splitByActivity = splitByActivity,
                 splitSortMode = splitSortMode,
-                isDarkTheme = isDarkTheme,
             )
         } else {
             emptyList()
@@ -432,14 +429,14 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         } else {
             null
         }
-        val rangeAverages = if (ranges.size < 2) {
-            emptyList()
+        val rangeAverages = if (ranges.size > 1) {
+            StatisticsDetailValueRowViewData(
+                block = StatisticsDetailBlock.RangeAverages,
+                label = mapRangeAveragesLabel(appliedChartGrouping),
+                value = resourceRepo.getString(R.string.statistics_detail_empty),
+            )
         } else {
-            mapToEmptyRangeAverages()
-        }.takeIf {
-            it.isNotEmpty()
-        }?.let {
-            mapRangeAveragesBlock(mapRangeAveragesTitle(appliedChartGrouping), it)
+            null
         }
         val viewDataItems = listOfNotNull(
             emptyChart?.mapItem(forComparison = false),
@@ -589,7 +586,9 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         return "$text%"
     }
 
-    fun getRangeAverages(
+    fun mapRangeAverages(
+        block: StatisticsDetailBlock,
+        nonEmptyBlock: StatisticsDetailBlock,
         data: List<ChartBarDataDuration>,
         prevData: List<ChartBarDataDuration>,
         compareData: List<ChartBarDataDuration>,
@@ -600,9 +599,9 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         durationFormat: DurationFormat,
         showSeconds: Boolean,
         isDarkTheme: Boolean,
-    ): Pair<String, List<StatisticsDetailCardInternalViewData>> {
+    ): List<StatisticsDetailValueRowViewData> {
         // No reason to show average of one value.
-        if (data.size < 2 && compareData.size < 2) return "" to emptyList()
+        if (data.size < 2 && compareData.size < 2) return emptyList()
 
         fun getAverage(data: List<ChartBarDataDuration>): Float {
             if (data.isEmpty()) return 0f
@@ -657,73 +656,53 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         val prevNonEmptyData = filterNonEmptyData(prevData)
         val prevAverageByNonEmpty = getAverage(prevNonEmptyData)
 
-        val title = mapRangeAveragesTitle(chartGrouping)
-
-        val rangeAverages = listOf(
-            StatisticsDetailCardInternalViewData(
-                value = formatInterval(average),
-                valueChange = mapValueChange(
-                    average = average,
-                    prevAverage = prevAverage,
-                    rangeLength = rangeLength,
-                    isDarkTheme = isDarkTheme,
-                ),
-                secondValue = formatInterval(comparisonAverage)
-                    .let { "($it)" }
-                    .takeIf { showComparison }
-                    .orEmpty(),
-                description = resourceRepo.getString(R.string.statistics_detail_range_averages),
-                titleTextSizeSp = 14,
-                subtitleTextSizeSp = 12,
+        val wholeRange = StatisticsDetailValueRowViewData(
+            block = block,
+            label = mapRangeAveragesLabel(chartGrouping),
+            value = formatInterval(average),
+            valueChange = mapValueChange(
+                average = average,
+                prevAverage = prevAverage,
+                rangeLength = rangeLength,
+                isDarkTheme = isDarkTheme,
             ),
-            StatisticsDetailCardInternalViewData(
-                value = formatInterval(averageByNonEmpty),
-                valueChange = mapValueChange(
-                    average = averageByNonEmpty,
-                    prevAverage = prevAverageByNonEmpty,
-                    rangeLength = rangeLength,
-                    isDarkTheme = isDarkTheme,
-                ),
-                secondValue = formatInterval(comparisonAverageByNonEmpty)
-                    .let { "($it)" }
-                    .takeIf { showComparison }
-                    .orEmpty(),
-                description = resourceRepo.getString(R.string.statistics_detail_range_averages_non_empty),
-                titleTextSizeSp = 14,
-                subtitleTextSizeSp = 12,
+            comparison = if (showComparison) {
+                "(${formatInterval(comparisonAverage)})"
+            } else {
+                ""
+            },
+        )
+        val nonEmpty = StatisticsDetailValueRowViewData(
+            block = nonEmptyBlock,
+            label = resourceRepo.getString(R.string.statistics_detail_range_averages_non_empty),
+            value = formatInterval(averageByNonEmpty),
+            valueChange = mapValueChange(
+                average = averageByNonEmpty,
+                prevAverage = prevAverageByNonEmpty,
+                rangeLength = rangeLength,
+                isDarkTheme = isDarkTheme,
             ),
+            comparison = if (showComparison) {
+                "(${formatInterval(comparisonAverageByNonEmpty)})"
+            } else {
+                ""
+            },
         )
 
-        return title to rangeAverages
+        if (nonEmpty.value == wholeRange.value &&
+            nonEmpty.valueChange == wholeRange.valueChange &&
+            nonEmpty.comparison == wholeRange.comparison
+        ) {
+            return listOf(wholeRange)
+        }
+
+        return listOf(wholeRange, nonEmpty)
     }
 
-    private fun mapRangeAveragesTitle(chartGrouping: ChartGrouping): String {
+    private fun mapRangeAveragesLabel(chartGrouping: ChartGrouping): String {
         return resourceRepo.getString(
             R.string.statistics_detail_range_averages_title,
             mapToGroupingName(chartGrouping),
-        )
-    }
-
-    private fun mapToEmptyRangeAverages(): List<StatisticsDetailCardInternalViewData> {
-        val emptyValue by lazy { resourceRepo.getString(R.string.statistics_detail_empty) }
-
-        return listOf(
-            StatisticsDetailCardInternalViewData(
-                value = emptyValue,
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-                secondValue = "",
-                description = resourceRepo.getString(R.string.statistics_detail_range_averages),
-                titleTextSizeSp = 14,
-                subtitleTextSizeSp = 12,
-            ),
-            StatisticsDetailCardInternalViewData(
-                value = emptyValue,
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-                secondValue = "",
-                description = resourceRepo.getString(R.string.statistics_detail_range_averages_non_empty),
-                titleTextSizeSp = 14,
-                subtitleTextSizeSp = 12,
-            ),
         )
     }
 
@@ -876,18 +855,13 @@ class StatisticsDetailViewDataMapper @Inject constructor(
     private fun mapSplitByActivityItems(
         splitByActivity: Boolean,
         splitSortMode: ChartSplitSortMode,
-        isDarkTheme: Boolean,
     ): List<ViewHolderType> {
         return StatisticsDetailButtonViewData(
             marginTopDp = 0, // Set later depending on previous items in list.
             data = StatisticsDetailButtonViewData.Button(
                 block = StatisticsDetailBlock.ChartSplitByActivity,
                 text = resourceRepo.getString(R.string.statistics_detail_chart_split),
-                color = if (splitByActivity) {
-                    resourceRepo.getThemedAttr(R.attr.appActiveColor, isDarkTheme)
-                } else {
-                    resourceRepo.getThemedAttr(R.attr.appInactiveColor, isDarkTheme)
-                },
+                isSelected = splitByActivity,
             ),
             dataSecond = if (splitByActivity) {
                 StatisticsDetailButtonViewData.Button(
@@ -898,7 +872,7 @@ class StatisticsDetailViewDataMapper @Inject constructor(
                         ChartSplitSortMode.DURATION ->
                             resourceRepo.getString(R.string.records_all_sort_duration)
                     },
-                    color = resourceRepo.getThemedAttr(R.attr.appInactiveColor, isDarkTheme),
+                    isSelected = false,
                 )
             } else {
                 null
@@ -994,18 +968,6 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         return ButtonsRowItemViewData(
             block = StatisticsDetailBlock.ChartLength,
             marginTopDp = -10,
-            data = data,
-        )
-    }
-
-    private fun mapRangeAveragesBlock(
-        title: String,
-        data: List<StatisticsDetailCardInternalViewData>,
-    ): StatisticsDetailCardViewData {
-        return StatisticsDetailCardViewData(
-            block = StatisticsDetailBlock.RangeAverages,
-            title = title,
-            marginTopDp = 0,
             data = data,
         )
     }

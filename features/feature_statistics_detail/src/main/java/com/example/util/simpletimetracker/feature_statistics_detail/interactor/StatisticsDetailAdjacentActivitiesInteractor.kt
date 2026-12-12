@@ -79,18 +79,22 @@ class StatisticsDetailAdjacentActivitiesInteractor @Inject constructor(
 
         val nextActivities = nextActivitiesIds
             .let(::mapPreviews)
-        val nextActivitiesHint = resourceRepo
-            .getString(R.string.statistics_detail_next_activities_hint)
-            .let(::HintViewData)
-            .takeIf { nextActivities.isNotEmpty() }
+        val nextActivitiesHint = HintViewData(
+            text = resourceRepo.getString(R.string.statistics_detail_next_activities_hint),
+            paddingTop = 0,
+            paddingBottom = 0,
+            gravity = HintViewData.Gravity.START,
+        ).takeIf { nextActivities.isNotEmpty() }
             .let(::listOfNotNull)
 
         val multitaskingActivities = multitaskingActivitiesIds
             .let(::mapPreviews)
-        val multitaskingActivitiesHint = resourceRepo
-            .getString(R.string.statistics_detail_multitasking_activities_hint)
-            .let(::HintViewData)
-            .takeIf { multitaskingActivities.isNotEmpty() }
+        val multitaskingActivitiesHint = HintViewData(
+            text = resourceRepo.getString(R.string.statistics_detail_multitasking_activities_hint),
+            paddingTop = 0,
+            paddingBottom = 0,
+            gravity = HintViewData.Gravity.START,
+        ).takeIf { multitaskingActivities.isNotEmpty() }
             .let(::listOfNotNull)
 
         return@withContext nextActivitiesHint +

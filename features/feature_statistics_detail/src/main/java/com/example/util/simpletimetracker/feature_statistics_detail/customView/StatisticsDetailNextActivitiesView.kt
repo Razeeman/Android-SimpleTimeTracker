@@ -44,7 +44,7 @@ class StatisticsDetailNextActivitiesView @JvmOverloads constructor(
         binding.rvStatisticsDetailPreviewsContainer.apply {
             layoutManager = FlexboxLayoutManager(context).apply {
                 flexDirection = FlexDirection.ROW
-                justifyContent = JustifyContent.CENTER
+                justifyContent = JustifyContent.FLEX_START
                 flexWrap = FlexWrap.WRAP
             }
             adapter = this@StatisticsDetailNextActivitiesView.adapter

@@ -556,6 +556,14 @@ Exemple:<br/>
     <string name="partial_restore_filter_hint">Seleccioneu quines dades s\'importaran del fitxer.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Visió general</string>
+    <string name="statistics_detail_section_records">Enregistraments</string>
+    <string name="statistics_detail_section_consistency">Regularitat</string>
+    <string name="statistics_detail_section_time_patterns">Patrons temporals</string>
+    <string name="statistics_detail_section_related_activities">Activitats relacionades</string>
+    <string name="statistics_detail_section_goals">Objectius</string>
+    <string name="statistics_detail_section_breakdown">Distribució</string>
+
     <string name="statistics_detail_chart_hourly">hora</string>
     <string name="statistics_detail_chart_daily">dia</string>
     <string name="statistics_detail_chart_weekly">setmana</string>
@@ -592,10 +600,8 @@ Exemple:<br/>
     <string name="statistics_detail_streaks_latest">Última</string>
     <string name="statistics_detail_streaks_any">Qualsevol durada</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Distribució</string>
     <string name="statistics_detail_data_split_pie_chart">Cercle</string>
     <string name="statistics_detail_data_split_bar_chart">Columnes</string>
-    <string name="statistics_detail_day_split_hint">Distribució diària</string>
     <string name="statistics_detail_duration_split_hint">Distribució de la durada de l\'enregistrament</string>
     <string name="statistics_detail_next_activities_hint">Les properes activitats principals</string>
     <string name="statistics_detail_multitasking_activities_hint">Top multitasca</string>

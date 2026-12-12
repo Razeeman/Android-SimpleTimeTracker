@@ -1,7 +1,9 @@
 package com.example.util.simpletimetracker
 
+import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
+import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -23,6 +25,7 @@ import org.junit.runner.RunWith
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 import com.example.util.simpletimetracker.core.R as coreR
+import com.example.util.simpletimetracker.feature_base_adapter.R as baseR
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
@@ -32,10 +35,11 @@ class StatisticsDetailTagValueTest : BaseUiTest() {
     fun statistics() {
         val name = "TypeName"
         val tag = "TagName"
+        val unit = "kg"
 
         // Add activity
         testUtils.addActivity(name)
-        testUtils.addRecordTag(tag, name, hasTagValue = true)
+        testUtils.addRecordTag(tag, name, hasTagValue = true, tagValueSuffix = unit)
         runBlocking { prefsInteractor.setChartFilterType(ChartFilterType.RECORD_TAG) }
 
         // Add records
@@ -67,6 +71,20 @@ class StatisticsDetailTagValueTest : BaseUiTest() {
         tryAction { clickOnView(allOf(withText(tag), isCompletelyDisplayed())) }
         clickOnCurrentDate()
         clickOnViewWithText(coreR.string.range_overall)
+
+        checkStatDetailSections(
+            coreR.string.statistics_detail_section_overview,
+            coreR.string.statistics_detail_section_records,
+            coreR.string.statistics_detail_section_consistency,
+            coreR.string.statistics_detail_section_time_patterns,
+            coreR.string.statistics_detail_tag_values_hint,
+            coreR.string.statistics_detail_section_breakdown,
+        )
+        val heading = allOf(withId(baseR.id.tvHeaderItem), withText(coreR.string.statistics_detail_tag_values_hint))
+        scrollStatDetailRecycler(hasDescendant(heading))
+        checkViewIsDisplayed(heading)
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.TagValuesHint)
+        checkViewIsDisplayed(allOf(withTag(StatisticsDetailBlock.TagValuesHint), withText(unit)))
 
         // Bar chart
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.TagValuesChartData)
@@ -264,11 +282,12 @@ class StatisticsDetailTagValueTest : BaseUiTest() {
 
     private fun BaseUiTest.checkRangeAverages(
         rangeId: Int,
-        average: String = "",
+        average: String,
         averageNonEmpty: String,
     ) {
         checkRangeAverages(
             block = StatisticsDetailBlock.TagValuesRangeAverages,
+            nonEmptyBlock = StatisticsDetailBlock.TagValuesRangeAveragesNonEmpty,
             rangeId = rangeId,
             average = average,
             averageNonEmpty = averageNonEmpty,
@@ -280,9 +299,30 @@ class StatisticsDetailTagValueTest : BaseUiTest() {
         total: String?,
         max: String,
     ) {
-        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.TagValuesTotals)
-        checkCard(coreR.string.records_filter_duration_min, min)
-        total?.let { checkCard(coreR.string.statistics_detail_total_duration, total) }
-        checkCard(coreR.string.records_filter_duration_max, max)
+        val blocks = listOfNotNull(
+            StatisticsDetailBlock.TagValuesMin,
+            StatisticsDetailBlock.TagValuesTotal.takeIf { total != null },
+            StatisticsDetailBlock.TagValuesMax,
+        )
+        checkStatisticsValueRowOrder(*blocks.toTypedArray())
+        checkStatisticsValueRow(
+            block = StatisticsDetailBlock.TagValuesMin,
+            label = getString(coreR.string.records_filter_duration_min),
+            value = min,
+        )
+        if (total == null) {
+            checkNoStatisticsValueRows(StatisticsDetailBlock.TagValuesTotal)
+        } else {
+            checkStatisticsValueRow(
+                block = StatisticsDetailBlock.TagValuesTotal,
+                label = getString(coreR.string.statistics_detail_total_duration),
+                value = total,
+            )
+        }
+        checkStatisticsValueRow(
+            block = StatisticsDetailBlock.TagValuesMax,
+            label = getString(coreR.string.records_filter_duration_max),
+            value = max,
+        )
     }
 }

@@ -103,7 +103,7 @@ class ButtonsRowView @JvmOverloads constructor(
             ?: return@with
         val itemWidth = containerWidth / itemsCount
 
-        if (btnButtonsRowSelected.width != itemWidth) {
+        if (btnButtonsRowSelected.layoutParams.width != itemWidth) {
             btnButtonsRowSelected.updateLayoutParams { width = itemWidth }
         }
 

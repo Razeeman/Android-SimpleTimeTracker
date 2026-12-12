@@ -556,6 +556,14 @@ Przykład:<br/>
     <string name="partial_restore_filter_hint">Wybierz, które dane zostaną zaimportowane z pliku.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Przegląd</string>
+    <string name="statistics_detail_section_records">Rekordy</string>
+    <string name="statistics_detail_section_consistency">Regularność</string>
+    <string name="statistics_detail_section_time_patterns">Wzorce czasowe</string>
+    <string name="statistics_detail_section_related_activities">Powiązane aktywności</string>
+    <string name="statistics_detail_section_goals">Cele</string>
+    <string name="statistics_detail_section_breakdown">Podział</string>
+
     <string name="statistics_detail_chart_hourly">godzinowo</string>
     <string name="statistics_detail_chart_daily">dziennie</string>
     <string name="statistics_detail_chart_weekly">tygodniowo</string>
@@ -592,10 +600,8 @@ Przykład:<br/>
     <string name="statistics_detail_streaks_latest">Ostatnia</string>
     <string name="statistics_detail_streaks_any">Dowolny czas trwania</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Dystrybucja</string>
     <string name="statistics_detail_data_split_pie_chart">Koło</string>
     <string name="statistics_detail_data_split_bar_chart">Kolumny</string>
-    <string name="statistics_detail_day_split_hint">Podział dzienny</string>
     <string name="statistics_detail_duration_split_hint">Rozkład czasu trwania rekordu</string>
     <string name="statistics_detail_next_activities_hint">Bezpośrednio przed</string>
     <string name="statistics_detail_multitasking_activities_hint">Najczęściej razem z</string>
