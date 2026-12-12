@@ -1,10 +1,13 @@
 package com.example.util.simpletimetracker.feature_statistics_detail.adapter
 
+import android.view.ViewGroup
+import androidx.core.view.updateLayoutParams
 import com.example.util.simpletimetracker.domain.base.Coordinates
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.createRecyclerBindingAdapterDelegate
+import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailCardInternalViewData
-import com.example.util.simpletimetracker.feature_views.extension.setMargins
+import com.example.util.simpletimetracker.feature_views.extension.dpToPx
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCardViewData as ViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.databinding.StatisticsDetailCardItemBinding as Binding
 
@@ -18,8 +21,14 @@ fun createStatisticsDetailCardAdapterDelegate(
         item as ViewData
 
         tag = item.block
-        setMargins(top = item.marginTopDp)
         setCardElevated(item.isElevated)
+        val horizontalMargin = resources.getDimensionPixelSize(R.dimen.statistics_detail_horizontal_inset) -
+            horizontalShadowPadding
+        updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            topMargin = item.marginTopDp.dpToPx()
+            marginStart = horizontalMargin
+            marginEnd = horizontalMargin
+        }
         itemsDescription = item.title
         items = item.data
         listener = onClick

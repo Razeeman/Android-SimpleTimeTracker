@@ -5,7 +5,7 @@ import android.graphics.Color
 import android.util.AttributeSet
 import android.widget.FrameLayout
 import com.example.util.simpletimetracker.feature_base_adapter.BaseRecyclerAdapter
-import com.example.util.simpletimetracker.feature_base_adapter.hint.createHintAdapterDelegate
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailHintAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsPreviewAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.databinding.StatisticsDetailPreviewsViewLayoutBinding
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailPreviewViewData
@@ -27,7 +27,7 @@ class StatisticsDetailNextActivitiesView @JvmOverloads constructor(
 
     val adapter: BaseRecyclerAdapter by lazy {
         BaseRecyclerAdapter(
-            createHintAdapterDelegate(),
+            createStatisticsDetailHintAdapterDelegate(horizontalPaddingDp = 4),
             createStatisticsPreviewAdapterDelegate(),
         )
     }

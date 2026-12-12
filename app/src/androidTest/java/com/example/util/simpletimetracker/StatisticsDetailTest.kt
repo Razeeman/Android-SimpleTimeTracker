@@ -555,9 +555,6 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
         )
-        checkViewIsDisplayed(
-            allOf(withId(statisticsDetailR.id.tvStatisticsDetailSplitHint), isCompletelyDisplayed()),
-        )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChartGrouping)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_hourly)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_daily)
@@ -654,9 +651,6 @@ class StatisticsDetailTest : BaseUiTest() {
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChart)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
-        )
-        checkViewIsDisplayed(
-            allOf(withId(statisticsDetailR.id.tvStatisticsDetailSplitHint), isCompletelyDisplayed()),
         )
         checkViewDoesNotExist(
             allOf(withTag(StatisticsDetailBlock.SplitChartGrouping), isCompletelyDisplayed()),
@@ -996,9 +990,6 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
         )
-        checkViewIsDisplayed(
-            allOf(withId(statisticsDetailR.id.tvStatisticsDetailSplitHint), isCompletelyDisplayed()),
-        )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChartGrouping)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_hourly)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_daily)
@@ -1265,9 +1256,6 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
         )
-        checkViewIsDisplayed(
-            allOf(withId(statisticsDetailR.id.tvStatisticsDetailSplitHint), isCompletelyDisplayed()),
-        )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChartGrouping)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_hourly)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_daily)
@@ -1365,9 +1353,6 @@ class StatisticsDetailTest : BaseUiTest() {
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChart)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
-        )
-        checkViewIsDisplayed(
-            allOf(withId(statisticsDetailR.id.tvStatisticsDetailSplitHint), isCompletelyDisplayed()),
         )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChartGrouping)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_hourly)

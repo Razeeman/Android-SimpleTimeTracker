@@ -47,6 +47,9 @@ class StatisticsDetailCardView @JvmOverloads constructor(
     private val binding = StatisticsDetailCardViewBinding
         .inflate(layoutInflater, this, true)
 
+    val horizontalShadowPadding: Int
+        get() = binding.root.paddingLeft
+
     private var itemsCount: Int = 0
     private val typesAdapter: BaseRecyclerAdapter by lazy {
         BaseRecyclerAdapter(

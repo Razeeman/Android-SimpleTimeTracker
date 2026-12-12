@@ -1,6 +1,5 @@
 package com.example.util.simpletimetracker
 
-import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.withId
@@ -25,7 +24,7 @@ import org.junit.runner.RunWith
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 import com.example.util.simpletimetracker.core.R as coreR
-import com.example.util.simpletimetracker.feature_base_adapter.R as baseR
+import com.example.util.simpletimetracker.feature_statistics_detail.R as statisticsDetailR
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
@@ -80,8 +79,11 @@ class StatisticsDetailTagValueTest : BaseUiTest() {
             coreR.string.statistics_detail_tag_values_hint,
             coreR.string.statistics_detail_section_breakdown,
         )
-        val heading = allOf(withId(baseR.id.tvHeaderItem), withText(coreR.string.statistics_detail_tag_values_hint))
-        scrollStatDetailRecycler(hasDescendant(heading))
+        val heading = allOf(
+            withId(statisticsDetailR.id.tvStatisticsDetailText),
+            withText(coreR.string.statistics_detail_tag_values_hint),
+        )
+        scrollStatDetailRecycler(heading)
         checkViewIsDisplayed(heading)
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.TagValuesHint)
         checkViewIsDisplayed(allOf(withTag(StatisticsDetailBlock.TagValuesHint), withText(unit)))

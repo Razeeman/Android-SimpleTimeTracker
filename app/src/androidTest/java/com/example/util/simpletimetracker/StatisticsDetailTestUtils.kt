@@ -14,8 +14,8 @@ import com.example.util.simpletimetracker.core.R
 import com.example.util.simpletimetracker.feature_base_adapter.BaseRecyclerAdapter
 import com.example.util.simpletimetracker.feature_base_adapter.BaseRecyclerViewHolder
 import com.example.util.simpletimetracker.feature_base_adapter.divider.DividerViewData
-import com.example.util.simpletimetracker.feature_base_adapter.header.HeaderViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHeaderViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailValueRowViewData
 import com.example.util.simpletimetracker.utils.BaseUiTest
 import com.example.util.simpletimetracker.utils.checkViewIsDisplayed
@@ -53,15 +53,15 @@ fun checkStatDetailSections(vararg expectedTitles: Int) = tryAction {
         if (exception != null) throw exception
         val recycler = view as RecyclerView
         val items = (recycler.adapter as BaseRecyclerAdapter).currentList
-        val headerPositions = items.indices.filter { items[it] is HeaderViewData }
+        val headerPositions = items.indices.filter { items[it] is StatisticsDetailHeaderViewData }
         val dividerPositions = items.indices.filter { items[it] is DividerViewData }
-        val titles = items.filterIsInstance<HeaderViewData>().map { it.text }
+        val titles = items.filterIsInstance<StatisticsDetailHeaderViewData>().map { it.text }
 
         assertEquals(expectedTitles.map { recycler.context.getString(it) }, titles)
         assertEquals(headerPositions.drop(1).map { it - 1 }, dividerPositions)
         headerPositions.forEach { position ->
             val nextItem = items.getOrNull(position + 1)
-            assertTrue(nextItem != null && nextItem !is HeaderViewData && nextItem !is DividerViewData)
+            assertTrue(nextItem != null && nextItem !is StatisticsDetailHeaderViewData && nextItem !is DividerViewData)
         }
     }
 }

@@ -27,11 +27,11 @@ import com.example.util.simpletimetracker.feature_statistics_detail.mapper.Stati
 import com.example.util.simpletimetracker.feature_statistics_detail.model.StreaksGoal
 import com.example.util.simpletimetracker.domain.statistics.model.StatisticsStreaksType
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.ButtonsRowItemViewData
-import com.example.util.simpletimetracker.feature_base_adapter.hint.HintViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailButtonViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCardViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailExpandButtonViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHintViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesCalendarViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesChartViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailValueRowViewData
@@ -247,11 +247,10 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
         }
         streaksListViewData += listOfNotNull(streakTypeData).mapItems()
         if (streaksListViewData.isNotEmpty()) {
-            val hint = HintViewData(
+            val hint = StatisticsDetailHintViewData(
+                block = StatisticsDetailBlock.SeriesHistoryHint,
                 text = resourceRepo.getString(R.string.statistics_detail_streaks_history),
-                paddingTop = 0,
-                paddingBottom = 0,
-                gravity = HintViewData.Gravity.START,
+                compact = true,
             ).mapItem()
             streaksListViewData.add(0, hint)
         }
@@ -274,11 +273,10 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
             )
         }?.mapItem(forComparison = true)
         if (calendarViewData.isNotEmpty()) {
-            val hint = HintViewData(
+            val hint = StatisticsDetailHintViewData(
+                block = StatisticsDetailBlock.SeriesCalendarHint,
                 text = resourceRepo.getString(R.string.statistics_detail_activity_calendar),
-                paddingTop = 0,
-                paddingBottom = 0,
-                gravity = HintViewData.Gravity.START,
+                compact = true,
             ).mapItem()
             calendarViewData.add(0, hint)
         }

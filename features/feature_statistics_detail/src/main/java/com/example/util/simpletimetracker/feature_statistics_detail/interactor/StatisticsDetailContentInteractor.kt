@@ -4,8 +4,8 @@ import com.example.util.simpletimetracker.core.repo.ResourceRepo
 import com.example.util.simpletimetracker.domain.extension.addBetweenEach
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.divider.DividerViewData
-import com.example.util.simpletimetracker.feature_base_adapter.header.HeaderViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.R
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHeaderViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailPreviewCompositeViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewModel.delegate.StatisticsDetailChartViewModelDelegate
@@ -98,9 +98,9 @@ class StatisticsDetailContentInteractor @Inject constructor(
         return resourceRepo.getString(titleRes)
     }
 
-    private fun Section.mapToHeaderViewData(): List<HeaderViewData> {
-        return HeaderViewData(
-            section = this,
+    private fun Section.mapToHeaderViewData(): List<StatisticsDetailHeaderViewData> {
+        return StatisticsDetailHeaderViewData(
+            sectionId = hashCode().toLong(),
             text = mapSectionTitle(this),
         ).let(::listOf)
     }
@@ -109,7 +109,7 @@ class StatisticsDetailContentInteractor @Inject constructor(
         return listOf(DividerViewData(id = this.hashCode().toLong()))
     }
 
-    private sealed interface Section : HeaderViewData.Section {
+    private sealed interface Section {
         data object Overview : Section
         data object Records : Section
         data object Consistency : Section
