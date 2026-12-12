@@ -20,7 +20,6 @@ import com.example.util.simpletimetracker.feature_statistics_detail.adapter.Stat
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailButtonViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCardViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHintViewData
-import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailValueRowViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartBarDataDuration
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartGrouping
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartLength
@@ -88,6 +87,7 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
                 title = title,
                 marginTopDp = 10,
                 data = goalStats,
+                isElevated = true,
             )
         }
 
@@ -245,7 +245,7 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
         chartMode: ChartMode,
         durationFormat: DurationFormat,
         showSeconds: Boolean,
-    ): List<ViewHolderType> {
+    ): StatisticsDetailCardViewData {
         val barValues = goalData.map { bar -> bar.totalDuration.orZero() }
         val negativeValue = barValues.filter { it < 0L }.sum()
         val positiveValue = barValues.filter { it > 0L }.sum()
@@ -264,25 +264,37 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
             }
         }
 
-        return listOf(
-            StatisticsDetailValueRowViewData(
-                block = StatisticsDetailBlock.GoalDeficit,
-                label = resourceRepo.getString(R.string.statistics_detail_goals_deficit),
-                value = formatInterval(negativeValue),
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
+        return StatisticsDetailCardViewData(
+            block = StatisticsDetailBlock.GoalTotals,
+            title = "",
+            marginTopDp = 0,
+            data = listOf(
+                StatisticsDetailCardInternalViewData(
+                    value = formatInterval(negativeValue),
+                    valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
+                    secondValue = "",
+                    description = resourceRepo.getString(R.string.statistics_detail_goals_deficit),
+                    titleTextSizeSp = 14,
+                    subtitleTextSizeSp = 12,
+                ),
+                StatisticsDetailCardInternalViewData(
+                    value = formatInterval(positiveValue),
+                    valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
+                    secondValue = "",
+                    description = resourceRepo.getString(R.string.statistics_detail_goals_excess),
+                    titleTextSizeSp = 14,
+                    subtitleTextSizeSp = 12,
+                ),
+                StatisticsDetailCardInternalViewData(
+                    value = formatInterval(total),
+                    valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
+                    secondValue = "",
+                    description = resourceRepo.getString(R.string.statistics_detail_goals_balance),
+                    titleTextSizeSp = 14,
+                    subtitleTextSizeSp = 12,
+                ),
             ),
-            StatisticsDetailValueRowViewData(
-                block = StatisticsDetailBlock.GoalExcess,
-                label = resourceRepo.getString(R.string.statistics_detail_goals_excess),
-                value = formatInterval(positiveValue),
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-            ),
-            StatisticsDetailValueRowViewData(
-                block = StatisticsDetailBlock.GoalBalance,
-                label = resourceRepo.getString(R.string.statistics_detail_goals_balance),
-                value = formatInterval(total),
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-            ),
+            isElevated = true,
         )
     }
 

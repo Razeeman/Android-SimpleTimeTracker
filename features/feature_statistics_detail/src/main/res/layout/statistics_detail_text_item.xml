@@ -2,10 +2,10 @@
 <androidx.appcompat.widget.AppCompatTextView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/tvStatisticsDetailText"
+    style="@style/StatisticsSecondaryText"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="start"
     android:paddingStart="@dimen/statistics_detail_horizontal_inset"
     android:paddingEnd="@dimen/statistics_detail_horizontal_inset"
-    android:textColor="?appTextHintColor"
     tools:text="Hint" />

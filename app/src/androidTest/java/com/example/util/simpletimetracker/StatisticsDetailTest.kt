@@ -760,32 +760,18 @@ class StatisticsDetailTest : BaseUiTest() {
             comparisonBelow = "($primaryAverage)",
         )
 
-        checkStatisticsValueRow(
-            block = StatisticsDetailBlock.FirstRecord,
-            label = getString(coreR.string.statistics_detail_first_record),
+        checkRecordCard(
+            label = coreR.string.statistics_detail_first_record,
             value = firstDay.timeInMillis.formatDateTimeYear(),
-            comparisonBelow = "(${comparisonStart.formatDateTimeYear()})",
+            comparison = "(${comparisonStart.formatDateTimeYear()})",
             clickable = true,
         )
         val lastEnd = secondDay.timeInMillis + hour
-        checkStatisticsValueRow(
-            block = StatisticsDetailBlock.LastRecord,
-            label = getString(coreR.string.statistics_detail_last_record),
+        checkRecordCard(
+            label = coreR.string.statistics_detail_last_record,
             value = lastEnd.formatDateTimeYear(),
-            comparisonBelow = "(${comparisonEnd.formatDateTimeYear()})",
+            comparison = "(${comparisonEnd.formatDateTimeYear()})",
             clickable = true,
-        )
-        checkStatisticsValueRow(
-            block = StatisticsDetailBlock.RecordSpan,
-            label = getString(coreR.string.statistics_detail_record_span),
-            value = (lastEnd - firstDay.timeInMillis).formatInterval(),
-            comparisonBelow = "(45$minuteString)",
-            clickable = true,
-        )
-        checkStatisticsValueRowOrder(
-            StatisticsDetailBlock.FirstRecord,
-            StatisticsDetailBlock.LastRecord,
-            StatisticsDetailBlock.RecordSpan,
         )
     }
 
@@ -866,47 +852,36 @@ class StatisticsDetailTest : BaseUiTest() {
         clickOnViewWithText(coreR.string.range_overall)
         tryAction { clickOnView(allOf(withText(name), isCompletelyDisplayed())) }
 
-        checkStatisticsValueRow(
-            block = StatisticsDetailBlock.FirstRecord,
-            label = getString(coreR.string.statistics_detail_first_record),
+        checkRecordCard(
+            label = coreR.string.statistics_detail_first_record,
             value = timeMapper.formatDateTimeYear(firstStart, useMilitaryTime = false),
             clickable = true,
         )
-        checkStatisticsValueRow(
-            block = StatisticsDetailBlock.LastRecord,
-            label = getString(coreR.string.statistics_detail_last_record),
+        checkRecordCard(
+            label = coreR.string.statistics_detail_last_record,
             value = timeMapper.formatDateTimeYear(lastEnd, useMilitaryTime = false),
             clickable = true,
         )
         val spanValue = "25$hourString 0$minuteString 42$secondString"
         val spanLabel = getString(coreR.string.statistics_detail_record_span)
-        checkStatisticsValueRow(
-            block = StatisticsDetailBlock.RecordSpan,
-            label = spanLabel,
-            value = spanValue,
-            clickable = true,
-        )
+        val spanDays = "1$dayString 1$hourString 0$minuteString 42$secondString"
 
-        fun checkTimeSince(block: StatisticsDetailBlock, timestamp: Long) {
+        fun checkTimeSince(cardLabel: Int, timestamp: Long) {
             val label = getString(coreR.string.statistics_detail_time_since)
             val earliest = TimeUnit.MILLISECONDS.toSeconds(beforeDetail - timestamp)
-            checkRecordPopup(block) { message ->
+            checkRecordPopup(cardLabel) { message ->
                 val latest = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis() - timestamp)
                 assertTrue(message, (earliest..latest).any { seconds ->
                     val interval = TimeUnit.SECONDS.toMillis(seconds)
                     val hours = timeMapper.formatInterval(interval, true, DurationFormat.HOURS)
                     val days = timeMapper.formatInterval(interval, true, DurationFormat.DAYS)
-                    message == "$label\n$hours\n($days)"
+                    message == "$label\n$hours\n($days)\n\n$spanLabel\n$spanValue\n($spanDays)"
                 })
             }
         }
 
-        checkTimeSince(StatisticsDetailBlock.FirstRecord, firstStart)
-        checkTimeSince(StatisticsDetailBlock.LastRecord, lastEnd)
-        checkRecordPopup(StatisticsDetailBlock.RecordSpan) { message ->
-            val spanDays = "1$dayString 1$hourString 0$minuteString 42$secondString"
-            assertEquals("$spanLabel\n$spanValue\n($spanDays)", message)
-        }
+        checkTimeSince(coreR.string.statistics_detail_first_record, firstStart)
+        checkTimeSince(coreR.string.statistics_detail_last_record, lastEnd)
     }
 
     @Test
@@ -1769,15 +1744,8 @@ class StatisticsDetailTest : BaseUiTest() {
         checkCard(coreR.string.statistics_detail_average_record, "1$hourString 30$minuteString")
         checkCard(coreR.string.statistics_detail_longest_record, "2$hourString 0$minuteString")
 
-        checkStatisticsValueRow(
-            StatisticsDetailBlock.FirstRecord, getString(coreR.string.statistics_detail_first_record), null, clickable = true,
-        )
-        checkStatisticsValueRow(
-            StatisticsDetailBlock.LastRecord, getString(coreR.string.statistics_detail_last_record), null, clickable = true,
-        )
-        checkStatisticsValueRow(
-            StatisticsDetailBlock.RecordSpan, getString(coreR.string.statistics_detail_record_span), null, clickable = true,
-        )
+        checkRecordCard(coreR.string.statistics_detail_first_record, value = null, clickable = true)
+        checkRecordCard(coreR.string.statistics_detail_last_record, value = null, clickable = true)
     }
 
     private fun BaseUiTest.checkRangeAverages(
@@ -1814,18 +1782,41 @@ class StatisticsDetailTest : BaseUiTest() {
             ),
         )
 
-        checkStatisticsValueRow(StatisticsDetailBlock.FirstRecord, getString(coreR.string.statistics_detail_first_record), "-")
-        checkStatisticsValueRow(StatisticsDetailBlock.LastRecord, getString(coreR.string.statistics_detail_last_record), "-")
-        checkStatisticsValueRow(StatisticsDetailBlock.RecordSpan, getString(coreR.string.statistics_detail_record_span), "-")
+        checkRecordCard(coreR.string.statistics_detail_first_record, value = "-", clickable = false)
+        checkRecordCard(coreR.string.statistics_detail_last_record, value = "-", clickable = false)
 
         checkViewDoesNotExist(withText(R.string.statistics_detail_section_breakdown))
     }
 
-    private fun checkRecordPopup(block: StatisticsDetailBlock, checkMessage: (String) -> Unit) {
-        scrollStatDetailRecyclerToTag(block)
+    private fun checkRecordCard(
+        label: Int,
+        value: String?,
+        comparison: String? = null,
+        clickable: Boolean,
+    ) = tryAction {
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Dates)
+        onView(allOf(recordCardMatcher(label), isCompletelyDisplayed())).check { card, exception ->
+            if (exception != null) throw exception
+            val primary = card.findViewById<TextView>(statisticsDetailR.id.tvStatisticsDetailCardValue)
+            val secondary = card.findViewById<TextView>(statisticsDetailR.id.tvStatisticsDetailCardSecondValue)
+            assertTrue(primary.text.isNotBlank())
+            value?.let { assertEquals(it, primary.text.toString()) }
+            assertEquals(comparison, secondary.text.toString().takeIf { secondary.visibility == View.VISIBLE })
+            assertEquals(clickable, card.isClickable)
+        }
+    }
+
+    private fun recordCardMatcher(label: Int) = allOf(
+        isDescendantOfA(withTag(StatisticsDetailBlock.Dates)),
+        withId(statisticsDetailR.id.containerStatisticsDetailCard),
+        hasDescendant(withText(label)),
+    )
+
+    private fun checkRecordPopup(label: Int, checkMessage: (String) -> Unit) {
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Dates)
         val popup = onView(withId(R.id.tvPopupText)).inRoot(isPlatformPopup())
         tryAction {
-            clickOnStatDetailRecycler(withTag(block))
+            clickOnStatDetailRecycler(recordCardMatcher(label))
             popup.check { view, exception ->
                 if (exception != null) throw exception
                 checkMessage((view as TextView).text.toString())

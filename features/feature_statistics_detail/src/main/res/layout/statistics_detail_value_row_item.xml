@@ -5,9 +5,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
+    android:paddingVertical="6dp"
     android:paddingStart="@dimen/statistics_detail_horizontal_inset"
-    android:paddingEnd="@dimen/statistics_detail_horizontal_inset"
-    android:paddingVertical="6dp">
+    android:paddingEnd="@dimen/statistics_detail_horizontal_inset">
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvValueRowLabel"

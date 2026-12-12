@@ -16,7 +16,6 @@ import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCardViewData
-import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailValueRowViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailCardInternalViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailClickablePopup
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailClickableTracked
@@ -93,7 +92,7 @@ class StatisticsDetailStatsInteractor @Inject constructor(
             longestRecord = "",
             compareLongestRecord = "",
             longestRecordDate = null,
-            recordRows = mapRecordRows(
+            recordDates = mapRecordDates(
                 records = emptyList(),
                 compareRecords = emptyList(),
                 showComparison = false,
@@ -221,7 +220,7 @@ class StatisticsDetailStatsInteractor @Inject constructor(
                 .let(::processComparisonString),
             longestRecordDate = longestRecord
                 ?.let(::processLengthHint),
-            recordRows = mapRecordRows(
+            recordDates = mapRecordDates(
                 records = records,
                 compareRecords = compareRecords,
                 showComparison = showComparison,
@@ -232,20 +231,18 @@ class StatisticsDetailStatsInteractor @Inject constructor(
         )
     }
 
-    private fun mapRecordRows(
+    private fun mapRecordDates(
         records: List<RecordBase>,
         compareRecords: List<RecordBase>,
         showComparison: Boolean,
         useMilitaryTime: Boolean,
         durationFormat: DurationFormat,
         showSeconds: Boolean,
-    ): List<StatisticsDetailValueRowViewData> {
+    ): StatisticsDetailCardViewData {
         val first = records.minOfOrNull { it.timeStarted }
         val last = records.maxOfOrNull { it.timeEnded }
         val compareFirst = compareRecords.minOfOrNull { it.timeStarted }
         val compareLast = compareRecords.maxOfOrNull { it.timeEnded }
-        val span = if (first != null && last != null) last - first else null
-        val compareSpan = if (compareFirst != null && compareLast != null) compareLast - compareFirst else null
         val spanLabel = resourceRepo.getString(R.string.statistics_detail_record_span)
         val timeSinceLabel = resourceRepo.getString(R.string.statistics_detail_time_since)
         val emptyValue = resourceRepo.getString(R.string.statistics_detail_empty)
@@ -263,35 +260,45 @@ class StatisticsDetailStatsInteractor @Inject constructor(
             return if (showComparison) "($value)" else ""
         }
 
-        fun durationPopup(label: String, duration: Long): StatisticsDetailClickablePopup {
+        fun formatPopupDuration(label: String, duration: Long): String {
             val value = formatDuration(duration)
             val days = formatDuration(duration, DurationFormat.DAYS)
-            val message = if (value == days) "$label\n$value" else "$label\n$value\n($days)"
+            return if (value == days) "$label\n$value" else "$label\n$value\n($days)"
+        }
+
+        val spanMessage = if (first != null && last != null) {
+            formatPopupDuration(spanLabel, last - first)
+        } else {
+            null
+        }
+
+        fun recordPopup(timestamp: Long): StatisticsDetailClickablePopup {
+            val timeSince = formatPopupDuration(timeSinceLabel, now - timestamp)
+            val message = if (spanMessage == null) timeSince else "$timeSince\n\n$spanMessage"
             return StatisticsDetailClickablePopup(message)
         }
 
-        return listOf(
-            StatisticsDetailValueRowViewData(
-                block = StatisticsDetailBlock.FirstRecord,
-                label = resourceRepo.getString(R.string.statistics_detail_first_record),
-                value = formatDate(first),
-                comparison = comparison(formatDate(compareFirst)),
-                popup = first?.let { durationPopup(timeSinceLabel, now - it) },
+        return StatisticsDetailCardViewData(
+            block = StatisticsDetailBlock.Dates,
+            title = "",
+            marginTopDp = 4,
+            data = listOf(
+                StatisticsDetailCardInternalViewData(
+                    value = formatDate(first),
+                    valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
+                    secondValue = comparison(formatDate(compareFirst)),
+                    description = resourceRepo.getString(R.string.statistics_detail_first_record),
+                    clickable = first?.let(::recordPopup),
+                ),
+                StatisticsDetailCardInternalViewData(
+                    value = formatDate(last),
+                    valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
+                    secondValue = comparison(formatDate(compareLast)),
+                    description = resourceRepo.getString(R.string.statistics_detail_last_record),
+                    clickable = last?.let(::recordPopup),
+                ),
             ),
-            StatisticsDetailValueRowViewData(
-                block = StatisticsDetailBlock.LastRecord,
-                label = resourceRepo.getString(R.string.statistics_detail_last_record),
-                value = formatDate(last),
-                comparison = comparison(formatDate(compareLast)),
-                popup = last?.let { durationPopup(timeSinceLabel, now - it) },
-            ),
-            StatisticsDetailValueRowViewData(
-                block = StatisticsDetailBlock.RecordSpan,
-                label = spanLabel,
-                value = span?.let { formatDuration(it) } ?: emptyValue,
-                comparison = comparison(compareSpan?.let { formatDuration(it) } ?: emptyValue),
-                popup = span?.let { durationPopup(spanLabel, it) },
-            ),
+            isElevated = true,
         )
     }
 
@@ -310,7 +317,7 @@ class StatisticsDetailStatsInteractor @Inject constructor(
         longestRecord: String,
         compareLongestRecord: String,
         longestRecordDate: String?,
-        recordRows: List<StatisticsDetailValueRowViewData>,
+        recordDates: StatisticsDetailCardViewData,
     ): StatsViewData {
         val total = listOf(
             StatisticsDetailCardInternalViewData(
@@ -374,8 +381,10 @@ class StatisticsDetailStatsInteractor @Inject constructor(
                     title = "",
                     marginTopDp = 4,
                     data = averageRecord,
+                    isElevated = true,
                 ),
-            ) + recordRows,
+                recordDates,
+            ),
         )
     }
 

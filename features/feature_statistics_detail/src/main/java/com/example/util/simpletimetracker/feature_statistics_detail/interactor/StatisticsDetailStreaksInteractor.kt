@@ -291,9 +291,9 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
         }?.mapItem()
 
         val viewData = mutableListOf<StatisticsDetailViewData.Item<*>>()
+        viewData += streaks.mapItems()
         viewData += streakGoalTypeData.mapItems()
         viewData += streakGoalSelectData.mapItems()
-        viewData += streaks.mapItems()
         viewData += calendarViewData
         viewData += completionViewData
         viewData += streaksListViewData
@@ -794,6 +794,7 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
                 title = resourceRepo.getString(R.string.statistics_detail_streaks),
                 marginTopDp = 4,
                 data = it,
+                isElevated = true,
             )
         }.let(::listOf)
     }
