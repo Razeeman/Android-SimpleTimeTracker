@@ -5,16 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <View
-        android:layout_width="0dp"
-        android:layout_height="2dp"
-        android:background="?appDividerColor"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.5" />
-
     <androidx.cardview.widget.CardView
         android:id="@+id/btnStatisticsDetailExpand"
         android:layout_width="wrap_content"

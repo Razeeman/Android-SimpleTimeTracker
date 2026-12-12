@@ -591,6 +591,8 @@ Esempio:<br/>
     <string name="statistics_detail_last_record">Ultima</string>
     <string name="statistics_detail_record_span">Intervallo</string>
     <string name="statistics_detail_time_since">Tempo trascorso</string>
+    <string name="statistics_detail_activity_calendar">Calendario delle attività</string>
+    <string name="statistics_detail_streaks_history">Cronologia delle serie</string>
     <string name="statistics_detail_streaks">Serie</string>
     <string name="statistics_detail_streaks_longest">Più lunga</string>
     <string name="statistics_detail_streaks_current">Attuale</string>

@@ -591,6 +591,8 @@
     <string name="statistics_detail_last_record">آخرین</string>
     <string name="statistics_detail_record_span">بازه</string>
     <string name="statistics_detail_time_since">از زمان</string>
+    <string name="statistics_detail_activity_calendar">تقویم فعالیت‌ها</string>
+    <string name="statistics_detail_streaks_history">تاریخچهٔ دنباله‌ها</string>
     <string name="statistics_detail_streaks">ردیفی</string>
     <string name="statistics_detail_streaks_longest">طولانی ترین</string>
     <string name="statistics_detail_streaks_current">فعلی</string>

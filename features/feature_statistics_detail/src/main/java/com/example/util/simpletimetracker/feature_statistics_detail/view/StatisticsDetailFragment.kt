@@ -29,6 +29,7 @@ import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.createButtonsRowAdapterDelegate
 import com.example.util.simpletimetracker.feature_base_adapter.divider.createDividerAdapterDelegate
 import com.example.util.simpletimetracker.feature_base_adapter.header.createHeaderAdapterDelegate
+import com.example.util.simpletimetracker.feature_base_adapter.hint.createHintAdapterDelegate
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.StatisticsSelectableViewData
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.createStatisticsAdapterDelegate
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.createStatisticsSelectableAdapterDelegate
@@ -98,6 +99,7 @@ class StatisticsDetailFragment :
         BaseRecyclerAdapter(
             createHeaderAdapterDelegate(),
             createDividerAdapterDelegate(),
+            createHintAdapterDelegate(),
             createStatisticsDetailPreviewsAdapterDelegate(
                 onClick = viewModel::onPreviewItemClick,
                 onLongClick = viewModel::onPreviewItemLongClick,

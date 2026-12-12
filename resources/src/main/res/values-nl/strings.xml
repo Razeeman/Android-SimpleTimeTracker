@@ -591,6 +591,8 @@ Voorbeeld:<br/>
     <string name="statistics_detail_last_record">Laatste</string>
     <string name="statistics_detail_record_span">Periode</string>
     <string name="statistics_detail_time_since">Tijd sinds</string>
+    <string name="statistics_detail_activity_calendar">Activiteitskalender</string>
+    <string name="statistics_detail_streaks_history">Geschiedenis van series</string>
     <string name="statistics_detail_streaks">Serie</string>
     <string name="statistics_detail_streaks_longest">Langste</string>
     <string name="statistics_detail_streaks_current">Huidig</string>

@@ -591,6 +591,8 @@
     <string name="statistics_detail_last_record">אחרון</string>
     <string name="statistics_detail_record_span">טווח</string>
     <string name="statistics_detail_time_since">זמן שעבר</string>
+    <string name="statistics_detail_activity_calendar">לוח פעילויות</string>
+    <string name="statistics_detail_streaks_history">היסטוריית סדרות</string>
     <string name="statistics_detail_streaks">סדרה</string>
     <string name="statistics_detail_streaks_longest">הכי ארוכה</string>
     <string name="statistics_detail_streaks_current">נוכחית</string>

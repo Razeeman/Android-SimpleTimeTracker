@@ -27,12 +27,14 @@ import com.example.util.simpletimetracker.feature_statistics_detail.mapper.Stati
 import com.example.util.simpletimetracker.feature_statistics_detail.model.StreaksGoal
 import com.example.util.simpletimetracker.domain.statistics.model.StatisticsStreaksType
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.ButtonsRowItemViewData
+import com.example.util.simpletimetracker.feature_base_adapter.hint.HintViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailButtonViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCardViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailExpandButtonViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesCalendarViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesChartViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailValueRowViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.mapper.StatisticsDetailGoalsViewDataMapper
 import com.example.util.simpletimetracker.feature_statistics_detail.mapper.mapItem
 import com.example.util.simpletimetracker.feature_statistics_detail.mapper.mapItems
@@ -182,7 +184,7 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
                 compareStatsData = compareStatsData,
             )
         } else {
-            emptyList()
+            null
         }
 
         val streakGoalTypeData = mapToStreaksGoalViewData(
@@ -220,11 +222,8 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
             emptyList()
         }
 
-        val viewData = mutableListOf<StatisticsDetailViewData.Item<*>>()
-        viewData += streakGoalTypeData.mapItems()
-        viewData += streakGoalSelectData.mapItems()
-        viewData += streaks.mapItems()
-        viewData += streaksListData.takeIf { it.isNotEmpty() }?.let {
+        val streaksListViewData = mutableListOf<StatisticsDetailViewData.Item<*>>()
+        streaksListViewData += streaksListData.takeIf { it.isNotEmpty() }?.let {
             StatisticsDetailSeriesChartViewData(
                 block = StatisticsDetailBlock.SeriesChart,
                 color = null, // Replaced later.
@@ -232,7 +231,7 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
                 animate = OneShotValue(true),
             )
         }?.mapItem(forComparison = false)
-        viewData += streaksListCompareData.takeIf { it.isNotEmpty() }?.let {
+        streaksListViewData += streaksListCompareData.takeIf { it.isNotEmpty() }?.let {
             StatisticsDetailSeriesChartViewData(
                 block = StatisticsDetailBlock.SeriesChartComparison,
                 color = null, // Replaced later.
@@ -241,13 +240,24 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
             )
         }?.mapItem(forComparison = true)
         if (hasData && showHistoryToggle) {
-            viewData += StatisticsDetailExpandButtonViewData(
+            streaksListViewData += StatisticsDetailExpandButtonViewData(
                 block = StatisticsDetailBlock.SeriesHistoryToggle,
                 isExpanded = isHistoryExpanded,
             ).mapItem()
         }
-        viewData += listOfNotNull(streakTypeData).mapItems()
-        viewData += calendarData.takeIf { it.isNotEmpty() }?.let {
+        streaksListViewData += listOfNotNull(streakTypeData).mapItems()
+        if (streaksListViewData.isNotEmpty()) {
+            val hint = HintViewData(
+                text = resourceRepo.getString(R.string.statistics_detail_streaks_history),
+                paddingTop = 0,
+                paddingBottom = 0,
+                gravity = HintViewData.Gravity.START,
+            ).mapItem()
+            streaksListViewData.add(0, hint)
+        }
+
+        val calendarViewData = mutableListOf<StatisticsDetailViewData.Item<*>>()
+        calendarViewData += calendarData.takeIf { it.isNotEmpty() }?.let {
             StatisticsDetailSeriesCalendarViewData(
                 block = StatisticsDetailBlock.SeriesCalendar,
                 color = null, // Replaced later.
@@ -255,7 +265,7 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
                 rowsCount = calendarRowsCount,
             )
         }?.mapItem(forComparison = false)
-        viewData += compareCalendarData.takeIf { it.isNotEmpty() }?.let {
+        calendarViewData += compareCalendarData.takeIf { it.isNotEmpty() }?.let {
             StatisticsDetailSeriesCalendarViewData(
                 block = StatisticsDetailBlock.SeriesCalendarComparison,
                 color = null, // Replaced later.
@@ -263,14 +273,32 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
                 rowsCount = calendarRowsCount,
             )
         }?.mapItem(forComparison = true)
-        viewData += completion.takeIf { it.isNotEmpty() }?.let {
-            StatisticsDetailCardViewData(
+        if (calendarViewData.isNotEmpty()) {
+            val hint = HintViewData(
+                text = resourceRepo.getString(R.string.statistics_detail_activity_calendar),
+                paddingTop = 0,
+                paddingBottom = 0,
+                gravity = HintViewData.Gravity.START,
+            ).mapItem()
+            calendarViewData.add(0, hint)
+        }
+
+        val completionViewData = completion?.let {
+            StatisticsDetailValueRowViewData(
                 block = StatisticsDetailBlock.SeriesCompletion,
-                title = resourceRepo.getString(R.string.statistics_detail_streaks_completion),
-                marginTopDp = 8,
-                data = it,
+                label = resourceRepo.getString(R.string.statistics_detail_streaks_completion),
+                value = it.count + " " + it.percentage,
+                comparison = it.compareCount + " " + it.comparePercentage,
             )
         }?.mapItem()
+
+        val viewData = mutableListOf<StatisticsDetailViewData.Item<*>>()
+        viewData += streakGoalTypeData.mapItems()
+        viewData += streakGoalSelectData.mapItems()
+        viewData += streaks.mapItems()
+        viewData += calendarViewData
+        viewData += completionViewData
+        viewData += streaksListViewData
 
         return@withContext StatisticsDetailStreaksViewData(
             viewData = viewData,
@@ -775,7 +803,7 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
     private fun mapCalendarCompletionPercentage(
         statsData: IntermediateData,
         compareStatsData: IntermediateData?,
-    ): List<StatisticsDetailCardInternalViewData> {
+    ): CompletionData {
         fun processComparisonString(value: String?): String {
             return value
                 ?.let { "($it)" }
@@ -803,37 +831,20 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
             return "$completed/$total"
         }
 
-        return mapToCalendarCompletionViewData(
-            completionPercentage = getPercentage(statsData.calendarData),
-            compareCompletionPercentage = compareStatsData?.calendarData
-                ?.let(::getPercentage)
-                .let(::processComparisonString),
-            completionCount = getTotal(statsData.calendarData),
-            compareCompletionCount = compareStatsData?.calendarData
-                ?.let(::getTotal)
-                .let(::processComparisonString),
-        )
-    }
+        val completionPercentage = getPercentage(statsData.calendarData)
+        val compareCompletionPercentage = compareStatsData?.calendarData
+            ?.let(::getPercentage)
+            .let(::processComparisonString)
+        val completionCount = getTotal(statsData.calendarData)
+        val compareCompletionCount = compareStatsData?.calendarData
+            ?.let(::getTotal)
+            .let(::processComparisonString)
 
-    private fun mapToCalendarCompletionViewData(
-        completionPercentage: String,
-        compareCompletionPercentage: String,
-        completionCount: String,
-        compareCompletionCount: String,
-    ): List<StatisticsDetailCardInternalViewData> {
-        return listOf(
-            StatisticsDetailCardInternalViewData(
-                value = completionPercentage,
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-                secondValue = compareCompletionPercentage,
-                description = resourceRepo.getString(R.string.statistics_detail_streaks_completion_percentage),
-            ),
-            StatisticsDetailCardInternalViewData(
-                value = completionCount,
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-                secondValue = compareCompletionCount,
-                description = resourceRepo.getString(R.string.statistics_detail_streaks_completion_count),
-            ),
+        return CompletionData(
+            count = completionCount,
+            compareCount = compareCompletionCount,
+            percentage = completionPercentage,
+            comparePercentage = compareCompletionPercentage,
         )
     }
 
@@ -900,6 +911,13 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
             val highlighted: Boolean,
         )
     }
+
+    private data class CompletionData(
+        val count: String,
+        val compareCount: String,
+        val percentage: String,
+        val comparePercentage: String,
+    )
 
     companion object {
         private const val DEFAULT_STREAKS_IN_CHART = 5

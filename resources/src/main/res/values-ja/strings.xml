@@ -591,6 +591,8 @@ CSV ファイルには、カンマで区切られた次の列が含まれてい�
     <string name="statistics_detail_last_record">最後</string>
     <string name="statistics_detail_record_span">期間</string>
     <string name="statistics_detail_time_since">経過時間</string>
+    <string name="statistics_detail_activity_calendar">アクティビティカレンダー</string>
+    <string name="statistics_detail_streaks_history">シリーズ履歴</string>
     <string name="statistics_detail_streaks">シリーズ</string>
     <string name="statistics_detail_streaks_longest">最長</string>
     <string name="statistics_detail_streaks_current">現時点</string>

@@ -591,6 +591,8 @@ Exempel:<br/>
     <string name="statistics_detail_last_record">Senaste</string>
     <string name="statistics_detail_record_span">Tidsspann</string>
     <string name="statistics_detail_time_since">Tid sedan</string>
+    <string name="statistics_detail_activity_calendar">Aktivitetskalender</string>
+    <string name="statistics_detail_streaks_history">Seriehistorik</string>
     <string name="statistics_detail_streaks">Serier</string>
     <string name="statistics_detail_streaks_longest">Längsta</string>
     <string name="statistics_detail_streaks_current">Nuvarande</string>

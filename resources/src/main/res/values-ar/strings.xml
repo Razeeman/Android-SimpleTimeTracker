@@ -591,6 +591,8 @@
     <string name="statistics_detail_last_record">آخر</string>
     <string name="statistics_detail_record_span">المدة</string>
     <string name="statistics_detail_time_since">منذ</string>
+    <string name="statistics_detail_activity_calendar">تقويم النشاط</string>
+    <string name="statistics_detail_streaks_history">سجل السلاسل</string>
     <string name="statistics_detail_streaks">السللة</string>
     <string name="statistics_detail_streaks_longest">أطول</string>
     <string name="statistics_detail_streaks_current">حالي</string>

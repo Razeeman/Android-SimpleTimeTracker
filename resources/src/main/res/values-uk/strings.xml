@@ -591,6 +591,8 @@
     <string name="statistics_detail_last_record">Останній</string>
     <string name="statistics_detail_record_span">Період</string>
     <string name="statistics_detail_time_since">Час, що минув</string>
+    <string name="statistics_detail_activity_calendar">Календар активності</string>
+    <string name="statistics_detail_streaks_history">Історія серій</string>
     <string name="statistics_detail_streaks">Серія</string>
     <string name="statistics_detail_streaks_longest">Найдовша</string>
     <string name="statistics_detail_streaks_current">Поточна</string>

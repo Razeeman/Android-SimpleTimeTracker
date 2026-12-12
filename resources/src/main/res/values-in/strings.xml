@@ -591,6 +591,8 @@ Contoh:<br/>
     <string name="statistics_detail_last_record">Terakhir</string>
     <string name="statistics_detail_record_span">Rentang</string>
     <string name="statistics_detail_time_since">Waktu sejak</string>
+    <string name="statistics_detail_activity_calendar">Kalender aktivitas</string>
+    <string name="statistics_detail_streaks_history">Riwayat seri</string>
     <string name="statistics_detail_streaks">Seri</string>
     <string name="statistics_detail_streaks_longest">Terlama</string>
     <string name="statistics_detail_streaks_current">Saat ini</string>

@@ -591,6 +591,8 @@ Ví dụ:<br/>
     <string name="statistics_detail_last_record">Cuối cùng</string>
     <string name="statistics_detail_record_span">Khoảng thời gian</string>
     <string name="statistics_detail_time_since">Thời gian kể từ</string>
+    <string name="statistics_detail_activity_calendar">Lịch hoạt động</string>
+    <string name="statistics_detail_streaks_history">Lịch sử chuỗi hoạt động</string>
     <string name="statistics_detail_streaks">Loạt</string>
     <string name="statistics_detail_streaks_longest">Dài nhất</string>
     <string name="statistics_detail_streaks_current">Hiện tại</string>

@@ -591,6 +591,8 @@ CSV-файл должен содержать следующие столбцы, 
     <string name="statistics_detail_last_record">Последняя</string>
     <string name="statistics_detail_record_span">Период</string>
     <string name="statistics_detail_time_since">Прошедшее время</string>
+    <string name="statistics_detail_activity_calendar">Календарь активности</string>
+    <string name="statistics_detail_streaks_history">История серий</string>
     <string name="statistics_detail_streaks">Серии</string>
     <string name="statistics_detail_streaks_longest">Самая длинная</string>
     <string name="statistics_detail_streaks_current">Текущая</string>

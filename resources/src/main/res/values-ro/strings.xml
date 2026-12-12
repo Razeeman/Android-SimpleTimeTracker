@@ -591,6 +591,8 @@ Examplu:<br/>
     <string name="statistics_detail_last_record">Ultimul</string>
     <string name="statistics_detail_record_span">Perioadă</string>
     <string name="statistics_detail_time_since">Timp de la</string>
+    <string name="statistics_detail_activity_calendar">Calendarul activităților</string>
+    <string name="statistics_detail_streaks_history">Istoricul seriilor</string>
     <string name="statistics_detail_streaks">Serie</string>
     <string name="statistics_detail_streaks_longest">Cel mai lung</string>
     <string name="statistics_detail_streaks_current">Curent</string>
