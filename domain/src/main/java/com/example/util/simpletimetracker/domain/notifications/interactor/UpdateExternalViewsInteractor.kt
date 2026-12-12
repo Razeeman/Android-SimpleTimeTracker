@@ -247,6 +247,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         runUpdates(
             Update.NotificationType(originalTypeIds),
             Update.GoalReschedule(originalTypeIds),
+            Update.WidgetSingleType(originalTypeIds).takeIf { originalTypeIds.isNotEmpty() },
         )
     }
 

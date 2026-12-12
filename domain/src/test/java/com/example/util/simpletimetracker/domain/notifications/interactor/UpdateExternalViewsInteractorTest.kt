@@ -1,0 +1,43 @@
+package com.example.util.simpletimetracker.domain.notifications.interactor
+
+import com.example.util.simpletimetracker.domain.widget.interactor.WidgetInteractor
+import kotlinx.coroutines.runBlocking
+import org.junit.Test
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyNoInteractions
+
+class UpdateExternalViewsInteractorTest {
+
+    private val widgetInteractor: WidgetInteractor = mock()
+
+    private val subject = UpdateExternalViewsInteractor(
+        recordTypeCategoryInteractor = mock(),
+        runningRecordInteractor = mock(),
+        filterActiveGoalsInteractor = mock(),
+        notificationTypeInteractor = mock(),
+        notificationActivitySwitchInteractor = mock(),
+        notificationInactivityInteractor = mock(),
+        notificationActivityInteractor = mock(),
+        notificationGoalTimeInteractor = mock(),
+        notificationGoalRangeEndInteractor = mock(),
+        scheduledReminderNotificationInteractor = mock(),
+        widgetInteractor = widgetInteractor,
+        wearInteractor = mock(),
+        prefsInteractor = mock(),
+    )
+
+    @Test
+    fun changingRecordActivityRefreshesSingleWidgetsForPreviousActivities(): Unit = runBlocking {
+        subject.onRecordChangeType(originalTypeIds = listOf(1L, 2L))
+
+        verify(widgetInteractor).updateSingleWidgets(listOf(1L, 2L))
+    }
+
+    @Test
+    fun noPreviousActivitiesSkipsWidgetRefresh(): Unit = runBlocking {
+        subject.onRecordChangeType(originalTypeIds = emptyList())
+
+        verifyNoInteractions(widgetInteractor)
+    }
+}
