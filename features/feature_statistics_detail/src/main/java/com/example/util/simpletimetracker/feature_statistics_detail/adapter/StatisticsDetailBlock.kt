@@ -16,6 +16,7 @@ enum class StatisticsDetailBlock : ButtonsRowItemViewData.ButtonsRowId {
     Total,
     Average,
     Dates,
+    SeriesHint,
     Series,
     SeriesGoal,
     SeriesGoalSelect,

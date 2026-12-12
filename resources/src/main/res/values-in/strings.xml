@@ -582,11 +582,9 @@ Contoh:<br/>
 
     <string name="statistics_detail_total_duration">Total</string>
     <string name="statistics_detail_total_without_overlaps">Tanpa tumpang tindih</string>
-    <string name="statistics_detail_record_length">Panjang rekor</string>
     <string name="statistics_detail_shortest_record">Tersingkat</string>
     <string name="statistics_detail_average_record">Rata-Rata</string>
     <string name="statistics_detail_longest_record">Terlama</string>
-    <string name="statistics_detail_record_time">Waktu rekor</string>
     <string name="statistics_detail_first_record">Pertama</string>
     <string name="statistics_detail_last_record">Terakhir</string>
     <string name="statistics_detail_record_span">Rentang</string>
@@ -596,9 +594,7 @@ Contoh:<br/>
     <string name="statistics_detail_streaks">Seri</string>
     <string name="statistics_detail_streaks_longest">Terlama</string>
     <string name="statistics_detail_streaks_current">Saat ini</string>
-    <string name="statistics_detail_streaks_completion">Tingkat penyelesaian</string>
-    <string name="statistics_detail_streaks_completion_percentage">Persentase</string>
-    <string name="statistics_detail_streaks_completion_count">Menghitung</string>
+    <string name="statistics_detail_streaks_completion">Konsistensi pelacakan</string>
     <string name="statistics_detail_streaks_latest">Terbaru</string>
     <string name="statistics_detail_streaks_any">Durasi berapa pun</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ Contoh:<br/>
     <string name="statistics_detail_duration_split_hint">Distribusi durasi rekaman</string>
     <string name="statistics_detail_next_activities_hint">Aktivitas teratas selanjutnya</string>
     <string name="statistics_detail_multitasking_activities_hint">Multitugas teratas</string>
-    <string name="statistics_detail_goals_hint">Kelebihan atau kekurangan gol</string>
+    <string name="statistics_detail_goals_hint">Selisih dari tujuan</string>
     <string name="statistics_detail_goals_excess">Kelebihan</string>
     <string name="statistics_detail_goals_deficit">Defisit</string>
     <string name="statistics_detail_goals_balance">Saldo</string>

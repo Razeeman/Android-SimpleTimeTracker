@@ -582,23 +582,19 @@ Example:<br/>
 
     <string name="statistics_detail_total_duration">Total</string>
     <string name="statistics_detail_total_without_overlaps">Without overlaps</string>
-    <string name="statistics_detail_record_length">Record length</string>
     <string name="statistics_detail_shortest_record">Shortest</string>
     <string name="statistics_detail_average_record">Average</string>
     <string name="statistics_detail_longest_record">Longest</string>
-    <string name="statistics_detail_record_time">Record time</string>
     <string name="statistics_detail_first_record">First</string>
     <string name="statistics_detail_last_record">Last</string>
     <string name="statistics_detail_record_span">Span</string>
     <string name="statistics_detail_time_since">Time since</string>
     <string name="statistics_detail_activity_calendar">Activity calendar</string>
     <string name="statistics_detail_streaks_history">Streak history</string>
-    <string name="statistics_detail_streaks">Series</string>
+    <string name="statistics_detail_streaks">Streak</string>
     <string name="statistics_detail_streaks_longest">Longest</string>
     <string name="statistics_detail_streaks_current">Current</string>
-    <string name="statistics_detail_streaks_completion">Completion rate</string>
-    <string name="statistics_detail_streaks_completion_percentage">Percentage</string>
-    <string name="statistics_detail_streaks_completion_count">Count</string>
+    <string name="statistics_detail_streaks_completion">Tracking consistency</string>
     <string name="statistics_detail_streaks_latest">Latest</string>
     <string name="statistics_detail_streaks_any">Any duration</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ Example:<br/>
     <string name="statistics_detail_duration_split_hint">Record duration distribution</string>
     <string name="statistics_detail_next_activities_hint">Top next activities</string>
     <string name="statistics_detail_multitasking_activities_hint">Top multitasked</string>
-    <string name="statistics_detail_goals_hint">Goal excess or deficit</string>
+    <string name="statistics_detail_goals_hint">Difference from goal</string>
     <string name="statistics_detail_goals_excess">Excess</string>
     <string name="statistics_detail_goals_deficit">Deficit</string>
     <string name="statistics_detail_goals_balance">Balance</string>

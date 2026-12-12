@@ -36,6 +36,7 @@ import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailBarChartAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailButtonAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailCardAdapterDelegate
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailCompletionAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailDayCalendarAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailExpandButtonAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailHeaderAdapterDelegate
@@ -128,6 +129,7 @@ class StatisticsDetailFragment :
             createStatisticsDetailSeriesCalendarAdapterDelegate(
                 onClick = throttle(viewModel::onStreaksCalendarClick),
             ),
+            createStatisticsDetailCompletionAdapterDelegate(),
             createStatisticsDetailHintAdapterDelegate(),
             createStatisticsDetailNextActivitiesAdapterDelegate(),
             createStatisticsAdapterDelegate(

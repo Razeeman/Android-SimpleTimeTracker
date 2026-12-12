@@ -582,11 +582,9 @@
 
     <string name="statistics_detail_total_duration">Всього</string>
     <string name="statistics_detail_total_without_overlaps">Без перекриттів</string>
-    <string name="statistics_detail_record_length">Довжина запису</string>
     <string name="statistics_detail_shortest_record">Найкоротший</string>
     <string name="statistics_detail_average_record">Середній</string>
     <string name="statistics_detail_longest_record">Найдовший</string>
-    <string name="statistics_detail_record_time">Час запису</string>
     <string name="statistics_detail_first_record">Перший</string>
     <string name="statistics_detail_last_record">Останній</string>
     <string name="statistics_detail_record_span">Період</string>
@@ -596,9 +594,7 @@
     <string name="statistics_detail_streaks">Серія</string>
     <string name="statistics_detail_streaks_longest">Найдовша</string>
     <string name="statistics_detail_streaks_current">Поточна</string>
-    <string name="statistics_detail_streaks_completion">Статус виконання</string>
-    <string name="statistics_detail_streaks_completion_percentage">Відсоток</string>
-    <string name="statistics_detail_streaks_completion_count">Кількість</string>
+    <string name="statistics_detail_streaks_completion">Регулярність обліку</string>
     <string name="statistics_detail_streaks_latest">Останні</string>
     <string name="statistics_detail_streaks_any">Будь-яка тривалість</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@
     <string name="statistics_detail_duration_split_hint">Розподіл тривалості запису</string>
     <string name="statistics_detail_next_activities_hint">Найчастіші наступні активності</string>
     <string name="statistics_detail_multitasking_activities_hint">Топ багатозадачності</string>
-    <string name="statistics_detail_goals_hint">Перевищення або дефіцит цілі</string>
+    <string name="statistics_detail_goals_hint">Відхилення від цілі</string>
     <string name="statistics_detail_goals_excess">Перевищення</string>
     <string name="statistics_detail_goals_deficit">Дефіцит</string>
     <string name="statistics_detail_goals_balance">Баланс</string>

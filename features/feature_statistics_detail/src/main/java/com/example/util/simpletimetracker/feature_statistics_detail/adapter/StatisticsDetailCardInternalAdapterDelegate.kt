@@ -41,7 +41,7 @@ fun createStatisticsDetailCardInternalAdapterDelegate(
             tvStatisticsDetailCardValue.letterSpacing = 0f
         }
 
-        val paddingVertical = if (item.increasedVerticalPadding) 20.dpToPx() else 8.dpToPx()
+        val paddingVertical = if (item.increasedVerticalPadding) 16.dpToPx() else 8.dpToPx()
         val paddingHorizontal = 8.dpToPx()
         root.updatePadding(
             left = paddingHorizontal,

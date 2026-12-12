@@ -582,23 +582,19 @@ Ví dụ:<br/>
 
     <string name="statistics_detail_total_duration">Tổng số</string>
     <string name="statistics_detail_total_without_overlaps">Không chồng chéo</string>
-    <string name="statistics_detail_record_length">Độ dài bản ghi</string>
     <string name="statistics_detail_shortest_record">Ngắn nhất</string>
     <string name="statistics_detail_average_record">Trung bình</string>
     <string name="statistics_detail_longest_record">Dài nhất</string>
-    <string name="statistics_detail_record_time">Thời gian bản ghi</string>
     <string name="statistics_detail_first_record">Đầu tiên</string>
     <string name="statistics_detail_last_record">Cuối cùng</string>
     <string name="statistics_detail_record_span">Khoảng thời gian</string>
     <string name="statistics_detail_time_since">Thời gian kể từ</string>
     <string name="statistics_detail_activity_calendar">Lịch hoạt động</string>
     <string name="statistics_detail_streaks_history">Lịch sử chuỗi hoạt động</string>
-    <string name="statistics_detail_streaks">Loạt</string>
+    <string name="statistics_detail_streaks">Chuỗi hoạt động</string>
     <string name="statistics_detail_streaks_longest">Dài nhất</string>
     <string name="statistics_detail_streaks_current">Hiện tại</string>
-    <string name="statistics_detail_streaks_completion">Tỷ lệ hoàn thành</string>
-    <string name="statistics_detail_streaks_completion_percentage">Tỷ lệ phần trăm</string>
-    <string name="statistics_detail_streaks_completion_count">Đếm</string>
+    <string name="statistics_detail_streaks_completion">Mức độ đều đặn khi ghi lại thời gian</string>
     <string name="statistics_detail_streaks_latest">Mới nhất</string>
     <string name="statistics_detail_streaks_any">Bất kỳ thời lượng nào</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ Ví dụ:<br/>
     <string name="statistics_detail_duration_split_hint">Phân bổ thời lượng bản ghi</string>
     <string name="statistics_detail_next_activities_hint">Hoạt động tiếp theo hàng đầu</string>
     <string name="statistics_detail_multitasking_activities_hint">Đa nhiệm hàng đầu</string>
-    <string name="statistics_detail_goals_hint">Mục tiêu vượt quá hoặc thâm hụt</string>
+    <string name="statistics_detail_goals_hint">Chênh lệch so với mục tiêu</string>
     <string name="statistics_detail_goals_excess">Thặng dư</string>
     <string name="statistics_detail_goals_deficit">Thâm hụt</string>
     <string name="statistics_detail_goals_balance">Số dư</string>

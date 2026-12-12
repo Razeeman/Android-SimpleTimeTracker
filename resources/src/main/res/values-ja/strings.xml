@@ -582,23 +582,19 @@ CSV ファイルには、カンマで区切られた次の列が含まれてい�
 
     <string name="statistics_detail_total_duration">合計</string>
     <string name="statistics_detail_total_without_overlaps">重複なし</string>
-    <string name="statistics_detail_record_length">記録長</string>
     <string name="statistics_detail_shortest_record">最短</string>
     <string name="statistics_detail_average_record">平均</string>
     <string name="statistics_detail_longest_record">最長</string>
-    <string name="statistics_detail_record_time">計測記録時間</string>
     <string name="statistics_detail_first_record">最初</string>
     <string name="statistics_detail_last_record">最後</string>
     <string name="statistics_detail_record_span">期間</string>
     <string name="statistics_detail_time_since">経過時間</string>
     <string name="statistics_detail_activity_calendar">アクティビティカレンダー</string>
     <string name="statistics_detail_streaks_history">シリーズ履歴</string>
-    <string name="statistics_detail_streaks">シリーズ</string>
+    <string name="statistics_detail_streaks">連続記録</string>
     <string name="statistics_detail_streaks_longest">最長</string>
     <string name="statistics_detail_streaks_current">現時点</string>
-    <string name="statistics_detail_streaks_completion">完了率</string>
-    <string name="statistics_detail_streaks_completion_percentage">パーセンテージ</string>
-    <string name="statistics_detail_streaks_completion_count">カウント</string>
+    <string name="statistics_detail_streaks_completion">記録の継続度</string>
     <string name="statistics_detail_streaks_latest">最新</string>
     <string name="statistics_detail_streaks_any">任意の期間</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ CSV ファイルには、カンマで区切られた次の列が含まれてい�
     <string name="statistics_detail_duration_split_hint">記録期間分布</string>
     <string name="statistics_detail_next_activities_hint">次に注目のアクティビティ</string>
     <string name="statistics_detail_multitasking_activities_hint">トップのマルチタスク</string>
-    <string name="statistics_detail_goals_hint">目標超過または不足</string>
+    <string name="statistics_detail_goals_hint">目標との差</string>
     <string name="statistics_detail_goals_excess">過剰</string>
     <string name="statistics_detail_goals_deficit">赤字</string>
     <string name="statistics_detail_goals_balance">差し引き</string>

@@ -582,11 +582,9 @@ Voorbeeld:<br/>
 
     <string name="statistics_detail_total_duration">Totaal</string>
     <string name="statistics_detail_total_without_overlaps">Zonder overlappingen</string>
-    <string name="statistics_detail_record_length">Record lengte</string>
     <string name="statistics_detail_shortest_record">Kortste</string>
     <string name="statistics_detail_average_record">Gemiddeld</string>
     <string name="statistics_detail_longest_record">Langste</string>
-    <string name="statistics_detail_record_time">Opnametijd</string>
     <string name="statistics_detail_first_record">Eerste</string>
     <string name="statistics_detail_last_record">Laatste</string>
     <string name="statistics_detail_record_span">Periode</string>
@@ -596,9 +594,7 @@ Voorbeeld:<br/>
     <string name="statistics_detail_streaks">Serie</string>
     <string name="statistics_detail_streaks_longest">Langste</string>
     <string name="statistics_detail_streaks_current">Huidig</string>
-    <string name="statistics_detail_streaks_completion">Voltooiingspercentage</string>
-    <string name="statistics_detail_streaks_completion_percentage">Percentage</string>
-    <string name="statistics_detail_streaks_completion_count">Graaf</string>
+    <string name="statistics_detail_streaks_completion">Regelmaat van tijdregistratie</string>
     <string name="statistics_detail_streaks_latest">Laatste</string>
     <string name="statistics_detail_streaks_any">Elke duur</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ Voorbeeld:<br/>
     <string name="statistics_detail_duration_split_hint">Verdeling opname duur</string>
     <string name="statistics_detail_next_activities_hint">Top volgende activiteiten</string>
     <string name="statistics_detail_multitasking_activities_hint">Top multitasken</string>
-    <string name="statistics_detail_goals_hint">Doeloverschot of -tekort</string>
+    <string name="statistics_detail_goals_hint">Verschil met het doel</string>
     <string name="statistics_detail_goals_excess">Overmaat</string>
     <string name="statistics_detail_goals_deficit">Tekort</string>
     <string name="statistics_detail_goals_balance">Saldo</string>

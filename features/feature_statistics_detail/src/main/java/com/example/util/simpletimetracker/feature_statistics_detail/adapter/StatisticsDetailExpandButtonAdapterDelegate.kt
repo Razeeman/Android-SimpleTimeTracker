@@ -19,6 +19,7 @@ fun createStatisticsDetailExpandButtonAdapterDelegate(
         R.string.change_record_type_more_fields
     }
     binding.tvStatisticsDetailExpandText.setText(textRes)
+    binding.arrowStatisticsDetailExpand.rotation = if (item.isExpanded) 180f else 0f
     binding.btnStatisticsDetailExpand.setOnClickWith(item.block, onClick)
 }
 

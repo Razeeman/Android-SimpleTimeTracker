@@ -3,6 +3,7 @@ package com.example.util.simpletimetracker.feature_statistics_detail.mapper
 import android.graphics.Color
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBarChartViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCompletionViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesCalendarViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesChartViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailViewData
@@ -33,6 +34,9 @@ fun StatisticsDetailSeriesChartViewData.mapItem(
 fun StatisticsDetailSeriesCalendarViewData.mapItem(
     forComparison: Boolean,
 ): StatisticsDetailViewData.Item<*> = this.mapItemInternal(forComparison) { copy(color = it) }
+
+fun StatisticsDetailCompletionViewData.mapItem(): StatisticsDetailViewData.Item<*> =
+    this.mapItemInternal(forComparison = false) { copy(color = it) }
 
 private fun <T : ViewHolderType> T.mapItemInternal(
     forComparison: Boolean,

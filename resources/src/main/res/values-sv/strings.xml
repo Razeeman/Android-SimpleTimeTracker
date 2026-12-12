@@ -582,23 +582,19 @@ Exempel:<br/>
 
     <string name="statistics_detail_total_duration">Totalt</string>
     <string name="statistics_detail_total_without_overlaps">Utan överlappningar</string>
-    <string name="statistics_detail_record_length">Händelselängd</string>
     <string name="statistics_detail_shortest_record">Kortaste</string>
     <string name="statistics_detail_average_record">Medel</string>
     <string name="statistics_detail_longest_record">Längsta</string>
-    <string name="statistics_detail_record_time">Händelsetid</string>
     <string name="statistics_detail_first_record">Första</string>
     <string name="statistics_detail_last_record">Senaste</string>
     <string name="statistics_detail_record_span">Tidsspann</string>
     <string name="statistics_detail_time_since">Tid sedan</string>
     <string name="statistics_detail_activity_calendar">Aktivitetskalender</string>
     <string name="statistics_detail_streaks_history">Seriehistorik</string>
-    <string name="statistics_detail_streaks">Serier</string>
+    <string name="statistics_detail_streaks">Serie</string>
     <string name="statistics_detail_streaks_longest">Längsta</string>
     <string name="statistics_detail_streaks_current">Nuvarande</string>
-    <string name="statistics_detail_streaks_completion">Färdigställandegrad</string>
-    <string name="statistics_detail_streaks_completion_percentage">Procentsats</string>
-    <string name="statistics_detail_streaks_completion_count">Räkna</string>
+    <string name="statistics_detail_streaks_completion">Regelbundenhet i tidsregistreringen</string>
     <string name="statistics_detail_streaks_latest">Senast</string>
     <string name="statistics_detail_streaks_any">Vilken varaktighet som helst</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ Exempel:<br/>
     <string name="statistics_detail_duration_split_hint">Fördelning händelselängd</string>
     <string name="statistics_detail_next_activities_hint">Topp nästa aktiviteter</string>
     <string name="statistics_detail_multitasking_activities_hint">Top multitasked</string>
-    <string name="statistics_detail_goals_hint">Målöverskott eller underskott</string>
+    <string name="statistics_detail_goals_hint">Avvikelse från målet</string>
     <string name="statistics_detail_goals_excess">Överskott</string>
     <string name="statistics_detail_goals_deficit">Underskott</string>
     <string name="statistics_detail_goals_balance">Balans</string>

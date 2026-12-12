@@ -582,11 +582,9 @@ csv फ़ाइल में कॉमा से अलग किए गए य
 
     <string name="statistics_detail_total_duration">कुल</string>
     <string name="statistics_detail_total_without_overlaps">ओवरलैप के बिना</string>
-    <string name="statistics_detail_record_length">अभिलेख लंबाई</string>
     <string name="statistics_detail_shortest_record">कम से कम</string>
     <string name="statistics_detail_average_record">औसत</string>
     <string name="statistics_detail_longest_record">सबसे लंबे समय तक</string>
-    <string name="statistics_detail_record_time">रिकॉर्ड समय</string>
     <string name="statistics_detail_first_record">प्रथम</string>
     <string name="statistics_detail_last_record">अंतिम</string>
     <string name="statistics_detail_record_span">अवधि</string>
@@ -596,9 +594,7 @@ csv फ़ाइल में कॉमा से अलग किए गए य
     <string name="statistics_detail_streaks">श्रृंखला</string>
     <string name="statistics_detail_streaks_longest">सबसे लंबे समय तक</string>
     <string name="statistics_detail_streaks_current">मौजूदा</string>
-    <string name="statistics_detail_streaks_completion">समापन दर</string>
-    <string name="statistics_detail_streaks_completion_percentage">प्रतिशत</string>
-    <string name="statistics_detail_streaks_completion_count">गिनती करना</string>
+    <string name="statistics_detail_streaks_completion">ट्रैकिंग की नियमितता</string>
     <string name="statistics_detail_streaks_latest">नवीनतम</string>
     <string name="statistics_detail_streaks_any">कोई भी अवधि</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ csv फ़ाइल में कॉमा से अलग किए गए य
     <string name="statistics_detail_duration_split_hint">अभिलेख अवधि वितरण</string>
     <string name="statistics_detail_next_activities_hint">शीर्ष अगली गतिविधियाँ</string>
     <string name="statistics_detail_multitasking_activities_hint">शीर्ष मल्टीटास्कड</string>
-    <string name="statistics_detail_goals_hint">लक्ष्य की अधिकता या कमी</string>
+    <string name="statistics_detail_goals_hint">लक्ष्य से अंतर</string>
     <string name="statistics_detail_goals_excess">अधिकता</string>
     <string name="statistics_detail_goals_deficit">घाटा</string>
     <string name="statistics_detail_goals_balance">शेष</string>

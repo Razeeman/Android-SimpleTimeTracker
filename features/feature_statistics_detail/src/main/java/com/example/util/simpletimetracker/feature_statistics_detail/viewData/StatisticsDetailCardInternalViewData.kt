@@ -5,7 +5,7 @@ import androidx.annotation.DrawableRes
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 
 data class StatisticsDetailCardInternalViewData(
-    val value: String,
+    val value: CharSequence,
     val valueChange: ValueChange,
     val secondValue: String,
     val description: String,

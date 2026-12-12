@@ -582,11 +582,9 @@ csv 文件必须包含以逗号分隔的这些列：<br/>
 
     <string name="statistics_detail_total_duration">总时长</string>
     <string name="statistics_detail_total_without_overlaps">无重叠</string>
-    <string name="statistics_detail_record_length">记录长度</string>
     <string name="statistics_detail_shortest_record">最短</string>
     <string name="statistics_detail_average_record">平均</string>
     <string name="statistics_detail_longest_record">最长</string>
-    <string name="statistics_detail_record_time">记录时间</string>
     <string name="statistics_detail_first_record">首次</string>
     <string name="statistics_detail_last_record">最新</string>
     <string name="statistics_detail_record_span">跨度</string>
@@ -596,9 +594,7 @@ csv 文件必须包含以逗号分隔的这些列：<br/>
     <string name="statistics_detail_streaks">连续记录</string>
     <string name="statistics_detail_streaks_longest">最长</string>
     <string name="statistics_detail_streaks_current">当前</string>
-    <string name="statistics_detail_streaks_completion">完成率</string>
-    <string name="statistics_detail_streaks_completion_percentage">百分比</string>
-    <string name="statistics_detail_streaks_completion_count">计数</string>
+    <string name="statistics_detail_streaks_completion">记录的规律性</string>
     <string name="statistics_detail_streaks_latest">最新</string>
     <string name="statistics_detail_streaks_any">任何持续时间</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ csv 文件必须包含以逗号分隔的这些列：<br/>
     <string name="statistics_detail_duration_split_hint">记录持续时间分布</string>
     <string name="statistics_detail_next_activities_hint">下一个活动排行</string>
     <string name="statistics_detail_multitasking_activities_hint">最多同时进行的活动</string>
-    <string name="statistics_detail_goals_hint">目标超出或不足</string>
+    <string name="statistics_detail_goals_hint">与目标的差值</string>
     <string name="statistics_detail_goals_excess">超出</string>
     <string name="statistics_detail_goals_deficit">不足</string>
     <string name="statistics_detail_goals_balance">净差额</string>

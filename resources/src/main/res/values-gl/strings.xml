@@ -582,11 +582,9 @@ Exemplo:<br/>
 
     <string name="statistics_detail_total_duration">Total</string>
     <string name="statistics_detail_total_without_overlaps">Sen superposicións</string>
-    <string name="statistics_detail_record_length">Duración do rexistro</string>
     <string name="statistics_detail_shortest_record">Máis curto</string>
     <string name="statistics_detail_average_record">Media</string>
     <string name="statistics_detail_longest_record">Máis longo</string>
-    <string name="statistics_detail_record_time">Hora do rexistro</string>
     <string name="statistics_detail_first_record">Primeiro</string>
     <string name="statistics_detail_last_record">Derradeiro</string>
     <string name="statistics_detail_record_span">Período</string>
@@ -596,9 +594,7 @@ Exemplo:<br/>
     <string name="statistics_detail_streaks">Serie</string>
     <string name="statistics_detail_streaks_longest">Máis longa</string>
     <string name="statistics_detail_streaks_current">Actual</string>
-    <string name="statistics_detail_streaks_completion">Taxa de finalización</string>
-    <string name="statistics_detail_streaks_completion_percentage">Porcentaxe</string>
-    <string name="statistics_detail_streaks_completion_count">Contador</string>
+    <string name="statistics_detail_streaks_completion">Regularidade do seguimento</string>
     <string name="statistics_detail_streaks_latest">Máis recente</string>
     <string name="statistics_detail_streaks_any">Calquera duración</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ Exemplo:<br/>
     <string name="statistics_detail_duration_split_hint">Distribución da duración do rexistro</string>
     <string name="statistics_detail_next_activities_hint">Principais seguintes actividades</string>
     <string name="statistics_detail_multitasking_activities_hint">Multitarefa principal</string>
-    <string name="statistics_detail_goals_hint">Exceso ou déficit de obxectivos</string>
+    <string name="statistics_detail_goals_hint">Diferenza respecto ao obxectivo</string>
     <string name="statistics_detail_goals_excess">Exceso</string>
     <string name="statistics_detail_goals_deficit">Déficit</string>
     <string name="statistics_detail_goals_balance">Saldo</string>

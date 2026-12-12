@@ -281,7 +281,7 @@ class StatisticsDetailStatsInteractor @Inject constructor(
         return StatisticsDetailCardViewData(
             block = StatisticsDetailBlock.Dates,
             title = "",
-            marginTopDp = 4,
+            marginTopDp = 0,
             data = listOf(
                 StatisticsDetailCardInternalViewData(
                     value = formatDate(first),

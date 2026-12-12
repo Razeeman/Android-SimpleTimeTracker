@@ -173,6 +173,7 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
             items += StatisticsDetailHintViewData(
                 block = StatisticsDetailBlock.GoalExcessDeficitHint,
                 text = resourceRepo.getString(R.string.statistics_detail_goals_hint),
+                compact = true,
             )
             items += StatisticsDetailBarChartViewData(
                 block = StatisticsDetailBlock.GoalChartData,
@@ -235,6 +236,7 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
                 block = StatisticsDetailBlock.GoalSelect,
                 text = mapGoalName(selectedGoal),
                 isSelected = false,
+                hasIcon = true,
             ),
             dataSecond = null,
         )

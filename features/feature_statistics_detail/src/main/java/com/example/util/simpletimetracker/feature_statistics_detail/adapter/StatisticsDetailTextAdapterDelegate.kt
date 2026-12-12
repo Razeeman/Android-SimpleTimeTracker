@@ -56,7 +56,7 @@ data class StatisticsDetailHeaderViewData(
 data class StatisticsDetailHintViewData(
     val block: StatisticsDetailBlock,
     val text: String,
-    val compact: Boolean = false,
+    val compact: Boolean,
 ) : ViewHolderType {
 
     override fun getUniqueId(): Long = block.ordinal.toLong()

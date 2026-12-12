@@ -582,11 +582,9 @@ Exemple:<br/>
 
     <string name="statistics_detail_total_duration">Total</string>
     <string name="statistics_detail_total_without_overlaps">Sense superposicions</string>
-    <string name="statistics_detail_record_length">Llargada de l\'enregistrament</string>
     <string name="statistics_detail_shortest_record">Més curt</string>
     <string name="statistics_detail_average_record">Mitjana</string>
     <string name="statistics_detail_longest_record">Més llarga</string>
-    <string name="statistics_detail_record_time">Hora d\'enregistrament</string>
     <string name="statistics_detail_first_record">Primer</string>
     <string name="statistics_detail_last_record">Últim</string>
     <string name="statistics_detail_record_span">Període</string>
@@ -596,9 +594,7 @@ Exemple:<br/>
     <string name="statistics_detail_streaks">Sèrie</string>
     <string name="statistics_detail_streaks_longest">Més llarga</string>
     <string name="statistics_detail_streaks_current">Actual</string>
-    <string name="statistics_detail_streaks_completion">Taxa de finalització</string>
-    <string name="statistics_detail_streaks_completion_percentage">Percentatge</string>
-    <string name="statistics_detail_streaks_completion_count">Compte</string>
+    <string name="statistics_detail_streaks_completion">Regularitat del seguiment</string>
     <string name="statistics_detail_streaks_latest">Última</string>
     <string name="statistics_detail_streaks_any">Qualsevol durada</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ Exemple:<br/>
     <string name="statistics_detail_duration_split_hint">Distribució de la durada de l\'enregistrament</string>
     <string name="statistics_detail_next_activities_hint">Les properes activitats principals</string>
     <string name="statistics_detail_multitasking_activities_hint">Top multitasca</string>
-    <string name="statistics_detail_goals_hint">Excés o dèficit d\'objectius</string>
+    <string name="statistics_detail_goals_hint">Diferència respecte a l\'objectiu</string>
     <string name="statistics_detail_goals_excess">Excés</string>
     <string name="statistics_detail_goals_deficit">Dèficit</string>
     <string name="statistics_detail_goals_balance">Balanç</string>

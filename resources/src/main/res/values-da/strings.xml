@@ -582,23 +582,19 @@ Eksempel:<br/>
 
     <string name="statistics_detail_total_duration">I alt</string>
     <string name="statistics_detail_total_without_overlaps">Uden overlap</string>
-    <string name="statistics_detail_record_length">Registreringens varighed</string>
     <string name="statistics_detail_shortest_record">Korteste</string>
     <string name="statistics_detail_average_record">Gennemsnit</string>
     <string name="statistics_detail_longest_record">Længste</string>
-    <string name="statistics_detail_record_time">Registreringstidspunkt</string>
     <string name="statistics_detail_first_record">Første</string>
     <string name="statistics_detail_last_record">Seneste</string>
     <string name="statistics_detail_record_span">Tidsrum</string>
     <string name="statistics_detail_time_since">Tid siden</string>
     <string name="statistics_detail_activity_calendar">Aktivitetskalender</string>
     <string name="statistics_detail_streaks_history">Seriehistorik</string>
-    <string name="statistics_detail_streaks">Serier</string>
+    <string name="statistics_detail_streaks">Serie</string>
     <string name="statistics_detail_streaks_longest">Længste</string>
     <string name="statistics_detail_streaks_current">Aktuel</string>
-    <string name="statistics_detail_streaks_completion">Fuldførelsesgrad</string>
-    <string name="statistics_detail_streaks_completion_percentage">Procent</string>
-    <string name="statistics_detail_streaks_completion_count">Antal</string>
+    <string name="statistics_detail_streaks_completion">Regelmæssighed i tidsregistreringen</string>
     <string name="statistics_detail_streaks_latest">Seneste</string>
     <string name="statistics_detail_streaks_any">Alle varigheder</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ Eksempel:<br/>
     <string name="statistics_detail_duration_split_hint">Fordeling af registreringernes varighed</string>
     <string name="statistics_detail_next_activities_hint">Hyppigste næste aktiviteter</string>
     <string name="statistics_detail_multitasking_activities_hint">Mest udførte samtidig</string>
-    <string name="statistics_detail_goals_hint">Over- eller underskridelse af mål</string>
+    <string name="statistics_detail_goals_hint">Afvigelse fra målet</string>
     <string name="statistics_detail_goals_excess">Overskud</string>
     <string name="statistics_detail_goals_deficit">Underskud</string>
     <string name="statistics_detail_goals_balance">Balance</string>

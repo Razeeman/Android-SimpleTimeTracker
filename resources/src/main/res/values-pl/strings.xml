@@ -582,23 +582,19 @@ Przykład:<br/>
 
     <string name="statistics_detail_total_duration">Łącznie</string>
     <string name="statistics_detail_total_without_overlaps">Bez nakładania się</string>
-    <string name="statistics_detail_record_length">Długość rekordów</string>
     <string name="statistics_detail_shortest_record">Najkrótszy</string>
     <string name="statistics_detail_average_record">Średnio</string>
     <string name="statistics_detail_longest_record">Najdłuższy</string>
-    <string name="statistics_detail_record_time">Zapisy</string>
     <string name="statistics_detail_first_record">Pierwszy</string>
     <string name="statistics_detail_last_record">Ostatni</string>
     <string name="statistics_detail_record_span">Okres</string>
     <string name="statistics_detail_time_since">Czas, który upłynął</string>
     <string name="statistics_detail_activity_calendar">Kalendarz aktywności</string>
     <string name="statistics_detail_streaks_history">Historia serii</string>
-    <string name="statistics_detail_streaks">Serie</string>
+    <string name="statistics_detail_streaks">Seria</string>
     <string name="statistics_detail_streaks_longest">Najdłuższa</string>
     <string name="statistics_detail_streaks_current">Obecna</string>
-    <string name="statistics_detail_streaks_completion">Stopień ukonczenia</string>
-    <string name="statistics_detail_streaks_completion_percentage">Odsetek</string>
-    <string name="statistics_detail_streaks_completion_count">Liczyć</string>
+    <string name="statistics_detail_streaks_completion">Regularność rejestrowania</string>
     <string name="statistics_detail_streaks_latest">Ostatnia</string>
     <string name="statistics_detail_streaks_any">Dowolny czas trwania</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ Przykład:<br/>
     <string name="statistics_detail_duration_split_hint">Rozkład czasu trwania rekordu</string>
     <string name="statistics_detail_next_activities_hint">Bezpośrednio przed</string>
     <string name="statistics_detail_multitasking_activities_hint">Najczęściej razem z</string>
-    <string name="statistics_detail_goals_hint">Nadmiar lub niedobór celu</string>
+    <string name="statistics_detail_goals_hint">Różnica względem celu</string>
     <string name="statistics_detail_goals_excess">Nadmiar</string>
     <string name="statistics_detail_goals_deficit">Deficyt</string>
     <string name="statistics_detail_goals_balance">Bilans</string>

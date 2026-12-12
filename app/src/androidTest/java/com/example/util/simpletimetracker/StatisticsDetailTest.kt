@@ -1,5 +1,7 @@
 package com.example.util.simpletimetracker
 
+import android.text.Spanned
+import android.text.style.ImageSpan
 import android.view.View
 import android.view.View.MeasureSpec
 import android.widget.TextView
@@ -1430,9 +1432,33 @@ class StatisticsDetailTest : BaseUiTest() {
         clickOnCurrentDate()
         clickOnViewWithText(coreR.string.range_overall)
 
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SeriesHint)
+        checkViewIsDisplayed(
+            allOf(withTag(StatisticsDetailBlock.SeriesHint), withText(coreR.string.statistics_detail_streaks)),
+        )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Series)
+        checkViewDoesNotExist(
+            allOf(
+                withText(coreR.string.statistics_detail_streaks),
+                isDescendantOfA(withTag(StatisticsDetailBlock.Series)),
+                isCompletelyDisplayed(),
+            ),
+        )
         checkCard(coreR.string.statistics_detail_streaks_longest, "5")
-        checkCard(coreR.string.statistics_detail_streaks_current, "3")
+        onView(
+            allOf(
+                withId(statisticsDetailR.id.tvStatisticsDetailCardValue),
+                hasSibling(withText(coreR.string.statistics_detail_streaks_current)),
+                isCompletelyDisplayed(),
+            ),
+        ).check { view, exception ->
+            if (exception != null) throw exception
+            val text = (view as TextView).text as Spanned
+            val icon = text.getSpans(0, text.length, ImageSpan::class.java).single()
+            val iconStart = text.getSpanStart(icon)
+            assertEquals("3", text.subSequence(0, iconStart).trim().toString())
+            assertEquals(text.length, text.getSpanEnd(icon))
+        }
 
         // Streak type
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SeriesType)

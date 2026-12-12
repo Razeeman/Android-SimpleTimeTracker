@@ -582,23 +582,19 @@
 
     <string name="statistics_detail_total_duration">மொத்தம்</string>
     <string name="statistics_detail_total_without_overlaps">மேற்பொருந்தல்கள் இல்லாமல்</string>
-    <string name="statistics_detail_record_length">பதிவின் நீளம்</string>
     <string name="statistics_detail_shortest_record">மிகக் குறுகியது</string>
     <string name="statistics_detail_average_record">சராசரி</string>
     <string name="statistics_detail_longest_record">மிக நீளமானது</string>
-    <string name="statistics_detail_record_time">பதிவு நேரம்</string>
     <string name="statistics_detail_first_record">முதல்</string>
     <string name="statistics_detail_last_record">கடைசி</string>
     <string name="statistics_detail_record_span">வீச்சு</string>
     <string name="statistics_detail_time_since">கடந்த நேரம்</string>
     <string name="statistics_detail_activity_calendar">செயல்பாட்டு நாட்காட்டி</string>
     <string name="statistics_detail_streaks_history">தொடர்களின் வரலாறு</string>
-    <string name="statistics_detail_streaks">தொடர்கள்</string>
+    <string name="statistics_detail_streaks">தொடர்</string>
     <string name="statistics_detail_streaks_longest">மிக நீளமானது</string>
     <string name="statistics_detail_streaks_current">தற்போதையது</string>
-    <string name="statistics_detail_streaks_completion">நிறைவு விகிதம்</string>
-    <string name="statistics_detail_streaks_completion_percentage">சதவீதம்</string>
-    <string name="statistics_detail_streaks_completion_count">எண்ணிக்கை</string>
+    <string name="statistics_detail_streaks_completion">சீரான கண்காணிப்பு</string>
     <string name="statistics_detail_streaks_latest">சமீபத்தியது</string>
     <string name="statistics_detail_streaks_any">எந்தக் கால அளவும்</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@
     <string name="statistics_detail_duration_split_hint">பதிவு கால அளவு பரவல்</string>
     <string name="statistics_detail_next_activities_hint">முதன்மை அடுத்த செயல்பாடுகள்</string>
     <string name="statistics_detail_multitasking_activities_hint">அதிகம் பல்பணி செய்யப்பட்டவை</string>
-    <string name="statistics_detail_goals_hint">இலக்கு உபரி அல்லது பற்றாக்குறை</string>
+    <string name="statistics_detail_goals_hint">இலக்குடனான வேறுபாடு</string>
     <string name="statistics_detail_goals_excess">உபரி</string>
     <string name="statistics_detail_goals_deficit">பற்றாக்குறை</string>
     <string name="statistics_detail_goals_balance">நிகர இருப்பு</string>

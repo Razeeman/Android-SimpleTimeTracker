@@ -65,6 +65,7 @@ class StatisticsDetailDurationSplitViewModelDelegate @Inject constructor(
                 StatisticsDetailHintViewData(
                     block = StatisticsDetailBlock.DurationSplitHint,
                     text = resourceRepo.getString(R.string.statistics_detail_duration_split_hint),
+                    compact = false,
                 ).mapItem()
             } else {
                 null

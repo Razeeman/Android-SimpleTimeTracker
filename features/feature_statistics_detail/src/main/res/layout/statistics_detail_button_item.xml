@@ -14,13 +14,15 @@
         android:stateListAnimator="@null"
         android:textColor="?appTextPrimaryColor"
         app:backgroundTint="?appContrastColorAlpha10"
-        app:iconGravity="textStart"
+        app:iconGravity="textEnd"
+        app:iconTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/btnStatisticsDetailButtonSecondItem"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_goneMarginEnd="8dp"
         app:rippleColor="?appContrastColorAlpha10"
+        tools:icon="?appArrow"
         tools:text="Button 1" />
 
     <com.google.android.material.button.MaterialButton
@@ -33,12 +35,14 @@
         android:textColor="?appTextPrimaryColor"
         android:visibility="gone"
         app:backgroundTint="?appContrastColorAlpha10"
-        app:iconGravity="textStart"
+        app:iconGravity="textEnd"
+        app:iconTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/btnStatisticsDetailButtonItem"
         app:layout_constraintTop_toTopOf="parent"
         app:rippleColor="?appContrastColorAlpha10"
+        tools:icon="?appArrow"
         tools:text="Button 2"
         tools:visibility="visible" />
 

@@ -582,11 +582,9 @@
 
     <string name="statistics_detail_total_duration">סה\"כ</string>
     <string name="statistics_detail_total_without_overlaps">ללא חפיפות</string>
-    <string name="statistics_detail_record_length">אורך שיא</string>
     <string name="statistics_detail_shortest_record">הכי קצר</string>
     <string name="statistics_detail_average_record">ממוצע</string>
     <string name="statistics_detail_longest_record">הכי ארוך</string>
-    <string name="statistics_detail_record_time">זמן שיא</string>
     <string name="statistics_detail_first_record">ראשון</string>
     <string name="statistics_detail_last_record">אחרון</string>
     <string name="statistics_detail_record_span">טווח</string>
@@ -596,9 +594,7 @@
     <string name="statistics_detail_streaks">סדרה</string>
     <string name="statistics_detail_streaks_longest">הכי ארוכה</string>
     <string name="statistics_detail_streaks_current">נוכחית</string>
-    <string name="statistics_detail_streaks_completion">שיעור השלמה</string>
-    <string name="statistics_detail_streaks_completion_percentage">אחוז</string>
-    <string name="statistics_detail_streaks_completion_count">מספר</string>
+    <string name="statistics_detail_streaks_completion">עקביות במעקב</string>
     <string name="statistics_detail_streaks_latest">אחרונה</string>
     <string name="statistics_detail_streaks_any">כל משך</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@
     <string name="statistics_detail_duration_split_hint">התפלגות משך רשומה</string>
     <string name="statistics_detail_next_activities_hint">פעילויות באות מובילות</string>
     <string name="statistics_detail_multitasking_activities_hint">ריבוי משימות מוביל</string>
-    <string name="statistics_detail_goals_hint">עודף או גירעון יעד</string>
+    <string name="statistics_detail_goals_hint">הפרש מהיעד</string>
     <string name="statistics_detail_goals_excess">עוֹדֶף</string>
     <string name="statistics_detail_goals_deficit">גֵרָעוֹן</string>
     <string name="statistics_detail_goals_balance">מאזן</string>

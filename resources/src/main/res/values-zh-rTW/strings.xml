@@ -582,11 +582,9 @@ csv 檔案必須包含以逗號分隔的這些欄位：<br/>
 
     <string name="statistics_detail_total_duration">總計</string>
     <string name="statistics_detail_total_without_overlaps">無重疊</string>
-    <string name="statistics_detail_record_length">紀錄長度</string>
     <string name="statistics_detail_shortest_record">最短</string>
     <string name="statistics_detail_average_record">平均</string>
     <string name="statistics_detail_longest_record">最長</string>
-    <string name="statistics_detail_record_time">紀錄時間</string>
     <string name="statistics_detail_first_record">第一</string>
     <string name="statistics_detail_last_record">最後</string>
     <string name="statistics_detail_record_span">跨度</string>
@@ -595,10 +593,8 @@ csv 檔案必須包含以逗號分隔的這些欄位：<br/>
     <string name="statistics_detail_streaks_history">系列歷史紀錄</string>
     <string name="statistics_detail_streaks">連續紀錄</string>
     <string name="statistics_detail_streaks_longest">最久</string>
-    <string name="statistics_detail_streaks_current">目前</string>
-    <string name="statistics_detail_streaks_completion">完成率</string>
-    <string name="statistics_detail_streaks_completion_percentage">百分比</string>
-    <string name="statistics_detail_streaks_completion_count">次數</string>
+    <string name="statistics_detail_streaks_current">現在</string>
+    <string name="statistics_detail_streaks_completion">記錄的規律性</string>
     <string name="statistics_detail_streaks_latest">最新</string>
     <string name="statistics_detail_streaks_any">任何持續時間</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ csv 檔案必須包含以逗號分隔的這些欄位：<br/>
     <string name="statistics_detail_duration_split_hint">紀錄時長分配</string>
     <string name="statistics_detail_next_activities_hint">最常接續的活動</string>
     <string name="statistics_detail_multitasking_activities_hint">最常同時進行的活動</string>
-    <string name="statistics_detail_goals_hint">目標超額或不足</string>
+    <string name="statistics_detail_goals_hint">與目標的差值</string>
     <string name="statistics_detail_goals_excess">超額</string>
     <string name="statistics_detail_goals_deficit">不足</string>
     <string name="statistics_detail_goals_balance">淨差額</string>

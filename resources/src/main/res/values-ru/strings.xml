@@ -582,23 +582,19 @@ CSV-файл должен содержать следующие столбцы, 
 
     <string name="statistics_detail_total_duration">Всего</string>
     <string name="statistics_detail_total_without_overlaps">Без перекрытий</string>
-    <string name="statistics_detail_record_length">Длина записи</string>
     <string name="statistics_detail_shortest_record">Самая короткая</string>
     <string name="statistics_detail_average_record">Средняя</string>
     <string name="statistics_detail_longest_record">Самая длинная</string>
-    <string name="statistics_detail_record_time">Время записи</string>
     <string name="statistics_detail_first_record">Первая</string>
     <string name="statistics_detail_last_record">Последняя</string>
     <string name="statistics_detail_record_span">Период</string>
     <string name="statistics_detail_time_since">Прошедшее время</string>
     <string name="statistics_detail_activity_calendar">Календарь активности</string>
     <string name="statistics_detail_streaks_history">История серий</string>
-    <string name="statistics_detail_streaks">Серии</string>
+    <string name="statistics_detail_streaks">Серия</string>
     <string name="statistics_detail_streaks_longest">Самая длинная</string>
     <string name="statistics_detail_streaks_current">Текущая</string>
-    <string name="statistics_detail_streaks_completion">Завершенность</string>
-    <string name="statistics_detail_streaks_completion_percentage">Процент</string>
-    <string name="statistics_detail_streaks_completion_count">Число</string>
+    <string name="statistics_detail_streaks_completion">Регулярность учёта</string>
     <string name="statistics_detail_streaks_latest">Последние</string>
     <string name="statistics_detail_streaks_any">Любая продолжительность</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ CSV-файл должен содержать следующие столбцы, 
     <string name="statistics_detail_duration_split_hint">Распределение продолжительности записи</string>
     <string name="statistics_detail_next_activities_hint">Топ следующих активностей</string>
     <string name="statistics_detail_multitasking_activities_hint">Топ многозадачности</string>
-    <string name="statistics_detail_goals_hint">Превышение или дефицит цели</string>
+    <string name="statistics_detail_goals_hint">Отклонение от цели</string>
     <string name="statistics_detail_goals_excess">Превышение</string>
     <string name="statistics_detail_goals_deficit">Дефицит</string>
     <string name="statistics_detail_goals_balance">Баланс</string>

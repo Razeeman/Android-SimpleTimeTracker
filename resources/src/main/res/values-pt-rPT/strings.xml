@@ -582,23 +582,19 @@ Exemplo:<br/>
 
     <string name="statistics_detail_total_duration">Total</string>
     <string name="statistics_detail_total_without_overlaps">Sem sobreposições</string>
-    <string name="statistics_detail_record_length">Histórico da duração</string>
     <string name="statistics_detail_shortest_record">Menor</string>
     <string name="statistics_detail_average_record">Média</string>
     <string name="statistics_detail_longest_record">Maior</string>
-    <string name="statistics_detail_record_time">Histórico do registo</string>
     <string name="statistics_detail_first_record">Primeiro</string>
     <string name="statistics_detail_last_record">Último</string>
     <string name="statistics_detail_record_span">Intervalo</string>
     <string name="statistics_detail_time_since">Tempo decorrido</string>
     <string name="statistics_detail_activity_calendar">Calendário de atividades</string>
     <string name="statistics_detail_streaks_history">Histórico de rondas</string>
-    <string name="statistics_detail_streaks">Rondas</string>
+    <string name="statistics_detail_streaks">Ronda</string>
     <string name="statistics_detail_streaks_longest">Maior</string>
     <string name="statistics_detail_streaks_current">Atual</string>
-    <string name="statistics_detail_streaks_completion">Taxa de realizaçao</string>
-    <string name="statistics_detail_streaks_completion_percentage">Percentagem</string>
-    <string name="statistics_detail_streaks_completion_count">Contar</string>
+    <string name="statistics_detail_streaks_completion">Regularidade do registo</string>
     <string name="statistics_detail_streaks_latest">Mais recentes</string>
     <string name="statistics_detail_streaks_any">Qualquer duração</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ Exemplo:<br/>
     <string name="statistics_detail_duration_split_hint">Distribuição da duração do registo</string>
     <string name="statistics_detail_next_activities_hint">Principais próximas atividades</string>
     <string name="statistics_detail_multitasking_activities_hint">Principais multitarefas</string>
-    <string name="statistics_detail_goals_hint">Excesso ou défice de meta</string>
+    <string name="statistics_detail_goals_hint">Diferença em relação à meta</string>
     <string name="statistics_detail_goals_excess">Excesso</string>
     <string name="statistics_detail_goals_deficit">Déficit</string>
     <string name="statistics_detail_goals_balance">Saldo</string>

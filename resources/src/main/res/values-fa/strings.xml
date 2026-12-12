@@ -582,23 +582,19 @@
 
     <string name="statistics_detail_total_duration">کل</string>
     <string name="statistics_detail_total_without_overlaps">بدون همپوشانی</string>
-    <string name="statistics_detail_record_length">طول تاریخچه</string>
     <string name="statistics_detail_shortest_record">کوتاه ترین</string>
     <string name="statistics_detail_average_record">متوسط</string>
     <string name="statistics_detail_longest_record">طولانی ترین</string>
-    <string name="statistics_detail_record_time">طول تاریخچه</string>
     <string name="statistics_detail_first_record">اولین</string>
     <string name="statistics_detail_last_record">آخرین</string>
     <string name="statistics_detail_record_span">بازه</string>
     <string name="statistics_detail_time_since">از زمان</string>
     <string name="statistics_detail_activity_calendar">تقویم فعالیت‌ها</string>
     <string name="statistics_detail_streaks_history">تاریخچهٔ دنباله‌ها</string>
-    <string name="statistics_detail_streaks">ردیفی</string>
+    <string name="statistics_detail_streaks">دنباله</string>
     <string name="statistics_detail_streaks_longest">طولانی ترین</string>
     <string name="statistics_detail_streaks_current">فعلی</string>
-    <string name="statistics_detail_streaks_completion">نرخ تکمیل</string>
-    <string name="statistics_detail_streaks_completion_percentage">درصد</string>
-    <string name="statistics_detail_streaks_completion_count">شمردن</string>
+    <string name="statistics_detail_streaks_completion">نظم در ثبت زمان</string>
     <string name="statistics_detail_streaks_latest">آخرین</string>
     <string name="statistics_detail_streaks_any">هر مدت</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@
     <string name="statistics_detail_duration_split_hint">پراکندگی طول تاریخچه</string>
     <string name="statistics_detail_next_activities_hint">برترین فعالیت های بعدی</string>
     <string name="statistics_detail_multitasking_activities_hint">چند کاره برتر</string>
-    <string name="statistics_detail_goals_hint">بیش از حد یا کسری هدف</string>
+    <string name="statistics_detail_goals_hint">اختلاف با هدف</string>
     <string name="statistics_detail_goals_excess">مازاد</string>
     <string name="statistics_detail_goals_deficit">کسری</string>
     <string name="statistics_detail_goals_balance">مانده</string>

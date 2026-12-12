@@ -81,6 +81,7 @@ class StatisticsDetailTagValuesViewDataMapper @Inject constructor(
                 items += StatisticsDetailHintViewData(
                     block = StatisticsDetailBlock.TagValuesHint,
                     text = valueSuffix,
+                    compact = true,
                 )
             }
             items += StatisticsDetailBarChartViewData(

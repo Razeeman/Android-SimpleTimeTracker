@@ -582,11 +582,9 @@ Isibonelo:<br/>
 
     <string name="statistics_detail_total_duration">Sekukonke</string>
     <string name="statistics_detail_total_without_overlaps">Ngaphandle kokugqagqana</string>
-    <string name="statistics_detail_record_length">Ubude berekhodi</string>
     <string name="statistics_detail_shortest_record">Irekhodi emfishane</string>
     <string name="statistics_detail_average_record">Imvama</string>
     <string name="statistics_detail_longest_record">Irekhodi ede</string>
-    <string name="statistics_detail_record_time">Isikhathi serekhodi</string>
     <string name="statistics_detail_first_record">Okokuqala</string>
     <string name="statistics_detail_last_record">Okokugcina</string>
     <string name="statistics_detail_record_span">Isikhathi</string>
@@ -596,9 +594,7 @@ Isibonelo:<br/>
     <string name="statistics_detail_streaks">Uchungechunge</string>
     <string name="statistics_detail_streaks_longest">Olude kakhulu</string>
     <string name="statistics_detail_streaks_current">Okwamanje</string>
-    <string name="statistics_detail_streaks_completion">Izinga lokuphothula</string>
-    <string name="statistics_detail_streaks_completion_percentage">Iphesenti</string>
-    <string name="statistics_detail_streaks_completion_count">Inani</string>
+    <string name="statistics_detail_streaks_completion">Ukulandelela njalo</string>
     <string name="statistics_detail_streaks_latest">Lakamuva</string>
     <string name="statistics_detail_streaks_any">Noma yisiphi isikhathi</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
@@ -607,7 +603,7 @@ Isibonelo:<br/>
     <string name="statistics_detail_duration_split_hint">Ukwabiwa kwesikhathi serekhodi</string>
     <string name="statistics_detail_next_activities_hint">Imisebenzi elandelayo ephezulu</string>
     <string name="statistics_detail_multitasking_activities_hint">Imisebenzi ephezulu yenziwe ngesikhathi esifanayo</string>
-    <string name="statistics_detail_goals_hint">Ukweqa noma ukusilela kwezinhloso</string>
+    <string name="statistics_detail_goals_hint">Umehluko uma kuqhathaniswa nomgomo</string>
     <string name="statistics_detail_goals_excess">Okweqile</string>
     <string name="statistics_detail_goals_deficit">Ukusilela</string>
     <string name="statistics_detail_goals_balance">Ibhalansi</string>
