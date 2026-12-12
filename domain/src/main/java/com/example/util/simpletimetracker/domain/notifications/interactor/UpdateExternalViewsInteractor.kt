@@ -279,6 +279,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
             Update.NotificationWithControls.takeIf { !fromArchive },
             Update.GoalCancelByIds(removedGoalIds),
             Update.GoalCancelByOwners(listOf(RecordTypeGoal.IdData.Tag(tagId))),
+            Update.WidgetStatistics,
             Update.Wear,
         )
     }
@@ -293,6 +294,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
             Update.GoalCancelByIds(removedGoalIds),
             Update.GoalCancelByOwners(listOf(RecordTypeGoal.IdData.Tag(tagId))),
             Update.GoalTagReschedule(listOf(tagId)), // Goals changed.
+            Update.WidgetStatistics,
             Update.Wear,
         )
     }

@@ -1,6 +1,7 @@
 package com.example.util.simpletimetracker.domain.notifications.interactor
 
 import com.example.util.simpletimetracker.domain.widget.interactor.WidgetInteractor
+import com.example.util.simpletimetracker.domain.widget.model.WidgetType
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -39,5 +40,26 @@ class UpdateExternalViewsInteractorTest {
         subject.onRecordChangeType(originalTypeIds = emptyList())
 
         verifyNoInteractions(widgetInteractor)
+    }
+
+    @Test
+    fun savingTagRefreshesStatisticsWidgets(): Unit = runBlocking {
+        subject.onTagAddOrChange(tagId = 1L, removedGoalIds = emptyList())
+
+        verify(widgetInteractor).updateWidgets(WidgetType.STATISTICS_CHART)
+    }
+
+    @Test
+    fun deletingTagRefreshesStatisticsWidgets(): Unit = runBlocking {
+        subject.onTagRemove(tagId = 1L, fromArchive = false, removedGoalIds = emptyList())
+
+        verify(widgetInteractor).updateWidgets(WidgetType.STATISTICS_CHART)
+    }
+
+    @Test
+    fun deletingArchivedTagRefreshesStatisticsWidgets(): Unit = runBlocking {
+        subject.onTagRemove(tagId = 1L, fromArchive = true, removedGoalIds = emptyList())
+
+        verify(widgetInteractor).updateWidgets(WidgetType.STATISTICS_CHART)
     }
 }
