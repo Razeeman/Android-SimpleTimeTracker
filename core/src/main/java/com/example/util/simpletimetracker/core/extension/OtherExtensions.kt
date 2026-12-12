@@ -41,12 +41,12 @@ inline fun <T, R> T.allowVmViolations(block: T.() -> R): R {
 }
 
 fun BroadcastReceiver.goAsync(
-    block: suspend () -> Unit,
+    block: suspend (result: BroadcastReceiver.PendingResult) -> Unit,
 ) {
     val result = goAsync()
     allowDiskRead { MainScope() }.launch {
         try {
-            block()
+            block(result)
         } finally {
             // Always call finish(), even if the coroutineScope was cancelled
             result.finish()

@@ -162,26 +162,26 @@ class NotificationExternalBroadcastController @Inject constructor(
         }
     }
 
-    suspend fun onActionExternalQueryActivities(answerType: String?) {
-        mutex.withLock {
+    suspend fun onActionExternalQueryActivities(answerType: String?): String? {
+        return mutex.withLock {
             externalQueryBroadcastInteractor.onActionQueryActivities(answerType)
         }
     }
 
-    suspend fun onActionExternalQueryRunning(answerType: String?) {
-        mutex.withLock {
+    suspend fun onActionExternalQueryRunning(answerType: String?): String? {
+        return mutex.withLock {
             externalQueryBroadcastInteractor.onActionQueryRunning(answerType)
         }
     }
 
-    suspend fun onActionExternalQueryRecords(shift: Int) {
-        mutex.withLock {
+    suspend fun onActionExternalQueryRecords(shift: Int): String? {
+        return mutex.withLock {
             externalQueryBroadcastInteractor.onActionQueryRecords(shift)
         }
     }
 
-    suspend fun onActionExternalQueryStatistics(shift: Int, filterType: String?) {
-        mutex.withLock {
+    suspend fun onActionExternalQueryStatistics(shift: Int, filterType: String?): String? {
+        return mutex.withLock {
             externalQueryBroadcastInteractor.onActionQueryStatistics(shift, filterType)
         }
     }
