@@ -556,6 +556,14 @@ csv फ़ाइल में कॉमा से अलग किए गए य
     <string name="partial_restore_filter_hint">चुनें कि फ़ाइल से कौन सा डेटा आयात किया जाएगा।</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">अवलोकन</string>
+    <string name="statistics_detail_section_records">अभिलेख</string>
+    <string name="statistics_detail_section_consistency">नियमितता</string>
+    <string name="statistics_detail_section_time_patterns">समय के पैटर्न</string>
+    <string name="statistics_detail_section_related_activities">संबंधित गतिविधियाँ</string>
+    <string name="statistics_detail_section_goals">लक्ष्य</string>
+    <string name="statistics_detail_section_breakdown">वितरण</string>
+
     <string name="statistics_detail_chart_hourly">प्रति घंटा</string>
     <string name="statistics_detail_chart_daily">प्रतिदिन</string>
     <string name="statistics_detail_chart_weekly">साप्ताहिक</string>
@@ -592,10 +600,8 @@ csv फ़ाइल में कॉमा से अलग किए गए य
     <string name="statistics_detail_streaks_latest">नवीनतम</string>
     <string name="statistics_detail_streaks_any">कोई भी अवधि</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">वितरण</string>
     <string name="statistics_detail_data_split_pie_chart">घेरा</string>
     <string name="statistics_detail_data_split_bar_chart">कॉलम</string>
-    <string name="statistics_detail_day_split_hint">दैनिक वितरण</string>
     <string name="statistics_detail_duration_split_hint">अभिलेख अवधि वितरण</string>
     <string name="statistics_detail_next_activities_hint">शीर्ष अगली गतिविधियाँ</string>
     <string name="statistics_detail_multitasking_activities_hint">शीर्ष मल्टीटास्कड</string>

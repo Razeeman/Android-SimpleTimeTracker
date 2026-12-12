@@ -556,6 +556,14 @@ csv 文件必須包含以逗號分隔的這些列：<br/>
     <string name="partial_restore_filter_hint">選擇將從文件中匯入哪些資料。</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">概覽</string>
+    <string name="statistics_detail_section_records">紀錄</string>
+    <string name="statistics_detail_section_consistency">持續性</string>
+    <string name="statistics_detail_section_time_patterns">時間規律</string>
+    <string name="statistics_detail_section_related_activities">相關活動</string>
+    <string name="statistics_detail_section_goals">目標</string>
+    <string name="statistics_detail_section_breakdown">分布</string>
+
     <string name="statistics_detail_chart_hourly">每小時</string>
     <string name="statistics_detail_chart_daily">每天</string>
     <string name="statistics_detail_chart_weekly">每周</string>
@@ -592,10 +600,8 @@ csv 文件必須包含以逗號分隔的這些列：<br/>
     <string name="statistics_detail_streaks_latest">最新</string>
     <string name="statistics_detail_streaks_any">任何持續時間</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">分配</string>
     <string name="statistics_detail_data_split_pie_chart">圓圈</string>
     <string name="statistics_detail_data_split_bar_chart">專欄</string>
-    <string name="statistics_detail_day_split_hint">每日分配</string>
     <string name="statistics_detail_duration_split_hint">紀錄期間分配</string>
     <string name="statistics_detail_next_activities_hint">下一個熱門活動</string>
     <string name="statistics_detail_multitasking_activities_hint">頂級多工處理</string>

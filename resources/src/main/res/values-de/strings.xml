@@ -556,6 +556,14 @@ Beispiel:<br/>
     <string name="partial_restore_filter_hint">Wählen Sie aus, welche Daten aus der Datei importiert werden sollen.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Übersicht</string>
+    <string name="statistics_detail_section_records">Einträge</string>
+    <string name="statistics_detail_section_consistency">Regelmäßigkeit</string>
+    <string name="statistics_detail_section_time_patterns">Zeitmuster</string>
+    <string name="statistics_detail_section_related_activities">Verwandte Aktivitäten</string>
+    <string name="statistics_detail_section_goals">Ziele</string>
+    <string name="statistics_detail_section_breakdown">Aufschlüsselung</string>
+
     <string name="statistics_detail_chart_hourly">stündlich</string>
     <string name="statistics_detail_chart_daily">täglich</string>
     <string name="statistics_detail_chart_weekly">wöchentlich</string>
@@ -592,10 +600,8 @@ Beispiel:<br/>
     <string name="statistics_detail_streaks_latest">Neueste</string>
     <string name="statistics_detail_streaks_any">Beliebige Dauer</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Verteilung</string>
     <string name="statistics_detail_data_split_pie_chart">Kreis</string>
     <string name="statistics_detail_data_split_bar_chart">Spalten</string>
-    <string name="statistics_detail_day_split_hint">Tägliche Verteilung</string>
     <string name="statistics_detail_duration_split_hint">Verteilung der Aufzeichnungsdauer</string>
     <string name="statistics_detail_next_activities_hint">Top nächste Aktivitäten</string>
     <string name="statistics_detail_multitasking_activities_hint">Top Multitasking</string>

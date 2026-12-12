@@ -28,7 +28,6 @@ import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBarChartViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.ButtonsRowItemViewData
-import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHintViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailPieChartViewData
 import com.example.util.simpletimetracker.feature_views.barChart.BarChartView
 import com.example.util.simpletimetracker.feature_statistics_detail.mapper.StatisticsDetailViewDataMapper
@@ -149,7 +148,6 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
             showSeconds = showSeconds,
         )
 
-        result += mapHint()
         result += chart
         result += mapModeControl(mode)
         result += mapGraphControl(graph)
@@ -355,13 +353,6 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
                 null
             }
         }
-    }
-
-    private fun mapHint(): ViewHolderType {
-        return StatisticsDetailHintViewData(
-            block = StatisticsDetailBlock.DataDistributionHint,
-            text = resourceRepo.getString(R.string.statistics_detail_data_split_hint),
-        )
     }
 
     private fun mapModeControl(

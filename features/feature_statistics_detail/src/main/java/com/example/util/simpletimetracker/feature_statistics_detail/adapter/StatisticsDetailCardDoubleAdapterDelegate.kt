@@ -18,8 +18,10 @@ fun createStatisticsDetailCardDoubleAdapterDelegate(
         item as ViewData
 
         root.tag = item.block
+        cardStatisticsDetailFirst.setCardElevated(item.isElevated)
         cardStatisticsDetailFirst.items = item.first
         cardStatisticsDetailFirst.listener = onFirstClick
+        cardStatisticsDetailSecond.setCardElevated(item.isElevated)
         cardStatisticsDetailSecond.items = item.second
         cardStatisticsDetailSecond.listener = onSecondClick
     }
@@ -29,6 +31,7 @@ data class StatisticsDetailCardDoubleViewData(
     val block: StatisticsDetailBlock,
     val first: List<StatisticsDetailCardInternalViewData>,
     val second: List<StatisticsDetailCardInternalViewData>,
+    val isElevated: Boolean = false,
 ) : ViewHolderType {
 
     override fun getUniqueId(): Long = block.ordinal.toLong()

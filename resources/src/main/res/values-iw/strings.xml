@@ -556,6 +556,14 @@
     <string name="partial_restore_filter_hint">בחר אילו נתונים ייובאו מהקובץ.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">סקירה כללית</string>
+    <string name="statistics_detail_section_records">רשומות</string>
+    <string name="statistics_detail_section_consistency">עקביות</string>
+    <string name="statistics_detail_section_time_patterns">דפוסי זמן</string>
+    <string name="statistics_detail_section_related_activities">פעילויות קשורות</string>
+    <string name="statistics_detail_section_goals">יעדים</string>
+    <string name="statistics_detail_section_breakdown">חלוקה</string>
+
     <string name="statistics_detail_chart_hourly">שעתי</string>
     <string name="statistics_detail_chart_daily">יומי</string>
     <string name="statistics_detail_chart_weekly">שבועי</string>
@@ -592,10 +600,8 @@
     <string name="statistics_detail_streaks_latest">אחרונה</string>
     <string name="statistics_detail_streaks_any">כל משך</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">הֲפָצָה</string>
     <string name="statistics_detail_data_split_pie_chart">מַעְגָל</string>
     <string name="statistics_detail_data_split_bar_chart">עמודות</string>
-    <string name="statistics_detail_day_split_hint">התפלגות יומית</string>
     <string name="statistics_detail_duration_split_hint">התפלגות משך רשומה</string>
     <string name="statistics_detail_next_activities_hint">פעילויות באות מובילות</string>
     <string name="statistics_detail_multitasking_activities_hint">ריבוי משימות מוביל</string>

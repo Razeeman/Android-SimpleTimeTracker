@@ -27,6 +27,7 @@ import com.example.util.simpletimetracker.feature_statistics_detail.viewData.Sta
 import com.example.util.simpletimetracker.navigation.Router
 import com.example.util.simpletimetracker.navigation.params.notification.PopupParams
 import com.example.util.simpletimetracker.navigation.params.screen.OptionsListParams
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -48,6 +49,8 @@ class StatisticsDetailStreaksViewModelDelegate @Inject constructor(
     private var dailyGoals: Result<List<RecordTypeGoal>>? = null
     private var compareDailyGoals: Result<List<RecordTypeGoal>>? = null
     private var dailyGoalPosition: Int? = null
+    private var isHistoryExpanded = false
+    private var updateViewDataJob: Job? = null
 
     override fun attach(parent: StatisticsDetailViewModelDelegate.Parent) {
         this.parent = parent
@@ -58,7 +61,8 @@ class StatisticsDetailStreaksViewModelDelegate @Inject constructor(
     }
 
     override fun updateViewData(animate: Boolean) {
-        delegateScope.launch {
+        updateViewDataJob?.cancel()
+        updateViewDataJob = delegateScope.launch {
             streaksViewData.set(loadStreaksViewData())
             parent?.updateContent()
         }
@@ -95,8 +99,16 @@ class StatisticsDetailStreaksViewModelDelegate @Inject constructor(
     }
 
     override fun onButtonClick(block: StatisticsDetailBlock) {
-        if (block != StatisticsDetailBlock.SeriesGoalSelect) return
-        delegateScope.launch { showGoalSelectionDialog() }
+        when (block) {
+            StatisticsDetailBlock.SeriesGoalSelect -> {
+                delegateScope.launch { showGoalSelectionDialog() }
+            }
+            StatisticsDetailBlock.SeriesHistoryToggle -> {
+                isHistoryExpanded = !isHistoryExpanded
+                updateViewData()
+            }
+            else -> Unit
+        }
     }
 
     fun onGoalSelected(position: Int) {
@@ -183,6 +195,7 @@ class StatisticsDetailStreaksViewModelDelegate @Inject constructor(
             goals = getDailyGoals(),
             compareGoals = getCompareDailyGoals(),
             dailyGoalPosition = dailyGoalPosition,
+            isHistoryExpanded = isHistoryExpanded,
         )
     }
 

@@ -27,7 +27,8 @@ import com.example.util.simpletimetracker.domain.statistics.model.StatisticsDeta
 import com.example.util.simpletimetracker.feature_base_adapter.BaseRecyclerAdapter
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.createButtonsRowAdapterDelegate
-import com.example.util.simpletimetracker.feature_base_adapter.hint.createHintAdapterDelegate
+import com.example.util.simpletimetracker.feature_base_adapter.divider.createDividerAdapterDelegate
+import com.example.util.simpletimetracker.feature_base_adapter.header.createHeaderAdapterDelegate
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.StatisticsSelectableViewData
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.createStatisticsAdapterDelegate
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.createStatisticsSelectableAdapterDelegate
@@ -38,6 +39,7 @@ import com.example.util.simpletimetracker.feature_statistics_detail.adapter.crea
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailCardAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailCardDoubleAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailDayCalendarAdapterDelegate
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailExpandButtonAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailHintAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailNextActivitiesAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailPieChartAdapterDelegate
@@ -94,6 +96,8 @@ class StatisticsDetailFragment :
 
     private val contentAdapter: BaseRecyclerAdapter by lazy {
         BaseRecyclerAdapter(
+            createHeaderAdapterDelegate(),
+            createDividerAdapterDelegate(),
             createStatisticsDetailPreviewsAdapterDelegate(
                 onClick = viewModel::onPreviewItemClick,
                 onLongClick = viewModel::onPreviewItemLongClick,
@@ -119,12 +123,14 @@ class StatisticsDetailFragment :
                 onSecondClick = throttle(viewModel::onCardClick),
             ),
             createStatisticsDetailSeriesChartAdapterDelegate(),
+            createStatisticsDetailExpandButtonAdapterDelegate(
+                onClick = viewModel::onButtonClick,
+            ),
             createStatisticsDetailSeriesCalendarAdapterDelegate(
                 onClick = throttle(viewModel::onStreaksCalendarClick),
             ),
             createStatisticsDetailHintAdapterDelegate(),
             createStatisticsDetailNextActivitiesAdapterDelegate(),
-            createHintAdapterDelegate(),
             createStatisticsAdapterDelegate(
                 onItemClick = null,
             ),

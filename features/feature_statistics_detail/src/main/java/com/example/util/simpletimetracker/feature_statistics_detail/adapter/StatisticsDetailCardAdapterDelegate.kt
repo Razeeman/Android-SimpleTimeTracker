@@ -19,6 +19,7 @@ fun createStatisticsDetailCardAdapterDelegate(
 
         tag = item.block
         setMargins(top = item.marginTopDp)
+        setCardElevated(item.isElevated)
         itemsDescription = item.title
         items = item.data
         listener = onClick
@@ -30,6 +31,7 @@ data class StatisticsDetailCardViewData(
     val title: String,
     val marginTopDp: Int,
     val data: List<StatisticsDetailCardInternalViewData>,
+    val isElevated: Boolean = false, // TODO STAT DETAIL remove?
 ) : ViewHolderType {
 
     override fun getUniqueId(): Long = block.ordinal.toLong()

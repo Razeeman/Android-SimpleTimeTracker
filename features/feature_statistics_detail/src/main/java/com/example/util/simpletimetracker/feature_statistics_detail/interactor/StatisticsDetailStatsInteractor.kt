@@ -316,6 +316,7 @@ class StatisticsDetailStatsInteractor @Inject constructor(
                 description = resourceRepo.getString(R.string.statistics_detail_total_duration),
                 clickable = totalDurationClickMessage?.let { StatisticsDetailClickablePopup(it) },
                 accented = true,
+                increasedVerticalPadding = true,
                 titleTextSizeSp = 22,
             ),
         )
@@ -330,6 +331,7 @@ class StatisticsDetailStatsInteractor @Inject constructor(
                 icon = timesTrackedIcon,
                 clickable = StatisticsDetailClickableTracked,
                 accented = true,
+                increasedVerticalPadding = true,
                 titleTextSizeSp = 22,
             ),
         )
@@ -377,17 +379,18 @@ class StatisticsDetailStatsInteractor @Inject constructor(
                 block = StatisticsDetailBlock.Total,
                 first = totalDuration,
                 second = timesTracked,
+                isElevated = true,
             ),
             details = listOf(
                 StatisticsDetailCardViewData(
                     block = StatisticsDetailBlock.Average,
-                    title = resourceRepo.getString(R.string.statistics_detail_record_length),
+                    title = "",
                     marginTopDp = 4,
                     data = averageRecord,
                 ),
                 StatisticsDetailCardViewData(
                     block = StatisticsDetailBlock.Dates,
-                    title = resourceRepo.getString(R.string.statistics_detail_record_time),
+                    title = "",
                     marginTopDp = 4,
                     data = datesTracked,
                 ),

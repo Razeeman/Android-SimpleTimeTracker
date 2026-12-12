@@ -80,19 +80,12 @@ class StatisticsDetailTagValuesViewDataMapper @Inject constructor(
         )
 
         if (chartData != null) {
-            val mainHint = resourceRepo.getString(R.string.statistics_detail_tag_values_hint)
-            val hint = if (valueSuffix.isEmpty()) {
-                mainHint
-            } else {
-                "$mainHint ($valueSuffix)"
+            if (valueSuffix.isNotEmpty()) {
+                items += StatisticsDetailHintViewData(
+                    block = StatisticsDetailBlock.TagValuesHint,
+                    text = valueSuffix,
+                )
             }
-            items += StatisticsDetailHintViewData(
-                block = StatisticsDetailBlock.TagValuesHint,
-                text = hint,
-            )
-        }
-
-        if (chartData != null) {
             items += StatisticsDetailBarChartViewData(
                 block = StatisticsDetailBlock.TagValuesChartData,
                 singleColor = null, // Replaced later.
@@ -119,7 +112,6 @@ class StatisticsDetailTagValuesViewDataMapper @Inject constructor(
 
         items += mapTagValuesSettingsItem(
             marginTopDp = getTopMargin(items),
-            isDarkTheme = isDarkTheme,
         )
 
         if (rangeAverages.isNotEmpty()) {
@@ -186,14 +178,13 @@ class StatisticsDetailTagValuesViewDataMapper @Inject constructor(
 
     private fun mapTagValuesSettingsItem(
         marginTopDp: Int,
-        isDarkTheme: Boolean,
     ): ViewHolderType {
         return StatisticsDetailButtonViewData(
             marginTopDp = marginTopDp,
             data = StatisticsDetailButtonViewData.Button(
                 block = StatisticsDetailBlock.TagValuesSettings,
                 text = resourceRepo.getString(R.string.shortcut_navigation_settings),
-                color = resourceRepo.getThemedAttr(R.attr.appInactiveColor, isDarkTheme),
+                isSelected = false,
             ),
             dataSecond = null,
         )

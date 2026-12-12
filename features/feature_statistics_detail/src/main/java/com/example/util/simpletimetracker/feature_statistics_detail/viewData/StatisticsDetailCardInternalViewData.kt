@@ -12,6 +12,7 @@ data class StatisticsDetailCardInternalViewData(
     val icon: Icon? = null,
     val clickable: ClickableType? = null,
     val accented: Boolean = false,
+    val increasedVerticalPadding: Boolean = false,
     val titleTextSizeSp: Int = 16,
     val subtitleTextSizeSp: Int = 14,
 ) : ViewHolderType {

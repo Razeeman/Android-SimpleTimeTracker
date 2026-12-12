@@ -17,6 +17,7 @@ import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.Button
 import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBarChartViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailButtonViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCardViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHintViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartBarDataDuration
@@ -96,6 +97,7 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
         data: List<ChartBarDataDuration>,
         prevData: List<ChartBarDataDuration>,
         chartGoal: RecordTypeGoal?,
+        showGoalSelector: Boolean,
         rangeLength: RangeLength,
         availableChartGroupings: List<ChartGrouping>,
         appliedChartGrouping: ChartGrouping,
@@ -107,9 +109,10 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
         isDarkTheme: Boolean,
         startOfDayShift: Long,
     ): List<ViewHolderType> {
+        chartGoal ?: return emptyList()
         val goalValue = chartGoal.adjustedValue
         if (goalValue == 0L) return emptyList()
-        val goalRange = chartGoal?.range ?: return emptyList()
+        val goalRange = chartGoal.range
         val goalSubtype = chartGoal.subtype
         val goalDaysOfWeek = chartGoal.daysOfWeek
 
@@ -204,6 +207,16 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
             )
         }
 
+        if (showGoalSelector) {
+            // Update margin top depending on if it has buttons before.
+            val hasButtonsBefore = items.lastOrNull() is ButtonsRowItemViewData
+            val marginTopDp = if (hasButtonsBefore) -10 else 4
+            items += mapGoalSelectViewData(
+                selectedGoal = chartGoal,
+                marginTopDp = marginTopDp,
+            )
+        }
+
         if (rangeAverages.isNotEmpty()) {
             items += StatisticsDetailCardViewData(
                 block = StatisticsDetailBlock.GoalRangeAverages,
@@ -223,6 +236,21 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
         }
 
         return items
+    }
+
+    private fun mapGoalSelectViewData(
+        selectedGoal: RecordTypeGoal,
+        marginTopDp: Int,
+    ): StatisticsDetailButtonViewData {
+        return StatisticsDetailButtonViewData(
+            marginTopDp = marginTopDp,
+            data = StatisticsDetailButtonViewData.Button(
+                block = StatisticsDetailBlock.GoalSelect,
+                text = mapGoalName(selectedGoal),
+                isSelected = false,
+            ),
+            dataSecond = null,
+        )
     }
 
     private fun mapGoalExcessDeficitTotals(

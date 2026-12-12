@@ -34,9 +34,14 @@ fun createStatisticsDetailCardInternalAdapterDelegate(
             tvStatisticsDetailCardValue
                 .setTextColor(root.context.getThemedAttr(R.attr.colorSecondary))
             tvStatisticsDetailCardValue.letterSpacing = -0.05f
+        } else {
+            tvStatisticsDetailCardValue.typeface = Typeface.DEFAULT_BOLD
+            tvStatisticsDetailCardValue
+                .setTextColor(root.context.getThemedAttr(R.attr.appTextPrimaryColor))
+            tvStatisticsDetailCardValue.letterSpacing = 0f
         }
 
-        val paddingVertical = if (item.accented) 20.dpToPx() else 8.dpToPx()
+        val paddingVertical = if (item.increasedVerticalPadding) 20.dpToPx() else 8.dpToPx()
         val paddingHorizontal = 8.dpToPx()
         root.updatePadding(
             left = paddingHorizontal,

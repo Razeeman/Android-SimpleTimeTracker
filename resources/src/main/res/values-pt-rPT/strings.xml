@@ -556,6 +556,14 @@ Exemplo:<br/>
     <string name="partial_restore_filter_hint">Selecione quais dados serão importados do arquivo.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Visão geral</string>
+    <string name="statistics_detail_section_records">Registos</string>
+    <string name="statistics_detail_section_consistency">Regularidade</string>
+    <string name="statistics_detail_section_time_patterns">Padrões temporais</string>
+    <string name="statistics_detail_section_related_activities">Atividades relacionadas</string>
+    <string name="statistics_detail_section_goals">Metas</string>
+    <string name="statistics_detail_section_breakdown">Distribuição</string>
+
     <string name="statistics_detail_chart_hourly">por hora</string>
     <string name="statistics_detail_chart_daily">diário</string>
     <string name="statistics_detail_chart_weekly">semanal</string>
@@ -592,10 +600,8 @@ Exemplo:<br/>
     <string name="statistics_detail_streaks_latest">Mais recentes</string>
     <string name="statistics_detail_streaks_any">Qualquer duração</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Distribuição</string>
     <string name="statistics_detail_data_split_pie_chart">Círculo</string>
     <string name="statistics_detail_data_split_bar_chart">Colunas</string>
-    <string name="statistics_detail_day_split_hint">Distribuição diária</string>
     <string name="statistics_detail_duration_split_hint">Distribuição da duração do registo</string>
     <string name="statistics_detail_next_activities_hint">Principais próximas atividades</string>
     <string name="statistics_detail_multitasking_activities_hint">Principais multitarefas</string>

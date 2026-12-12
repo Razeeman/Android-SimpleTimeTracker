@@ -20,6 +20,7 @@
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
 
         <item name="appContrastColor">@color/black</item>
+        <item name="appContrastColorAlpha10">@color/contrastAlpha10</item>
         <item name="appTextPrimaryColor">@color/textPrimary</item>
         <item name="appLightTextColor">@color/textLight</item>
         <item name="appBackgroundColor">@color/colorBackground</item>
@@ -71,6 +72,7 @@
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
 
         <item name="appContrastColor">@color/white</item>
+        <item name="appContrastColorAlpha10">@color/contrastAlpha10Dark</item>
         <item name="appTextPrimaryColor">@color/textPrimaryDark</item>
         <item name="appLightTextColor">@color/textLightDark</item>
         <item name="appBackgroundColor">@color/colorBackgroundDark</item>
@@ -383,6 +385,8 @@
         <item name="android:textColor">?appLightTextColor</item>
         <item name="backgroundTint">?appInactiveColor</item>
         <item name="cornerRadius">@dimen/button_corner_radius</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.01</item>
     </style>
 
     <style name="AppButtonActive">

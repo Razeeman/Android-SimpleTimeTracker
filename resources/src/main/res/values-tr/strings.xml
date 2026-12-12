@@ -556,6 +556,14 @@ CSV dosyası virgülle ayrılmış şu sütunları içermelidir:<br/>
     <string name="partial_restore_filter_hint">Dosyadan hangi verilerin içe aktarılacağını seçin.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Genel bakış</string>
+    <string name="statistics_detail_section_records">Kayıtlar</string>
+    <string name="statistics_detail_section_consistency">Düzenlilik</string>
+    <string name="statistics_detail_section_time_patterns">Zaman örüntüleri</string>
+    <string name="statistics_detail_section_related_activities">İlgili aktiviteler</string>
+    <string name="statistics_detail_section_goals">Hedefler</string>
+    <string name="statistics_detail_section_breakdown">Dağılım</string>
+
     <string name="statistics_detail_chart_hourly">Saatlik</string>
     <string name="statistics_detail_chart_daily">Günlük</string>
     <string name="statistics_detail_chart_weekly">Haftalık</string>
@@ -592,10 +600,8 @@ CSV dosyası virgülle ayrılmış şu sütunları içermelidir:<br/>
     <string name="statistics_detail_streaks_latest">En sonuncu</string>
     <string name="statistics_detail_streaks_any">Herhangi bir süre</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Dağıtım</string>
     <string name="statistics_detail_data_split_pie_chart">Daire</string>
     <string name="statistics_detail_data_split_bar_chart">Sütunlar</string>
-    <string name="statistics_detail_day_split_hint">Günlük dağılım</string>
     <string name="statistics_detail_duration_split_hint">Kayıt süresi dağılımı</string>
     <string name="statistics_detail_next_activities_hint">Sonraki en iyi aktiviteler</string>
     <string name="statistics_detail_multitasking_activities_hint">En iyi çoklu görev</string>

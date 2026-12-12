@@ -371,7 +371,6 @@ class StatisticsDetailViewDataMapper @Inject constructor(
             mapSplitByActivityItems(
                 splitByActivity = splitByActivity,
                 splitSortMode = splitSortMode,
-                isDarkTheme = isDarkTheme,
             )
         } else {
             emptyList()
@@ -876,18 +875,13 @@ class StatisticsDetailViewDataMapper @Inject constructor(
     private fun mapSplitByActivityItems(
         splitByActivity: Boolean,
         splitSortMode: ChartSplitSortMode,
-        isDarkTheme: Boolean,
     ): List<ViewHolderType> {
         return StatisticsDetailButtonViewData(
             marginTopDp = 0, // Set later depending on previous items in list.
             data = StatisticsDetailButtonViewData.Button(
                 block = StatisticsDetailBlock.ChartSplitByActivity,
                 text = resourceRepo.getString(R.string.statistics_detail_chart_split),
-                color = if (splitByActivity) {
-                    resourceRepo.getThemedAttr(R.attr.appActiveColor, isDarkTheme)
-                } else {
-                    resourceRepo.getThemedAttr(R.attr.appInactiveColor, isDarkTheme)
-                },
+                isSelected = splitByActivity,
             ),
             dataSecond = if (splitByActivity) {
                 StatisticsDetailButtonViewData.Button(
@@ -898,7 +892,7 @@ class StatisticsDetailViewDataMapper @Inject constructor(
                         ChartSplitSortMode.DURATION ->
                             resourceRepo.getString(R.string.records_all_sort_duration)
                     },
-                    color = resourceRepo.getThemedAttr(R.attr.appInactiveColor, isDarkTheme),
+                    isSelected = false,
                 )
             } else {
                 null

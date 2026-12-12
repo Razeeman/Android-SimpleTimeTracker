@@ -556,6 +556,14 @@
     <string name="partial_restore_filter_hint">حدد البيانات التي سيتم استيرادها من الملف.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">نظرة عامة</string>
+    <string name="statistics_detail_section_records">السجلات</string>
+    <string name="statistics_detail_section_consistency">الانتظام</string>
+    <string name="statistics_detail_section_time_patterns">الأنماط الزمنية</string>
+    <string name="statistics_detail_section_related_activities">الأنشطة المرتبطة</string>
+    <string name="statistics_detail_section_goals">الأهداف</string>
+    <string name="statistics_detail_section_breakdown">التوزيع</string>
+
     <string name="statistics_detail_chart_hourly">ساعيّ</string>
     <string name="statistics_detail_chart_daily">يومي</string>
     <string name="statistics_detail_chart_weekly">أسبوعي</string>
@@ -592,10 +600,8 @@
     <string name="statistics_detail_streaks_latest">آخر</string>
     <string name="statistics_detail_streaks_any">أي مدة</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">توزيع</string>
     <string name="statistics_detail_data_split_pie_chart">دائرة</string>
     <string name="statistics_detail_data_split_bar_chart">أعمدة</string>
-    <string name="statistics_detail_day_split_hint">تحصيص يومي</string>
     <string name="statistics_detail_duration_split_hint">تحصيص مدة التتبع</string>
     <string name="statistics_detail_next_activities_hint">أهم الأنشطة القادمة</string>
     <string name="statistics_detail_multitasking_activities_hint">أعلى المهام المتعددة</string>

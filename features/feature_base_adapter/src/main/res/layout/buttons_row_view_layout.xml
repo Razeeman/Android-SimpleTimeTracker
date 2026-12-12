@@ -9,24 +9,24 @@
     <com.google.android.material.button.MaterialButton
         style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height"
+        android:layout_height="@dimen/button_height_short"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
         android:clickable="false"
         android:focusable="false"
-        app:backgroundTint="?appInactiveColor"
+        app:backgroundTint="@color/transparent"
         app:cornerRadius="@dimen/button_corner_radius" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnButtonsRowSelected"
         style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height"
+        android:layout_height="@dimen/button_height_short"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
         android:clickable="false"
         android:focusable="false"
-        app:backgroundTint="?appActiveColor"
+        app:backgroundTint="?appContrastColorAlpha10"
         app:cornerRadius="@dimen/button_corner_radius"
         tools:layout_width="100dp" />
 

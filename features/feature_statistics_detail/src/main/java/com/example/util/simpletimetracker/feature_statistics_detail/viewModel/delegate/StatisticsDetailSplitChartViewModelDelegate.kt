@@ -5,15 +5,12 @@ import androidx.lifecycle.MutableLiveData
 import com.example.util.simpletimetracker.core.base.ViewModelDelegate
 import com.example.util.simpletimetracker.core.extension.lazySuspend
 import com.example.util.simpletimetracker.core.extension.set
-import com.example.util.simpletimetracker.core.repo.ResourceRepo
-import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.view.ButtonsRowViewData
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.ButtonsRowItemViewData
-import com.example.util.simpletimetracker.feature_statistics_detail.R
+import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.view.ButtonsRowViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBarChartViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
-import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHintViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.interactor.StatisticsDetailSplitChartInteractor
 import com.example.util.simpletimetracker.feature_statistics_detail.mapper.StatisticsDetailViewDataMapper
 import com.example.util.simpletimetracker.feature_statistics_detail.mapper.mapItem
@@ -26,7 +23,6 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class StatisticsDetailSplitChartViewModelDelegate @Inject constructor(
-    private val resourceRepo: ResourceRepo,
     private val splitChartInteractor: StatisticsDetailSplitChartInteractor,
     private val mapper: StatisticsDetailViewDataMapper,
 ) : StatisticsDetailViewModelDelegate, ViewModelDelegate() {
@@ -112,15 +108,7 @@ class StatisticsDetailSplitChartViewModelDelegate @Inject constructor(
             splitChartGrouping = grouping,
         ) ?: return emptyList()
 
-        return listOfNotNull(
-            if (!isForComparison) {
-                StatisticsDetailHintViewData(
-                    block = StatisticsDetailBlock.SplitHint,
-                    text = resourceRepo.getString(R.string.statistics_detail_day_split_hint),
-                ).mapItem()
-            } else {
-                null
-            },
+        return listOf(
             StatisticsDetailBarChartViewData(
                 block = if (isForComparison) {
                     StatisticsDetailBlock.SplitChartComparison

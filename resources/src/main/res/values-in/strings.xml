@@ -556,6 +556,14 @@ Contoh:<br/>
     <string name="partial_restore_filter_hint">Pilih data mana yang akan diimpor dari file.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Ringkasan</string>
+    <string name="statistics_detail_section_records">Catatan</string>
+    <string name="statistics_detail_section_consistency">Konsistensi</string>
+    <string name="statistics_detail_section_time_patterns">Pola waktu</string>
+    <string name="statistics_detail_section_related_activities">Aktivitas terkait</string>
+    <string name="statistics_detail_section_goals">Tujuan</string>
+    <string name="statistics_detail_section_breakdown">Distribusi</string>
+
     <string name="statistics_detail_chart_hourly">jam</string>
     <string name="statistics_detail_chart_daily">hari</string>
     <string name="statistics_detail_chart_weekly">minggu</string>
@@ -592,10 +600,8 @@ Contoh:<br/>
     <string name="statistics_detail_streaks_latest">Terbaru</string>
     <string name="statistics_detail_streaks_any">Durasi berapa pun</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Distribusi</string>
     <string name="statistics_detail_data_split_pie_chart">Lingkaran</string>
     <string name="statistics_detail_data_split_bar_chart">Kolom</string>
-    <string name="statistics_detail_day_split_hint">Distribusi harian</string>
     <string name="statistics_detail_duration_split_hint">Distribusi durasi rekaman</string>
     <string name="statistics_detail_next_activities_hint">Aktivitas teratas selanjutnya</string>
     <string name="statistics_detail_multitasking_activities_hint">Multitugas teratas</string>

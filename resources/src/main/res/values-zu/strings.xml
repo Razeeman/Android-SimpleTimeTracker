@@ -556,6 +556,14 @@ Isibonelo:<br/>
     <string name="partial_restore_filter_hint">Khetha ukuthi iyiphi idatha ezofakwa kufayela.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Uhlolojikelele</string>
+    <string name="statistics_detail_section_records">Amarekhodi</string>
+    <string name="statistics_detail_section_consistency">Ukungaguquguquki</string>
+    <string name="statistics_detail_section_time_patterns">Amaphethini esikhathi</string>
+    <string name="statistics_detail_section_related_activities">Imisebenzi ehlobene</string>
+    <string name="statistics_detail_section_goals">Imigomo</string>
+    <string name="statistics_detail_section_breakdown">Ukwabiwa</string>
+
     <string name="statistics_detail_chart_hourly">ngehora</string>
     <string name="statistics_detail_chart_daily">ngensuku</string>
     <string name="statistics_detail_chart_weekly">ngeviki</string>
@@ -592,10 +600,8 @@ Isibonelo:<br/>
     <string name="statistics_detail_streaks_latest">Lakamuva</string>
     <string name="statistics_detail_streaks_any">Noma yisiphi isikhathi</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Ukwabiwa</string>
     <string name="statistics_detail_data_split_pie_chart">Isekeli</string>
     <string name="statistics_detail_data_split_bar_chart">Ema-Bars</string>
-    <string name="statistics_detail_day_split_hint">Ukwabiwa kosuku</string>
     <string name="statistics_detail_duration_split_hint">Ukwabiwa kwesikhathi serekhodi</string>
     <string name="statistics_detail_next_activities_hint">Imisebenzi elandelayo ephezulu</string>
     <string name="statistics_detail_multitasking_activities_hint">Imisebenzi ephezulu yenziwe ngesikhathi esifanayo</string>

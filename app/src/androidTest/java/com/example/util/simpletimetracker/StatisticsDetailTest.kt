@@ -47,6 +47,51 @@ import com.example.util.simpletimetracker.feature_views.R as viewsR
 class StatisticsDetailTest : BaseUiTest() {
 
     @Test
+    fun sectionsWithComparison() {
+        val activity = "Activity"
+        val comparison = "Comparison activity"
+        val hour = TimeUnit.HOURS.toMillis(1)
+        val start = Calendar.getInstance().apply {
+            setToStartOfDay()
+            add(Calendar.DATE, -1)
+            add(Calendar.HOUR_OF_DAY, 12)
+        }.timeInMillis
+
+        testUtils.addActivity(
+            name = activity,
+            goals = listOf(GoalsTestUtils.getDailyDurationGoal(TimeUnit.HOURS.toSeconds(2))),
+        )
+        testUtils.addActivity(comparison)
+        testUtils.addRecord(activity, timeStarted = start, timeEnded = start + 2 * hour)
+        testUtils.addRecord(comparison, timeStarted = start + hour, timeEnded = start + 3 * hour)
+        testUtils.addRecord(comparison, timeStarted = start + 3 * hour, timeEnded = start + 4 * hour)
+
+        NavUtils.openStatisticsScreen()
+        clickOnCurrentDate()
+        clickOnViewWithText(coreR.string.range_overall)
+        tryAction { clickOnView(allOf(withText(activity), isCompletelyDisplayed())) }
+        clickOnCurrentDate()
+        clickOnViewWithText(coreR.string.range_overall)
+
+        NavUtils.openOptionsList()
+        clickOnViewWithText(coreR.string.types_compare_hint)
+        clickOnView(allOf(isDescendantOfA(withId(baseR.id.viewRecordTypeItem)), withText(comparison)))
+        pressBack()
+
+        checkStatDetailSections(
+            coreR.string.statistics_detail_section_overview,
+            coreR.string.statistics_detail_section_records,
+            coreR.string.statistics_detail_section_consistency,
+            coreR.string.statistics_detail_section_time_patterns,
+            coreR.string.statistics_detail_section_related_activities,
+            coreR.string.statistics_detail_section_goals,
+            coreR.string.statistics_detail_section_breakdown,
+        )
+        tryAction { scrollStatDetailRecyclerToTag(StatisticsDetailBlock.ChartDataComparison) }
+        checkViewIsDisplayed(withTag(StatisticsDetailBlock.ChartDataComparison))
+    }
+
+    @Test
     fun statisticsDetailKeepsPreviousRangeByDefault() {
         val name = "Test"
         val previousComment = "Previous period"
@@ -639,6 +684,12 @@ class StatisticsDetailTest : BaseUiTest() {
         // Next day
         clickOnNextDate()
         checkEmptyStatistics()
+        checkStatDetailSections(
+            coreR.string.statistics_detail_section_overview,
+            coreR.string.statistics_detail_section_records,
+            coreR.string.statistics_detail_section_consistency,
+            coreR.string.statistics_detail_section_time_patterns,
+        )
     }
 
     @Test
@@ -857,7 +908,7 @@ class StatisticsDetailTest : BaseUiTest() {
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
         )
         checkViewIsDisplayed(
-            allOf(withTag(StatisticsDetailBlock.SplitHint), isCompletelyDisplayed()),
+            allOf(withText(R.string.statistics_detail_section_time_patterns), isCompletelyDisplayed()),
         )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChartGrouping)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_hourly)
@@ -1553,7 +1604,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkCard(coreR.string.statistics_detail_first_record, "-")
         checkCard(coreR.string.statistics_detail_last_record, "-")
 
-        checkViewDoesNotExist(withText(R.string.statistics_detail_data_split_hint))
+        checkViewDoesNotExist(withText(R.string.statistics_detail_section_breakdown))
     }
 
     private fun checkAllRecords(count: Int, viewCount: Int) {
