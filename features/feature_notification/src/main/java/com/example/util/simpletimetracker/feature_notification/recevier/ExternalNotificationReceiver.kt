@@ -56,14 +56,16 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
         val action = intent?.action ?: return
         if (action !in EXTERNAL_ACTIONS) return
-        goAsync { result -> handleIntent(intent, action, result) }
+        val ordered = isOrderedBroadcast
+        goAsync { result ->
+            val answer = handleIntent(intent, action)
+            // Answer is also set as result data, so ordered broadcasts
+            // (ex. "adb shell am broadcast") can read it without a receiver.
+            if (ordered && answer != null) result.resultData = answer
+        }
     }
 
-    private suspend fun handleIntent(
-        intent: Intent,
-        action: String,
-        result: BroadcastReceiver.PendingResult,
-    ) {
+    private suspend fun handleIntent(intent: Intent, action: String): String? {
         when (action) {
             ACTION_EXTERNAL_AUTOMATIC_BACKUP -> {
                 try {
@@ -166,28 +168,27 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
                     color = color,
                 )
             }
-            // Answer is also set as result data, so ordered broadcasts
-            // (ex. "adb shell am broadcast") can read it without a receiver.
             ACTION_EXTERNAL_QUERY_ACTIVITIES -> {
                 val answerType = intent.getStringExtra(EXTRA_ANSWER_TYPE)
-                result.resultData = externalController.onActionExternalQueryActivities(answerType)
+                return externalController.onActionExternalQueryActivities(answerType)
             }
             ACTION_EXTERNAL_QUERY_RUNNING -> {
                 val answerType = intent.getStringExtra(EXTRA_ANSWER_TYPE)
-                result.resultData = externalController.onActionExternalQueryRunning(answerType)
+                return externalController.onActionExternalQueryRunning(answerType)
             }
             ACTION_EXTERNAL_QUERY_RECORDS -> {
-                result.resultData = externalController.onActionExternalQueryRecords(
+                return externalController.onActionExternalQueryRecords(
                     shift = intent.getShiftExtra(),
                 )
             }
             ACTION_EXTERNAL_QUERY_STATISTICS -> {
-                result.resultData = externalController.onActionExternalQueryStatistics(
+                return externalController.onActionExternalQueryStatistics(
                     shift = intent.getShiftExtra(),
                     filterType = intent.getStringExtra(EXTRA_FILTER_TYPE),
                 )
             }
         }
+        return null
     }
 
     // Accepts both int and string extras, as string is the only option for adb.
