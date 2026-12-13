@@ -89,15 +89,13 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
         streaksType: StatisticsStreaksType,
         streaksGoal: StreaksGoal,
         goals: List<RecordTypeGoal>,
-        compareGoals: List<RecordTypeGoal>,
-        dailyGoalPosition: Int?,
+        goal: RecordTypeGoal?,
+        compareGoal: RecordTypeGoal?,
         isHistoryExpanded: Boolean,
     ): StatisticsDetailStreaksViewData = withContext(Dispatchers.Default) {
         val calendar = Calendar.getInstance()
         val firstDayOfWeek = prefsInteractor.getFirstDayOfWeek()
         val startOfDayShift = prefsInteractor.getStartOfDayShift()
-        val goal = getSelectedGoal(goals, dailyGoalPosition)
-        val compareGoal = compareGoals.getLongest()
 
         val range = timeMapper.getRangeStartAndEnd(
             rangeLength = rangeLength,
@@ -647,7 +645,7 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
         }
     }
 
-    // Data is in format timeStarted to duration.
+    // Data pairs each day's start time with its duration or count.
     private fun mapDurationsToCalendarData(
         data: List<Pair<Long, Long>>,
         firstDayOfWeek: DayOfWeek,
@@ -727,12 +725,14 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
                     SeriesCalendarView.ViewData.Present(
                         rangeStart = rangeStart,
                         monthLegend = monthLegend,
+                        value = it.second,
                         colorLevel = colorLevel,
                     )
                 } else {
                     SeriesCalendarView.ViewData.NotPresent(
                         rangeStart = rangeStart,
                         monthLegend = monthLegend,
+                        value = it.second,
                     )
                 }
             }

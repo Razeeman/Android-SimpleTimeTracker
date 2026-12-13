@@ -9,7 +9,7 @@ import com.example.util.simpletimetracker.feature_statistics_detail.adapter.Stat
 import com.example.util.simpletimetracker.feature_statistics_detail.databinding.StatisticsDetailSeriesCalendarItemBinding as Binding
 
 fun createStatisticsDetailSeriesCalendarAdapterDelegate(
-    onClick: (SeriesCalendarView.ViewData, coordinates: Coordinates) -> Unit,
+    onClick: (StatisticsDetailSeriesCalendarClick) -> Unit,
 ) = createRecyclerBindingAdapterDelegate<ViewData, Binding>(
     Binding::inflate,
 ) { binding, item, _ ->
@@ -19,7 +19,15 @@ fun createStatisticsDetailSeriesCalendarAdapterDelegate(
 
         item.color?.let(::setCellColor)
         setData(item.data, item.rowsCount)
-        setClickListener(onClick)
+        setClickListener { cell, coordinates ->
+            onClick(
+                StatisticsDetailSeriesCalendarClick(
+                    cell = cell,
+                    block = item.block,
+                    coordinates = coordinates,
+                ),
+            )
+        }
     }
 }
 
@@ -34,3 +42,9 @@ data class StatisticsDetailSeriesCalendarViewData(
 
     override fun isValidType(other: ViewHolderType): Boolean = other is ViewData
 }
+
+data class StatisticsDetailSeriesCalendarClick(
+    val cell: SeriesCalendarView.ViewData,
+    val block: StatisticsDetailBlock,
+    val coordinates: Coordinates,
+)

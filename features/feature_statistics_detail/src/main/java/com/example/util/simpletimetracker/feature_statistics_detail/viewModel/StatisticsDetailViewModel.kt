@@ -24,9 +24,9 @@ import com.example.util.simpletimetracker.feature_date_selection.api.DateSelecto
 import com.example.util.simpletimetracker.feature_date_selection.api.DateSelectorViewModelDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailPreviewsViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesCalendarClick
 import com.example.util.simpletimetracker.feature_statistics_detail.api.StatisticsDetailOptionsListItem
 import com.example.util.simpletimetracker.feature_statistics_detail.api.StatisticsDetailOptionsListMapper
-import com.example.util.simpletimetracker.feature_statistics_detail.customView.SeriesCalendarView
 import com.example.util.simpletimetracker.feature_statistics_detail.interactor.StatisticsDetailContentInteractor
 import com.example.util.simpletimetracker.feature_statistics_detail.model.DataDistributionMode
 import com.example.util.simpletimetracker.feature_statistics_detail.model.StatisticsDetailGoalOptionsListItem
@@ -267,8 +267,8 @@ class StatisticsDetailViewModel @Inject constructor(
         delegates.forEach { it.onTagValuesSettingsChanged(result) }
     }
 
-    fun onStreaksCalendarClick(viewData: SeriesCalendarView.ViewData, coordinates: Coordinates) {
-        delegates.forEach { it.onStreaksCalendarClick(viewData, coordinates) }
+    fun onStreaksCalendarClick(click: StatisticsDetailSeriesCalendarClick) {
+        delegates.forEach { it.onStreaksCalendarClick(click) }
     }
 
     fun onBackPressed() {

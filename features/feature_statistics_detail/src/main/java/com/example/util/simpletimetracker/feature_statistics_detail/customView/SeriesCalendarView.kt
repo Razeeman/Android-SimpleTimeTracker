@@ -203,7 +203,7 @@ class SeriesCalendarView @JvmOverloads constructor(
         if (isInEditMode) {
             setCellColor(Color.RED)
             (30 downTo 1).toList()
-                .map { ViewData.Present(0, "", ViewData.ColorLevel.THREE) }
+                .map { ViewData.Present(0L, "", 0L, ViewData.ColorLevel.THREE) }
                 .let { setData(it, rowsCount) }
         }
     }
@@ -383,22 +383,26 @@ class SeriesCalendarView @JvmOverloads constructor(
     sealed interface ViewData {
         val rangeStart: Long
         val monthLegend: String
+        val value: Long
 
         data class Present(
             override val rangeStart: Long,
             override val monthLegend: String,
+            override val value: Long,
             val colorLevel: ColorLevel,
         ) : ViewData
 
         data class NotPresent(
             override val rangeStart: Long,
             override val monthLegend: String,
+            override val value: Long,
         ) : ViewData
 
         data object Dummy : ViewData {
             // Not needed for dummy view.
             override val rangeStart: Long = 0L
             override val monthLegend: String = ""
+            override val value: Long = 0L
         }
 
         enum class ColorLevel(val value: Int) {
