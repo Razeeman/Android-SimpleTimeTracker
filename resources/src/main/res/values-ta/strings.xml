@@ -563,6 +563,8 @@
     <string name="statistics_detail_section_related_activities">தொடர்புடைய செயல்பாடுகள்</string>
     <string name="statistics_detail_section_goals">இலக்குகள்</string>
     <string name="statistics_detail_section_breakdown">பகுப்பு</string>
+    <string name="statistics_detail_reorder_sections">பிரிவுகளின் வரிசையை மாற்றவும்</string>
+    <string name="statistics_detail_section_order_default">இயல்புநிலை</string>
 
     <string name="statistics_detail_chart_hourly">மணிநேரந்தோறும்</string>
     <string name="statistics_detail_chart_daily">தினந்தோறும்</string>

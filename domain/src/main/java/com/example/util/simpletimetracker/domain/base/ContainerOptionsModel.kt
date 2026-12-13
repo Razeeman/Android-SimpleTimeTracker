@@ -24,5 +24,6 @@ sealed interface ContainerOptionsModel {
         data object SelectDate : DetailedStatistics
         data object SelectRange : DetailedStatistics
         data object BackToToday : DetailedStatistics
+        data object ReorderSections : DetailedStatistics
     }
 }

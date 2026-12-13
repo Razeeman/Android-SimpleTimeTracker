@@ -563,6 +563,8 @@ Exempel:<br/>
     <string name="statistics_detail_section_related_activities">Relaterade aktiviteter</string>
     <string name="statistics_detail_section_goals">Mål</string>
     <string name="statistics_detail_section_breakdown">Fördelning</string>
+    <string name="statistics_detail_reorder_sections">Ändra ordning på avsnitt</string>
+    <string name="statistics_detail_section_order_default">Standard</string>
 
     <string name="statistics_detail_chart_hourly">timvis</string>
     <string name="statistics_detail_chart_daily">dagsvis</string>

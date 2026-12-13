@@ -563,6 +563,8 @@
     <string name="statistics_detail_section_related_activities">פעילויות קשורות</string>
     <string name="statistics_detail_section_goals">יעדים</string>
     <string name="statistics_detail_section_breakdown">חלוקה</string>
+    <string name="statistics_detail_reorder_sections">שינוי סדר המקטעים</string>
+    <string name="statistics_detail_section_order_default">ברירת מחדל</string>
 
     <string name="statistics_detail_chart_hourly">שעתי</string>
     <string name="statistics_detail_chart_daily">יומי</string>

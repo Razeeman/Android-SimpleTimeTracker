@@ -563,6 +563,8 @@ csv फ़ाइल में कॉमा से अलग किए गए य
     <string name="statistics_detail_section_related_activities">संबंधित गतिविधियाँ</string>
     <string name="statistics_detail_section_goals">लक्ष्य</string>
     <string name="statistics_detail_section_breakdown">वितरण</string>
+    <string name="statistics_detail_reorder_sections">अनुभागों का क्रम बदलें</string>
+    <string name="statistics_detail_section_order_default">डिफ़ॉल्ट</string>
 
     <string name="statistics_detail_chart_hourly">प्रति घंटा</string>
     <string name="statistics_detail_chart_daily">प्रतिदिन</string>

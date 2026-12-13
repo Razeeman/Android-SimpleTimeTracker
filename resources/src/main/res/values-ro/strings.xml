@@ -563,6 +563,8 @@ Examplu:<br/>
     <string name="statistics_detail_section_related_activities">Activități asociate</string>
     <string name="statistics_detail_section_goals">Obiective</string>
     <string name="statistics_detail_section_breakdown">Distribuție</string>
+    <string name="statistics_detail_reorder_sections">Reordonează secțiunile</string>
+    <string name="statistics_detail_section_order_default">Implicit</string>
 
     <string name="statistics_detail_chart_hourly">orar</string>
     <string name="statistics_detail_chart_daily">zilnic</string>

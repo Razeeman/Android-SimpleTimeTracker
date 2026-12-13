@@ -563,6 +563,8 @@
     <string name="statistics_detail_section_related_activities">الأنشطة المرتبطة</string>
     <string name="statistics_detail_section_goals">الأهداف</string>
     <string name="statistics_detail_section_breakdown">التوزيع</string>
+    <string name="statistics_detail_reorder_sections">إعادة ترتيب الأقسام</string>
+    <string name="statistics_detail_section_order_default">افتراضي</string>
 
     <string name="statistics_detail_chart_hourly">ساعيّ</string>
     <string name="statistics_detail_chart_daily">يومي</string>

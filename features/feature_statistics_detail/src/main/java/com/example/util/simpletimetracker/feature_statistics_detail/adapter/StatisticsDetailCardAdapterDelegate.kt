@@ -37,7 +37,7 @@ fun createStatisticsDetailCardAdapterDelegate(
 
 data class StatisticsDetailCardViewData(
     val block: StatisticsDetailBlock,
-    val title: String,
+    val title: String, // TODO STAT DETAIL remove?
     val marginTopDp: Int,
     val data: List<StatisticsDetailCardInternalViewData>,
     val isElevated: Boolean = false, // TODO STAT DETAIL remove?

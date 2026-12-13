@@ -563,6 +563,8 @@ Contoh:<br/>
     <string name="statistics_detail_section_related_activities">Aktivitas terkait</string>
     <string name="statistics_detail_section_goals">Tujuan</string>
     <string name="statistics_detail_section_breakdown">Distribusi</string>
+    <string name="statistics_detail_reorder_sections">Susun ulang bagian</string>
+    <string name="statistics_detail_section_order_default">Bawaan</string>
 
     <string name="statistics_detail_chart_hourly">jam</string>
     <string name="statistics_detail_chart_daily">hari</string>

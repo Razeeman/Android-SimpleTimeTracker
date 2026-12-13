@@ -563,6 +563,8 @@
     <string name="statistics_detail_section_related_activities">Повʼязані активності</string>
     <string name="statistics_detail_section_goals">Цілі</string>
     <string name="statistics_detail_section_breakdown">Розподіл</string>
+    <string name="statistics_detail_reorder_sections">Змінити порядок розділів</string>
+    <string name="statistics_detail_section_order_default">За замовчуванням</string>
 
     <string name="statistics_detail_chart_hourly">година</string>
     <string name="statistics_detail_chart_daily">день</string>

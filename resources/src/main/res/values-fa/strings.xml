@@ -563,6 +563,8 @@
     <string name="statistics_detail_section_related_activities">فعالیت‌های مرتبط</string>
     <string name="statistics_detail_section_goals">اهداف</string>
     <string name="statistics_detail_section_breakdown">توزیع</string>
+    <string name="statistics_detail_reorder_sections">تغییر ترتیب بخش‌ها</string>
+    <string name="statistics_detail_section_order_default">پیش‌فرض</string>
 
     <string name="statistics_detail_chart_hourly">هر ساعت</string>
     <string name="statistics_detail_chart_daily">هر روز</string>

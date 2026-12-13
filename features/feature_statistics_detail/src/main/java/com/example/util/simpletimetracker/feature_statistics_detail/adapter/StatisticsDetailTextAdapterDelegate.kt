@@ -2,6 +2,7 @@ package com.example.util.simpletimetracker.feature_statistics_detail.adapter
 
 import android.graphics.Typeface
 import androidx.core.view.updatePaddingRelative
+import com.example.util.simpletimetracker.domain.statistics.model.StatisticsDetailSection
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.createRecyclerBindingAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.R
@@ -24,7 +25,7 @@ fun createStatisticsDetailHeaderAdapterDelegate() =
     }
 
 fun createStatisticsDetailHintAdapterDelegate(
-    horizontalPaddingDp: Int? = null,
+    horizontalPaddingDp: Int? = null, // TODO STAT DETAIL remove?
 ) = createRecyclerBindingAdapterDelegate<StatisticsDetailHintViewData, Binding>(
     Binding::inflate,
 ) { binding, item, _ ->
@@ -44,11 +45,11 @@ fun createStatisticsDetailHintAdapterDelegate(
 }
 
 data class StatisticsDetailHeaderViewData(
-    val sectionId: Long,
+    val section: StatisticsDetailSection,
     val text: String,
 ) : ViewHolderType {
 
-    override fun getUniqueId(): Long = sectionId
+    override fun getUniqueId(): Long = section.hashCode().toLong()
 
     override fun isValidType(other: ViewHolderType): Boolean = other is StatisticsDetailHeaderViewData
 }

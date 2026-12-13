@@ -563,6 +563,8 @@ Exemplo:<br/>
     <string name="statistics_detail_section_related_activities">Atividades relacionadas</string>
     <string name="statistics_detail_section_goals">Metas</string>
     <string name="statistics_detail_section_breakdown">Distribuição</string>
+    <string name="statistics_detail_reorder_sections">Reordenar secções</string>
+    <string name="statistics_detail_section_order_default">Predefinido</string>
 
     <string name="statistics_detail_chart_hourly">por hora</string>
     <string name="statistics_detail_chart_daily">diário</string>

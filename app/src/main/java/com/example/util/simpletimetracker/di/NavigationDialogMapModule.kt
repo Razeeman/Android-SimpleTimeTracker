@@ -53,6 +53,7 @@ import com.example.util.simpletimetracker.navigation.params.screen.RecordQuickAc
 import com.example.util.simpletimetracker.navigation.params.screen.RecordTagSelectionParams
 import com.example.util.simpletimetracker.navigation.params.screen.RecordTagValueSelectionParams
 import com.example.util.simpletimetracker.navigation.params.screen.RecordsFilterParams
+import com.example.util.simpletimetracker.navigation.params.screen.StatisticsDetailSectionOrderDialogParams
 import com.example.util.simpletimetracker.navigation.params.screen.StatisticsTagValuesSettingsParams
 import com.example.util.simpletimetracker.navigation.params.screen.StandardDialogParams
 import com.example.util.simpletimetracker.navigation.params.screen.SettingsOptionsParams
@@ -313,6 +314,16 @@ class NavigationDialogMapModule {
     fun pomodoroSettings(): NavigationData {
         return NavigationData(
             R.id.action_to_pomodoroSettingsFragment,
+            BundleCreator.empty(),
+        )
+    }
+
+    @IntoMap
+    @Provides
+    @ScreenKey(StatisticsDetailSectionOrderDialogParams::class)
+    fun statisticsDetailSectionOrderDialog(): NavigationData {
+        return NavigationData(
+            R.id.statisticsDetailSectionOrderDialogFragment,
             BundleCreator.empty(),
         )
     }

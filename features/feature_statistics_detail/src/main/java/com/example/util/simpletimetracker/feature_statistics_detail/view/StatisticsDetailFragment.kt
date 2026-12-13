@@ -23,6 +23,7 @@ import com.example.util.simpletimetracker.core.viewData.RangeSelectionOptionsLis
 import com.example.util.simpletimetracker.domain.extension.orFalse
 import com.example.util.simpletimetracker.domain.extension.orZero
 import com.example.util.simpletimetracker.domain.record.model.Range
+import com.example.util.simpletimetracker.domain.statistics.model.StatisticsDetailSection
 import com.example.util.simpletimetracker.domain.statistics.model.StatisticsDetailTagValueSettings
 import com.example.util.simpletimetracker.feature_base_adapter.BaseRecyclerAdapter
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
@@ -33,6 +34,7 @@ import com.example.util.simpletimetracker.feature_base_adapter.statistics.create
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.createStatisticsSelectableAdapterDelegate
 import com.example.util.simpletimetracker.feature_date_selection.api.viewDelegate.DateSelectorViewDelegateProvider
 import com.example.util.simpletimetracker.feature_statistics_detail.R
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHeaderViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailBarChartAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailButtonAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailCardAdapterDelegate
@@ -186,7 +188,7 @@ class StatisticsDetailFragment :
     override fun initViewModel(): Unit = with(viewModel) {
         initialize(params)
         scrollToTop.observe { scrollToTop() } // TODO expand appbar on short list.
-        content.observe(contentAdapter::replace)
+        content.observe(::setContent)
         previewViewData.observe(::setPreviewViewData)
         dateSelectorViewDelegate.initViewModel()
     }
@@ -278,6 +280,27 @@ class StatisticsDetailFragment :
                 appBarStatisticsDetail.setExpanded(true)
                 scrollToPosition(0)
             }
+        }
+    }
+
+    private fun setContent(items: List<ViewHolderType>) = with(binding) {
+        fun List<ViewHolderType>.firstSection(): StatisticsDetailSection? {
+            return firstNotNullOfOrNull { (it as? StatisticsDetailHeaderViewData)?.section }
+        }
+
+        val defaultSection = StatisticsDetailSection.defaultOrder.first()
+        val previousSection = contentAdapter.currentList.firstSection() ?: defaultSection
+        val firstSection = items.firstSection()
+        val resetScroll = firstSection != null && firstSection != previousSection
+
+        // The first visible section can change when its data loads or when the reorder dialog
+        // closes. Reset after the list commits so RecyclerView does not anchor to the old section.
+        contentAdapter.submitList(items) {
+            if (!resetScroll) return@submitList
+            appBarStatisticsDetail.setExpanded(true, false)
+            rvStatisticsDetailContent.stopScroll()
+            (rvStatisticsDetailContent.layoutManager as? LinearLayoutManager)
+                ?.scrollToPositionWithOffset(0, 0)
         }
     }
 

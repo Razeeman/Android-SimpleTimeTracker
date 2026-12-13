@@ -563,6 +563,8 @@ CSV dosyası virgülle ayrılmış şu sütunları içermelidir:<br/>
     <string name="statistics_detail_section_related_activities">İlgili aktiviteler</string>
     <string name="statistics_detail_section_goals">Hedefler</string>
     <string name="statistics_detail_section_breakdown">Dağılım</string>
+    <string name="statistics_detail_reorder_sections">Bölümleri yeniden sırala</string>
+    <string name="statistics_detail_section_order_default">Varsayılan</string>
 
     <string name="statistics_detail_chart_hourly">Saatlik</string>
     <string name="statistics_detail_chart_daily">Günlük</string>

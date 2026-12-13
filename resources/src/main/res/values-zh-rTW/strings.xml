@@ -563,6 +563,8 @@ csv 檔案必須包含以逗號分隔的這些欄位：<br/>
     <string name="statistics_detail_section_related_activities">相關活動</string>
     <string name="statistics_detail_section_goals">目標</string>
     <string name="statistics_detail_section_breakdown">分布</string>
+    <string name="statistics_detail_reorder_sections">調整區塊順序</string>
+    <string name="statistics_detail_section_order_default">預設</string>
 
     <string name="statistics_detail_chart_hourly">每小時</string>
     <string name="statistics_detail_chart_daily">每天</string>

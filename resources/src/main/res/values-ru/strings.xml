@@ -563,6 +563,8 @@ CSV-файл должен содержать следующие столбцы, 
     <string name="statistics_detail_section_related_activities">Связанные активности</string>
     <string name="statistics_detail_section_goals">Цели</string>
     <string name="statistics_detail_section_breakdown">Распределение</string>
+    <string name="statistics_detail_reorder_sections">Изменить порядок разделов</string>
+    <string name="statistics_detail_section_order_default">По умолчанию</string>
 
     <string name="statistics_detail_chart_hourly">час</string>
     <string name="statistics_detail_chart_daily">день</string>

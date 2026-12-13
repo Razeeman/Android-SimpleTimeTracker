@@ -563,6 +563,8 @@ Ví dụ:<br/>
     <string name="statistics_detail_section_related_activities">Hoạt động liên quan</string>
     <string name="statistics_detail_section_goals">Mục tiêu</string>
     <string name="statistics_detail_section_breakdown">Phân bổ</string>
+    <string name="statistics_detail_reorder_sections">Sắp xếp lại các mục</string>
+    <string name="statistics_detail_section_order_default">Mặc định</string>
 
     <string name="statistics_detail_chart_hourly">hàng giờ</string>
     <string name="statistics_detail_chart_daily">hàng ngày</string>

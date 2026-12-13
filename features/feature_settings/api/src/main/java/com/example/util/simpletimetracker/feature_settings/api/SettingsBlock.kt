@@ -166,6 +166,7 @@ enum class SettingsBlock {
     CustomizeOptionsMenuDetailedStatisticsSelectDate,
     CustomizeOptionsMenuDetailedStatisticsSelectRange,
     CustomizeOptionsMenuDetailedStatisticsBackToToday,
+    CustomizeOptionsMenuDetailedStatisticsReorderSections,
 
     StatisticsTagValuesChartValueMode,
     StatisticsTagValuesMultiplyDuration,

@@ -563,6 +563,8 @@ CSV ファイルには、カンマで区切られた次の列が含まれてい�
     <string name="statistics_detail_section_related_activities">関連アクティビティ</string>
     <string name="statistics_detail_section_goals">目標</string>
     <string name="statistics_detail_section_breakdown">内訳</string>
+    <string name="statistics_detail_reorder_sections">セクションの並べ替え</string>
+    <string name="statistics_detail_section_order_default">デフォルト</string>
 
     <string name="statistics_detail_chart_hourly">毎時</string>
     <string name="statistics_detail_chart_daily">日次</string>

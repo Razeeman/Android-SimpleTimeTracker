@@ -563,6 +563,8 @@ csv 파일은 다음과 같은 열(column)들을 가져야합니다:<br/>
     <string name="statistics_detail_section_related_activities">관련 활동</string>
     <string name="statistics_detail_section_goals">목표</string>
     <string name="statistics_detail_section_breakdown">분포</string>
+    <string name="statistics_detail_reorder_sections">섹션 순서 변경</string>
+    <string name="statistics_detail_section_order_default">기본</string>
 
     <string name="statistics_detail_chart_hourly">시간별</string>
     <string name="statistics_detail_chart_daily">일별</string>

@@ -59,11 +59,9 @@ fun RecyclerView.onItemMoved(
     getSelectablePositions: ((RecyclerView.ViewHolder?) -> Pair<Int, Int>)? = null,
     onSelected: (RecyclerView.ViewHolder?) -> Unit = {},
     onClear: (RecyclerView.ViewHolder) -> Unit = {},
+    dragDirections: Int = ItemTouchHelper.DOWN or ItemTouchHelper.UP or ItemTouchHelper.START or ItemTouchHelper.END,
     onMoved: (items: List<ViewHolderType>, from: Int, to: Int) -> Unit = { _, _, _ -> },
 ) {
-    val dragDirections = ItemTouchHelper.DOWN or ItemTouchHelper.UP or
-        ItemTouchHelper.START or ItemTouchHelper.END
-
     fun getNewItems(
         adapter: BaseRecyclerAdapter,
         fromPosition: Int,
@@ -107,6 +105,8 @@ fun RecyclerView.onItemMoved(
             }
 
             (adapter as? BaseRecyclerAdapter)?.let { adapter ->
+                val positions = adapter.currentList.indices
+                if (fromPosition !in positions || toPosition !in positions) return false
                 val newItems = getNewItems(adapter, fromPosition, toPosition)
                 adapter.submitList(newItems)
                 onMoved(newItems, fromPosition, toPosition)

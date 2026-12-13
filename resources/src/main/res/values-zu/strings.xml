@@ -563,6 +563,8 @@ Isibonelo:<br/>
     <string name="statistics_detail_section_related_activities">Imisebenzi ehlobene</string>
     <string name="statistics_detail_section_goals">Imigomo</string>
     <string name="statistics_detail_section_breakdown">Ukwabiwa</string>
+    <string name="statistics_detail_reorder_sections">Hlela kabusha izigaba</string>
+    <string name="statistics_detail_section_order_default">Okuzenzakalelayo</string>
 
     <string name="statistics_detail_chart_hourly">ngehora</string>
     <string name="statistics_detail_chart_daily">ngensuku</string>

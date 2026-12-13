@@ -2,6 +2,7 @@ package com.example.util.simpletimetracker.feature_statistics_detail.mapper
 
 import android.annotation.SuppressLint
 import android.graphics.Color
+import androidx.annotation.StringRes
 import com.example.util.simpletimetracker.core.extension.removeTrailingZeroes
 import com.example.util.simpletimetracker.core.mapper.CategoryViewDataMapper
 import com.example.util.simpletimetracker.core.mapper.ColorMapper
@@ -23,6 +24,7 @@ import com.example.util.simpletimetracker.domain.recordTag.model.RecordTag
 import com.example.util.simpletimetracker.domain.recordType.model.RecordType
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
+import com.example.util.simpletimetracker.domain.statistics.model.StatisticsDetailSection
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.ButtonsRowItemViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.R
@@ -1012,6 +1014,20 @@ class StatisticsDetailViewDataMapper @Inject constructor(
                 name = mapToLengthName(it),
                 isSelected = it == appliedChartLength,
             )
+        }
+    }
+
+    @StringRes
+    fun mapSectionTitleRes(section: StatisticsDetailSection): Int {
+        return when (section) {
+            is StatisticsDetailSection.Overview -> R.string.statistics_detail_section_overview
+            is StatisticsDetailSection.Records -> R.string.statistics_detail_section_records
+            is StatisticsDetailSection.Consistency -> R.string.statistics_detail_section_consistency
+            is StatisticsDetailSection.TimePatterns -> R.string.statistics_detail_section_time_patterns
+            is StatisticsDetailSection.RelatedActivities -> R.string.statistics_detail_section_related_activities
+            is StatisticsDetailSection.Goals -> R.string.statistics_detail_section_goals
+            is StatisticsDetailSection.TagValues -> R.string.statistics_detail_tag_values_hint
+            is StatisticsDetailSection.Breakdown -> R.string.statistics_detail_section_breakdown
         }
     }
 
