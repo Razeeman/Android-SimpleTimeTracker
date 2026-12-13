@@ -8,6 +8,7 @@ import com.example.util.simpletimetracker.core.base.ViewModelDelegate
 import com.example.util.simpletimetracker.core.extension.lazySuspend
 import com.example.util.simpletimetracker.core.extension.set
 import com.example.util.simpletimetracker.core.extension.toParams
+import com.example.util.simpletimetracker.core.repo.ResourceRepo
 import com.example.util.simpletimetracker.core.viewData.RangeSelectionOptionsListItem
 import com.example.util.simpletimetracker.domain.base.Coordinates
 import com.example.util.simpletimetracker.domain.record.model.Range
@@ -22,6 +23,7 @@ import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.view.B
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.StatisticsViewData
 import com.example.util.simpletimetracker.feature_date_selection.api.DateSelectorMapper
 import com.example.util.simpletimetracker.feature_date_selection.api.DateSelectorViewModelDelegate
+import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailPreviewsViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesCalendarClick
@@ -64,6 +66,7 @@ import javax.inject.Inject
 class StatisticsDetailViewModel @Inject constructor(
     val dateSelectorViewModelDelegate: DateSelectorViewModelDelegate,
     private val router: Router,
+    private val resourceRepo: ResourceRepo,
     private val statisticsDetailContentInteractor: StatisticsDetailContentInteractor,
     private val previewDelegate: StatisticsDetailPreviewViewModelDelegate,
     statsDelegate: StatisticsDetailStatsViewModelDelegate,
@@ -183,9 +186,22 @@ class StatisticsDetailViewModel @Inject constructor(
                 onRecordsClick(overlapRange = type.range)
             }
             is StatisticsDetailClickablePopup -> {
+                val action = type.dayTimestamp?.let { timestamp ->
+                    val text = resourceRepo.getString(R.string.statistics_detail_section_records)
+                    PopupParams.Action(
+                        text = text,
+                        onClick = {
+                            viewModelScope.launch {
+                                val overlapRange = rangeDelegate.getDayRange(timestamp)
+                                onRecordsClick(overlapRange)
+                            }
+                        },
+                    )
+                }
                 PopupParams(
                     message = type.message,
                     anchorCoordinates = coordinates,
+                    action = action,
                 ).let(router::show)
             }
         }

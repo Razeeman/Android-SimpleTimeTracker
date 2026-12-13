@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import android.widget.PopupWindow
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.view.isVisible
 import com.example.util.simpletimetracker.core.databinding.ViewPopupLayoutBinding
 import com.example.util.simpletimetracker.feature_views.extension.setMargins
 import com.example.util.simpletimetracker.feature_views.extension.setOnClick
@@ -122,15 +123,30 @@ class NotificationResolverImpl @Inject constructor(
             ViewGroup.LayoutParams.WRAP_CONTENT,
         )
         popupView.apply {
-            isFocusable = false
+            // Action buttons need window focus for keyboard navigation and Back dismissal.
+            isFocusable = data.action != null
             isTouchable = true
             isOutsideTouchable = true
+        }
+        data.action?.let { action ->
+            view.btnPopupAction.apply {
+                text = action.text
+                isVisible = true
+                setOnClick {
+                    popupView.dismiss()
+                    action.onClick()
+                }
+            }
         }
         view.root.setOnTouchListener { _, _ ->
             popupView.dismiss()
             true
         }
 
+        // TODO Use the popup's displayed width when aligning it to the tapped card.
+        // 1. Give an activity a name long enough to wrap in the popup and log a record for it.
+        // 2. Open that activity's Statistics Detail on a phone and tap Longest.
+        // The popup wraps and sits farther left than needed to fit on screen.
         view.root.measure(
             MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED),
             MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED),

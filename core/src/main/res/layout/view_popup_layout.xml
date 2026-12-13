@@ -8,13 +8,36 @@
     app:cardCornerRadius="@dimen/widget_universal_corner_radius"
     app:cardElevation="0dp">
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvPopupText"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="16dp"
-        android:textColor="?appLightTextColor"
-        tools:text="I'm a popup!" />
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvPopupText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="16dp"
+            android:textColor="?appLightTextColor"
+            tools:text="I'm a popup!" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPopupAction"
+            style="@style/AppButtonActive"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="4dp"
+            android:minHeight="48dp"
+            tools:text="Popup action"
+            android:textAllCaps="false"
+            android:textColor="?appLightTextColor"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+    </LinearLayout>
 
 </androidx.cardview.widget.CardView>

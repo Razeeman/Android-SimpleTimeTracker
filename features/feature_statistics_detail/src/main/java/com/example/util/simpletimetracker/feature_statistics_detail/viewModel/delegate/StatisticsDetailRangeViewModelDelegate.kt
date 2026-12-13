@@ -111,6 +111,16 @@ class StatisticsDetailRangeViewModelDelegate @Inject constructor(
         return rangePosition
     }
 
+    suspend fun getDayRange(timestamp: Long): Range {
+        return timeMapper.getRangeStartAndEnd(
+            rangeLength = RangeLength.Day,
+            shift = 0,
+            firstDayOfWeek = prefsInteractor.getFirstDayOfWeek(),
+            startOfDayShift = prefsInteractor.getStartOfDayShift(),
+            referenceTimestamp = timestamp,
+        )
+    }
+
     private fun onSelectCustomRangeClick() = delegateScope.launch {
         val currentCustomRange = (rangeLength as? RangeLength.Custom)?.range
 

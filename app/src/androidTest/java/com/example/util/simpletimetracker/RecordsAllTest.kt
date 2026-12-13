@@ -2,8 +2,10 @@ package com.example.util.simpletimetracker
 
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
+import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.swipeDown
 import androidx.test.espresso.assertion.PositionAssertions.isCompletelyAbove
+import androidx.test.espresso.matcher.RootMatchers.isPlatformPopup
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.ViewMatchers.hasSibling
 import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
@@ -18,16 +20,21 @@ import com.example.util.simpletimetracker.utils.NavUtils
 import com.example.util.simpletimetracker.utils.checkViewDoesNotExist
 import com.example.util.simpletimetracker.utils.checkViewIsDisplayed
 import com.example.util.simpletimetracker.utils.clickOnCurrentDate
+import com.example.util.simpletimetracker.utils.clickOnCurrentSelectedDate
 import com.example.util.simpletimetracker.utils.clickOnPrevDate
 import com.example.util.simpletimetracker.utils.clickOnView
 import com.example.util.simpletimetracker.utils.clickOnViewWithId
 import com.example.util.simpletimetracker.utils.clickOnViewWithText
+import com.example.util.simpletimetracker.utils.recyclerItemCount
 import com.example.util.simpletimetracker.utils.tryAction
 import com.example.util.simpletimetracker.utils.withPluralText
+import com.example.util.simpletimetracker.utils.withTag
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.hamcrest.CoreMatchers.allOf
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.Calendar
+import java.util.concurrent.TimeUnit
 import com.example.util.simpletimetracker.core.R as coreR
 import com.example.util.simpletimetracker.feature_base_adapter.R as baseR
 import com.example.util.simpletimetracker.feature_change_record.R as changeRecordR
@@ -113,6 +120,70 @@ class RecordsAllTest : BaseUiTest() {
 
         // Check new order
         tryAction { onView(secondRecord).check(isCompletelyAbove(firstRecord)) }
+    }
+
+    @Test
+    fun recordsAllDayFromStatisticsPopups() {
+        val activity = "Activity"
+        val otherActivity = "Other activity"
+
+        fun addRecord(
+            comment: String,
+            day: Int,
+            startMinutes: Long,
+            endMinutes: Long,
+            typeName: String = activity,
+        ) {
+            val dayStart = Calendar.getInstance().apply {
+                clear()
+                set(2021, Calendar.JULY, day)
+            }.timeInMillis
+            testUtils.addRecord(
+                typeName = typeName,
+                timeStarted = dayStart + TimeUnit.MINUTES.toMillis(startMinutes),
+                timeEnded = dayStart + TimeUnit.MINUTES.toMillis(endMinutes),
+                comment = comment,
+            )
+        }
+
+        testUtils.addActivity(activity)
+        testUtils.addActivity(otherActivity)
+        addRecord("Previous day", day = 13, startMinutes = 600, endMinutes = 660)
+        addRecord("First record", day = 14, startMinutes = -420, endMinutes = 60)
+        addRecord("Longest in range", day = 15, startMinutes = 120, endMinutes = 420)
+        addRecord("Shortest record", day = 16, startMinutes = 480, endMinutes = 510)
+        addRecord("Latest end", day = 17, startMinutes = 1320, endMinutes = 1440)
+        addRecord("Latest start", day = 17, startMinutes = 1350, endMinutes = 1395)
+        addRecord("Different activity", day = 17, startMinutes = 480, endMinutes = 540, typeName = otherActivity)
+        addRecord("Next day", day = 18, startMinutes = 60, endMinutes = 120)
+
+        NavUtils.openStatisticsScreen()
+        clickOnCurrentDate()
+        clickOnViewWithText(coreR.string.range_overall)
+        tryAction { clickOnView(allOf(withText(activity), isCompletelyDisplayed())) }
+        clickOnCurrentSelectedDate()
+        clickOnViewWithText(coreR.string.range_custom)
+        NavUtils.setCustomRange(2021, Calendar.JULY, 14, 2021, Calendar.JULY, 17)
+
+        fun checkPopupDay(block: StatisticsDetailBlock, label: Int, vararg comments: String) {
+            scrollStatDetailRecyclerToTag(block)
+            clickOnStatDetailRecycler(allOf(isDescendantOfA(withTag(block)), withText(label)))
+            onView(allOf(withId(coreR.id.btnPopupAction), withText(coreR.string.statistics_detail_section_records)))
+                .inRoot(isPlatformPopup())
+                .perform(click())
+            tryAction {
+                comments.forEach { comment ->
+                    checkViewIsDisplayed(allOf(withId(baseR.id.viewRecordItem), hasDescendant(withText(comment))))
+                }
+                onView(withId(recordsAllR.id.rvRecordsAllList)).check(recyclerItemCount(comments.size + 1))
+            }
+            pressBack()
+        }
+
+        checkPopupDay(StatisticsDetailBlock.Average, coreR.string.statistics_detail_shortest_record, "Shortest record")
+        checkPopupDay(StatisticsDetailBlock.Average, coreR.string.statistics_detail_longest_record, "Longest in range")
+        checkPopupDay(StatisticsDetailBlock.Dates, coreR.string.statistics_detail_first_record, "First record")
+        checkPopupDay(StatisticsDetailBlock.Dates, coreR.string.statistics_detail_last_record, "Latest end", "Latest start")
     }
 
     @Test

@@ -872,9 +872,8 @@ class StatisticsDetailTest : BaseUiTest() {
             value = timeMapper.formatDateTimeYear(lastEnd, useMilitaryTime = false),
             clickable = true,
         )
-        val spanValue = "25$hourString 0$minuteString 42$secondString"
         val spanLabel = getString(coreR.string.statistics_detail_record_span)
-        val spanDays = "1$dayString 1$hourString 0$minuteString 42$secondString"
+        val spanValue = "1$dayString 1$hourString 0$minuteString 42$secondString"
 
         fun checkPopup(cardLabel: Int, timestamp: Long, activity: String) {
             val label = getString(coreR.string.statistics_detail_time_since)
@@ -883,9 +882,8 @@ class StatisticsDetailTest : BaseUiTest() {
                 val latest = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis() - timestamp)
                 assertTrue(message, (earliest..latest).any { seconds ->
                     val interval = TimeUnit.SECONDS.toMillis(seconds)
-                    val hours = timeMapper.formatInterval(interval, true, DurationFormat.HOURS)
                     val days = timeMapper.formatInterval(interval, true, DurationFormat.DAYS)
-                    message == "$activity\n\n$label\n$hours\n($days)\n\n$spanLabel\n$spanValue\n($spanDays)"
+                    message == "$activity\n\n$label - $days\n$spanLabel - $spanValue"
                 })
             }
         }

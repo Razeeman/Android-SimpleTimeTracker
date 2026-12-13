@@ -54,6 +54,7 @@ sealed interface RecordsFilter {
     sealed interface ManuallyFilteredItem {
         data class Tracked(val id: Long) : ManuallyFilteredItem
         data class Running(val id: Long) : ManuallyFilteredItem
+        // TODO Include the segment start so filters distinguish segments with the same record IDs.
         data class Multitask(val ids: List<Long>) : ManuallyFilteredItem
         data class Untracked(val range: Range) : ManuallyFilteredItem {
             private val id: Long = range.timeStarted

@@ -56,7 +56,7 @@ class RecordsAllViewDataInteractor @Inject constructor(
             val filters = filter.takeIf { it.any { item -> item !is RecordsFilter.Date } }.orEmpty()
             recordFilterInteractor.getByFilter(filters)
         } else {
-            // Use the chart's filter scope before narrowing to the exact bar.
+            // Use the Statistics Detail filter scope before narrowing to the overlap range.
             val filters = filter.filterNot { it is RecordsFilter.Date }
                 .ifEmpty { listOf(RecordsFilter.Date(RangeLength.All, 0)) }
             rangeMapper.getRecordsFromRange(

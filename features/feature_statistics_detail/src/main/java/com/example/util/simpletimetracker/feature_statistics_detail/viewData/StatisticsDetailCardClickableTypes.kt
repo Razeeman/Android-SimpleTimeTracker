@@ -10,4 +10,5 @@ data class StatisticsDetailClickablePeriod(
 
 data class StatisticsDetailClickablePopup(
     val message: String,
+    val dayTimestamp: Long? = null,
 ) : StatisticsDetailCardInternalViewData.ClickableType
