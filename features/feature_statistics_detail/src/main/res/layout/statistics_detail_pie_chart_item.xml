@@ -1,21 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.example.util.simpletimetracker.feature_views.pieChart.PieChartView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/statistics_detail_bar_chart_height"
-    android:layout_marginHorizontal="8dp"
-    android:layout_marginEnd="8dp"
-    app:dividerWidth="2dp"
-    app:drawIcons="true"
-    app:drawParticles="false"
-    app:iconMaxSize="24dp"
-    app:iconPadding="4dp"
-    app:innerRadiusRatio="0.625"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent"
-    app:layout_constraintWidth_percent="0.55"
-    app:selectedPieColor="?appContrastColor"
-    tools:segmentCount="5" />
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/statistics_detail_horizontal_inset"
+    android:layout_marginEnd="@dimen/statistics_detail_horizontal_inset">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintDimensionRatio="H,1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/statistics_detail_bar_chart_height">
+
+        <com.example.util.simpletimetracker.feature_views.pieChart.PieChartView
+            android:id="@+id/chartStatisticsDetailPie"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:dividerWidth="2dp"
+            app:drawIcons="true"
+            app:drawParticles="false"
+            app:iconMaxSize="24dp"
+            app:iconPadding="4dp"
+            app:innerRadiusRatio="0.625"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:selectedPieColor="?appContrastColor"
+            tools:segmentCount="5" />
+
+        <!-- Keep the text inside the donut opening. -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layoutPieSelection"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:visibility="invisible"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.40"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.5"
+            tools:visibility="visible">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvPieSelectionName"
+                style="@style/StatisticsPieSelectionText"
+                android:maxLines="2"
+                app:layout_constraintBottom_toTopOf="@id/tvPieSelectionPercent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_weight="5"
+                tools:text="Reading Long Name" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvPieSelectionPercent"
+                style="@style/StatisticsPieSelectionText"
+                android:textStyle="bold"
+                app:autoSizeMaxTextSize="24sp"
+                app:layout_constraintBottom_toTopOf="@id/tvPieSelectionDuration"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvPieSelectionName"
+                app:layout_constraintVertical_weight="4"
+                tools:text="42%" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvPieSelectionDuration"
+                style="@style/StatisticsPieSelectionText"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvPieSelectionPercent"
+                app:layout_constraintVertical_weight="3"
+                tools:text="2h 30m" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

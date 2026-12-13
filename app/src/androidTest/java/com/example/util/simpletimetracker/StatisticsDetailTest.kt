@@ -2,11 +2,17 @@ package com.example.util.simpletimetracker
 
 import android.text.Spanned
 import android.text.style.ImageSpan
+import android.view.InputDevice
+import android.view.MotionEvent
 import android.view.View
 import android.view.View.MeasureSpec
 import android.widget.TextView
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
+import androidx.test.espresso.action.GeneralClickAction
+import androidx.test.espresso.action.GeneralLocation
+import androidx.test.espresso.action.Press
+import androidx.test.espresso.action.Tap
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.matcher.RootMatchers.isPlatformPopup
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
@@ -1673,6 +1679,13 @@ class StatisticsDetailTest : BaseUiTest() {
         val category2 = "category2"
         val uncategorized = getString(coreR.string.uncategorized_time_name)
         val untagged = getString(coreR.string.change_record_untagged)
+        val hour = TimeUnit.HOURS.toMillis(1)
+        val today = Calendar.getInstance().apply {
+            setToStartOfDay()
+            add(Calendar.HOUR_OF_DAY, 12)
+        }
+        val todayStart = today.timeInMillis
+        val yesterdayStart = today.apply { add(Calendar.DATE, -1) }.timeInMillis
 
         // Add data
         testUtils.addCategory(category1, color = color1)
@@ -1683,12 +1696,9 @@ class StatisticsDetailTest : BaseUiTest() {
         testUtils.addActivity(name2, color = color3, categories = listOf(category2))
         testUtils.addActivity(name3, color = color3)
 
-        testUtils.addRecord(name1, tagNames = listOf(tag1))
-        testUtils.addRecord(name1, tagNames = listOf(tag1))
-        testUtils.addRecord(name1, tagNames = listOf(tag1))
-        testUtils.addRecord(name2, tagNames = listOf(tag2))
-        testUtils.addRecord(name2, tagNames = listOf(tag2))
-        testUtils.addRecord(name3)
+        testUtils.addRecord(name1, todayStart, todayStart + 3 * hour, tagNames = listOf(tag1))
+        testUtils.addRecord(name2, todayStart + 3 * hour, todayStart + 5 * hour, tagNames = listOf(tag2))
+        testUtils.addRecord(name3, yesterdayStart, yesterdayStart + hour)
 
         // Open stats
         NavUtils.openStatisticsScreen()
@@ -1703,16 +1713,34 @@ class StatisticsDetailTest : BaseUiTest() {
         checkTagItem(color3, name2, "2$hourString 0$minuteString", "33%")
         checkTagItem(color3, name3, "1$hourString 0$minuteString", "17%")
 
+        clickBreakdownRow(name1)
+        checkPieSelection(name1, "50%", "3$hourString 0$minuteString")
+        tapFirstPieSlice()
+        checkPieSelectionCleared()
+        tapFirstPieSlice()
+        checkPieSelection(name1, "50%", "3$hourString 0$minuteString")
+        checkTagItem(color3, name1, "3$hourString 0$minuteString", "50%")
+        checkViewIsDisplayed(
+            allOf(
+                withId(baseR.id.viewStatisticsSelectableItemCheck),
+                hasSibling(allOf(withId(baseR.id.viewStatisticsItem), hasDescendant(withText(name1)))),
+            ),
+        )
+
         // Category split
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionMode)
         clickOnView(withText(R.string.category_hint))
+        checkPieSelectionCleared()
         checkTagItem(color1, category1, "3$hourString 0$minuteString", "50%")
         checkTagItem(color1, category2, "2$hourString 0$minuteString", "33%")
         checkTagItem(viewsR.color.colorUntracked, uncategorized, "1$hourString 0$minuteString", "17%")
+        clickBreakdownRow(category1)
+        checkPieSelection(category1, "50%", "3$hourString 0$minuteString")
 
         // Tag split
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionMode)
         clickOnView(withText(R.string.record_tag_hint_short))
+        checkPieSelectionCleared()
         checkTagItem(color2, tag1, "3$hourString 0$minuteString", "50%")
         checkTagItem(color2, tag2, "2$hourString 0$minuteString", "33%")
         checkTagItem(viewsR.color.colorUntracked, untagged, "1$hourString 0$minuteString", "17%")
@@ -1724,10 +1752,53 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DataDistributionPieChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionGraph)
         clickOnView(withText(R.string.statistics_detail_data_split_bar_chart))
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionBarChart)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DataDistributionBarChart), isCompletelyDisplayed()),
+        )
+
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionGraph)
+        clickOnView(withText(R.string.statistics_detail_data_split_pie_chart))
+        clickOnCurrentDate()
+        clickOnViewWithText(coreR.string.range_day)
+        clickBreakdownRow(tag1)
+        checkPieSelection(tag1, "60%", "3$hourString 0$minuteString")
+        clickOnPrevDate()
+        checkTagItem(viewsR.color.colorUntracked, untagged, "1$hourString 0$minuteString", "100%")
+        checkPieSelectionCleared()
+    }
+
+    private fun clickBreakdownRow(name: String) = tryAction {
+        val row = allOf(withId(baseR.id.viewStatisticsItem), hasDescendant(withText(name)))
+        scrollStatDetailRecycler(hasDescendant(row))
+        clickOnStatDetailRecycler(row)
+    }
+
+    private fun checkPieSelection(name: String, percentage: String, duration: String) = tryAction {
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionPieChart)
+        checkViewIsDisplayed(allOf(withId(statisticsDetailR.id.tvPieSelectionName), withText(name)))
+        checkViewIsDisplayed(allOf(withId(statisticsDetailR.id.tvPieSelectionPercent), withText(percentage)))
+        checkViewIsDisplayed(allOf(withId(statisticsDetailR.id.tvPieSelectionDuration), withText(duration)))
+    }
+
+    private fun checkPieSelectionCleared() = tryAction {
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionPieChart)
+        checkViewIsNotDisplayed(withId(statisticsDetailR.id.layoutPieSelection))
+    }
+
+    private fun tapFirstPieSlice() {
+        onView(withId(statisticsDetailR.id.chartStatisticsDetailPie)).perform(
+            GeneralClickAction(
+                Tap.SINGLE,
+                { view ->
+                    GeneralLocation.CENTER_RIGHT.calculateCoordinates(view).apply { this[0] -= view.width * 0.07f }
+                },
+                Press.FINGER,
+                InputDevice.SOURCE_UNKNOWN,
+                MotionEvent.BUTTON_PRIMARY,
+            ),
         )
     }
 

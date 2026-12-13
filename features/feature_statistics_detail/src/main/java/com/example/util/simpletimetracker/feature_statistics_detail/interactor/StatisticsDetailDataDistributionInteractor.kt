@@ -240,11 +240,21 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
                     val selectedPiePosition = chartData
                         .indexOfFirst { it.id == selectedItemId }
                         .takeUnless { it == -1 }
+                    val selectedRow = selectedPiePosition?.let { position ->
+                        items.firstOrNull { it.data.id == chartData[position].id }?.data
+                    }
                     StatisticsDetailPieChartViewData(
                         block = StatisticsDetailBlock.DataDistributionPieChart,
                         data = chartData,
                         selectedPiePosition = selectedPiePosition,
                         animate = OneShotValue(animate),
+                        selection = selectedRow?.let { row ->
+                            StatisticsDetailPieChartViewData.Selection(
+                                name = row.name,
+                                percent = row.percent,
+                                duration = row.duration,
+                            )
+                        },
                     )
                 }
             }

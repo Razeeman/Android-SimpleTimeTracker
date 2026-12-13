@@ -16,4 +16,19 @@
         <item name="android:textColor">@color/textSecondary</item>
         <item name="android:textSize">14sp</item>
     </style>
+
+    <style name="StatisticsPieSelectionText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">?appTextPrimaryColor</item>
+        <item name="android:letterSpacing">-0.05</item>
+        <item name="autoSizeMaxTextSize">14sp</item>
+        <item name="autoSizeMinTextSize">11dp</item>
+        <item name="autoSizeStepGranularity">1px</item>
+        <item name="autoSizeTextType">uniform</item>
+    </style>
 </resources>
