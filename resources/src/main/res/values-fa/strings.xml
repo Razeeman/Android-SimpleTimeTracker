@@ -593,10 +593,9 @@
     <string name="statistics_detail_time_since">از زمان</string>
     <string name="statistics_detail_activity_calendar">تقویم فعالیت‌ها</string>
     <string name="statistics_detail_streaks_history">تاریخچهٔ دنباله‌ها</string>
-    <string name="statistics_detail_streaks">دنباله</string>
-    <string name="statistics_detail_streaks_longest">طولانی ترین</string>
-    <string name="statistics_detail_streaks_current">فعلی</string>
-    <string name="statistics_detail_streaks_completion">نظم در ثبت زمان</string>
+    <string name="statistics_detail_streaks_longest">طولانی‌ترین دنباله</string>
+    <string name="statistics_detail_streaks_current">دنبالهٔ فعلی</string>
+    <string name="statistics_detail_streaks_days_tracked">روزهای ثبت‌شده</string>
     <string name="statistics_detail_streaks_latest">آخرین</string>
     <string name="statistics_detail_streaks_any">هر مدت</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>

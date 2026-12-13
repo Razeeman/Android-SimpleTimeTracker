@@ -593,10 +593,9 @@ Exempel:<br/>
     <string name="statistics_detail_time_since">Tid sedan</string>
     <string name="statistics_detail_activity_calendar">Aktivitetskalender</string>
     <string name="statistics_detail_streaks_history">Seriehistorik</string>
-    <string name="statistics_detail_streaks">Serie</string>
-    <string name="statistics_detail_streaks_longest">Längsta</string>
-    <string name="statistics_detail_streaks_current">Nuvarande</string>
-    <string name="statistics_detail_streaks_completion">Regelbundenhet i tidsregistreringen</string>
+    <string name="statistics_detail_streaks_longest">Längsta serie</string>
+    <string name="statistics_detail_streaks_current">Nuvarande serie</string>
+    <string name="statistics_detail_streaks_days_tracked">Registrerade dagar</string>
     <string name="statistics_detail_streaks_latest">Senast</string>
     <string name="statistics_detail_streaks_any">Vilken varaktighet som helst</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>

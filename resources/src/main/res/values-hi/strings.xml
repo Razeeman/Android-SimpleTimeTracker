@@ -593,10 +593,9 @@ csv फ़ाइल में कॉमा से अलग किए गए य
     <string name="statistics_detail_time_since">बीता समय</string>
     <string name="statistics_detail_activity_calendar">गतिविधि कैलेंडर</string>
     <string name="statistics_detail_streaks_history">श्रृंखलाओं का इतिहास</string>
-    <string name="statistics_detail_streaks">श्रृंखला</string>
-    <string name="statistics_detail_streaks_longest">सबसे लंबे समय तक</string>
-    <string name="statistics_detail_streaks_current">मौजूदा</string>
-    <string name="statistics_detail_streaks_completion">ट्रैकिंग की नियमितता</string>
+    <string name="statistics_detail_streaks_longest">सबसे लंबी श्रृंखला</string>
+    <string name="statistics_detail_streaks_current">मौजूदा श्रृंखला</string>
+    <string name="statistics_detail_streaks_days_tracked">ट्रैक किए गए दिन</string>
     <string name="statistics_detail_streaks_latest">नवीनतम</string>
     <string name="statistics_detail_streaks_any">कोई भी अवधि</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>

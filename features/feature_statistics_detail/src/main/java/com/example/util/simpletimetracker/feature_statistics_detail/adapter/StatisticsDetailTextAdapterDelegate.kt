@@ -41,6 +41,7 @@ fun createStatisticsDetailHintAdapterDelegate(
         )
         tag = item.block
         text = item.text
+        setTextColor(context.getThemedAttr(R.attr.appTextPrimaryColor))
     }
 }
 

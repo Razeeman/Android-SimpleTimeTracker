@@ -593,10 +593,9 @@ Example:<br/>
     <string name="statistics_detail_time_since">Time since</string>
     <string name="statistics_detail_activity_calendar">Activity calendar</string>
     <string name="statistics_detail_streaks_history">Streak history</string>
-    <string name="statistics_detail_streaks">Streak</string>
-    <string name="statistics_detail_streaks_longest">Longest</string>
-    <string name="statistics_detail_streaks_current">Current</string>
-    <string name="statistics_detail_streaks_completion">Tracking consistency</string>
+    <string name="statistics_detail_streaks_longest">Longest streak</string>
+    <string name="statistics_detail_streaks_current">Current streak</string>
+    <string name="statistics_detail_streaks_days_tracked">Days tracked</string>
     <string name="statistics_detail_streaks_latest">Latest</string>
     <string name="statistics_detail_streaks_any">Any duration</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>

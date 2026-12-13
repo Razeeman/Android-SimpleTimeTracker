@@ -593,10 +593,9 @@
     <string name="statistics_detail_time_since">זמן שעבר</string>
     <string name="statistics_detail_activity_calendar">לוח פעילויות</string>
     <string name="statistics_detail_streaks_history">היסטוריית סדרות</string>
-    <string name="statistics_detail_streaks">סדרה</string>
-    <string name="statistics_detail_streaks_longest">הכי ארוכה</string>
-    <string name="statistics_detail_streaks_current">נוכחית</string>
-    <string name="statistics_detail_streaks_completion">עקביות במעקב</string>
+    <string name="statistics_detail_streaks_longest">הסדרה הארוכה ביותר</string>
+    <string name="statistics_detail_streaks_current">הסדרה הנוכחית</string>
+    <string name="statistics_detail_streaks_days_tracked">ימים שתועדו</string>
     <string name="statistics_detail_streaks_latest">אחרונה</string>
     <string name="statistics_detail_streaks_any">כל משך</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>

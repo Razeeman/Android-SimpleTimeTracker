@@ -593,10 +593,9 @@ CSV ファイルには、カンマで区切られた次の列が含まれてい�
     <string name="statistics_detail_time_since">経過時間</string>
     <string name="statistics_detail_activity_calendar">アクティビティカレンダー</string>
     <string name="statistics_detail_streaks_history">シリーズ履歴</string>
-    <string name="statistics_detail_streaks">連続記録</string>
-    <string name="statistics_detail_streaks_longest">最長</string>
-    <string name="statistics_detail_streaks_current">現時点</string>
-    <string name="statistics_detail_streaks_completion">記録の継続度</string>
+    <string name="statistics_detail_streaks_longest">最長連続記録</string>
+    <string name="statistics_detail_streaks_current">現在の連続記録</string>
+    <string name="statistics_detail_streaks_days_tracked">記録した日数</string>
     <string name="statistics_detail_streaks_latest">最新</string>
     <string name="statistics_detail_streaks_any">任意の期間</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>

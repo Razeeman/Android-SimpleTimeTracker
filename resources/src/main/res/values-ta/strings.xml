@@ -593,10 +593,9 @@
     <string name="statistics_detail_time_since">கடந்த நேரம்</string>
     <string name="statistics_detail_activity_calendar">செயல்பாட்டு நாட்காட்டி</string>
     <string name="statistics_detail_streaks_history">தொடர்களின் வரலாறு</string>
-    <string name="statistics_detail_streaks">தொடர்</string>
-    <string name="statistics_detail_streaks_longest">மிக நீளமானது</string>
-    <string name="statistics_detail_streaks_current">தற்போதையது</string>
-    <string name="statistics_detail_streaks_completion">சீரான கண்காணிப்பு</string>
+    <string name="statistics_detail_streaks_longest">மிக நீண்ட தொடர்</string>
+    <string name="statistics_detail_streaks_current">தற்போதைய தொடர்</string>
+    <string name="statistics_detail_streaks_days_tracked">பதிவுசெய்யப்பட்ட நாட்கள்</string>
     <string name="statistics_detail_streaks_latest">சமீபத்தியது</string>
     <string name="statistics_detail_streaks_any">எந்தக் கால அளவும்</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>

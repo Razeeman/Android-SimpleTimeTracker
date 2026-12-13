@@ -15,14 +15,23 @@
         android:tint="?appContrastColor" />
 
     <androidx.appcompat.widget.AppCompatTextView
+        style="@style/DialogTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginVertical="12dp"
         android:accessibilityHeading="true"
+        android:text="@string/statistics_detail_reorder_sections" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
         android:gravity="center"
-        android:text="@string/statistics_detail_reorder_sections"
-        android:textColor="?appTextPrimaryColor"
-        android:textSize="18sp" />
+        android:text="@string/card_order_hint"
+        android:textColor="?appTextHintColor" />
+
+    <com.example.util.simpletimetracker.feature_views.DividerFullView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvStatisticsDetailSectionOrder"
@@ -30,6 +39,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:clipToPadding="false"
+        android:paddingTop="8dp"
         android:paddingBottom="8dp"
         tools:listitem="@layout/item_statistics_detail_section_order" />
 

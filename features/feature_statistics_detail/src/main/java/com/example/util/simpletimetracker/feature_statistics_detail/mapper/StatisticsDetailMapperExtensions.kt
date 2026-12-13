@@ -3,7 +3,7 @@ package com.example.util.simpletimetracker.feature_statistics_detail.mapper
 import android.graphics.Color
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBarChartViewData
-import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCompletionViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailProgressBarViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesCalendarViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesChartViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailViewData
@@ -20,8 +20,15 @@ fun StatisticsDetailViewData.Key.mapToViewData(
 fun ViewHolderType.mapItem(): StatisticsDetailViewData.Item<*> =
     StatisticsDetailViewData.Item(item = this)
 
-fun List<ViewHolderType>.mapItems(): List<StatisticsDetailViewData.Item<*>> =
-    this.map { it.mapItem() }
+fun List<ViewHolderType>.mapItems(): List<StatisticsDetailViewData.Item<*>> = this.map {
+    when (it) {
+        is StatisticsDetailBarChartViewData -> it.mapItem(forComparison = false)
+        is StatisticsDetailSeriesChartViewData -> it.mapItem(forComparison = false)
+        is StatisticsDetailSeriesCalendarViewData -> it.mapItem(forComparison = false)
+        is StatisticsDetailProgressBarViewData -> it.mapItem()
+        else -> it.mapItem()
+    }
+}
 
 fun StatisticsDetailBarChartViewData.mapItem(
     forComparison: Boolean,
@@ -35,7 +42,7 @@ fun StatisticsDetailSeriesCalendarViewData.mapItem(
     forComparison: Boolean,
 ): StatisticsDetailViewData.Item<*> = this.mapItemInternal(forComparison) { copy(color = it) }
 
-fun StatisticsDetailCompletionViewData.mapItem(): StatisticsDetailViewData.Item<*> =
+fun StatisticsDetailProgressBarViewData.mapItem(): StatisticsDetailViewData.Item<*> =
     this.mapItemInternal(forComparison = false) { copy(color = it) }
 
 private fun <T : ViewHolderType> T.mapItemInternal(

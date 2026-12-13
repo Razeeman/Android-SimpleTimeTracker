@@ -593,10 +593,9 @@
     <string name="statistics_detail_time_since">منذ</string>
     <string name="statistics_detail_activity_calendar">تقويم النشاط</string>
     <string name="statistics_detail_streaks_history">سجل السلاسل</string>
-    <string name="statistics_detail_streaks">السلسلة</string>
-    <string name="statistics_detail_streaks_longest">أطول</string>
-    <string name="statistics_detail_streaks_current">حالي</string>
-    <string name="statistics_detail_streaks_completion">انتظام التتبع</string>
+    <string name="statistics_detail_streaks_longest">أطول سلسلة</string>
+    <string name="statistics_detail_streaks_current">السلسلة الحالية</string>
+    <string name="statistics_detail_streaks_days_tracked">الأيام المسجّلة</string>
     <string name="statistics_detail_streaks_latest">آخر</string>
     <string name="statistics_detail_streaks_any">أي مدة</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>

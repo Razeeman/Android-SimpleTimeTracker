@@ -27,6 +27,7 @@ import com.example.util.simpletimetracker.core.mapper.ColorMapper
 import com.example.util.simpletimetracker.domain.base.DurationFormat
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
+import com.example.util.simpletimetracker.feature_views.ColorUtils
 import com.example.util.simpletimetracker.utils.BaseUiTest
 import com.example.util.simpletimetracker.utils.NavUtils
 import com.example.util.simpletimetracker.utils.checkViewDoesNotExist
@@ -44,6 +45,7 @@ import com.example.util.simpletimetracker.utils.tryAction
 import com.example.util.simpletimetracker.utils.withCardColor
 import com.example.util.simpletimetracker.utils.withPluralText
 import com.example.util.simpletimetracker.utils.withTag
+import com.google.android.material.progressindicator.LinearProgressIndicator
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.runBlocking
 import org.hamcrest.CoreMatchers.allOf
@@ -1417,9 +1419,13 @@ class StatisticsDetailTest : BaseUiTest() {
     @Test
     fun streaks() {
         val name = "name"
+        val activityColor = coreR.color.palette_red
 
         // Add activity
-        testUtils.addActivity(name)
+        testUtils.addActivity(name, color = activityColor)
+        val expectedColor = getColor(activityColor).let { color ->
+            if (runBlocking { prefsInteractor.getDarkMode() }) ColorUtils.darkenColorByFactor(color) else color
+        }
 
         // Add records
         val difference = TimeUnit.HOURS.toMillis(1)
@@ -1451,18 +1457,7 @@ class StatisticsDetailTest : BaseUiTest() {
         clickOnCurrentDate()
         clickOnViewWithText(coreR.string.range_overall)
 
-        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SeriesHint)
-        checkViewIsDisplayed(
-            allOf(withTag(StatisticsDetailBlock.SeriesHint), withText(coreR.string.statistics_detail_streaks)),
-        )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Series)
-        checkViewDoesNotExist(
-            allOf(
-                withText(coreR.string.statistics_detail_streaks),
-                isDescendantOfA(withTag(StatisticsDetailBlock.Series)),
-                isCompletelyDisplayed(),
-            ),
-        )
         checkCard(coreR.string.statistics_detail_streaks_longest, "5")
         onView(
             allOf(
@@ -1477,6 +1472,22 @@ class StatisticsDetailTest : BaseUiTest() {
             val iconStart = text.getSpanStart(icon)
             assertEquals("3", text.subSequence(0, iconStart).trim().toString())
             assertEquals(text.length, text.getSpanEnd(icon))
+        }
+
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SeriesCompletion)
+        checkViewIsDisplayed(
+            allOf(
+                withTag(StatisticsDetailBlock.SeriesCompletion),
+                hasDescendant(withText(coreR.string.statistics_detail_streaks_days_tracked)),
+                hasDescendant(withText("8 / 9 · 88%")),
+            ),
+        )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SeriesCompletionProgress)
+        onView(withId(statisticsDetailR.id.progressStatisticsDetail)).check { view, exception ->
+            if (exception != null) throw exception
+            val progressBar = view as LinearProgressIndicator
+            assertEquals(889, progressBar.progress)
+            assertEquals(expectedColor, progressBar.indicatorColor.single())
         }
 
         // Streak type

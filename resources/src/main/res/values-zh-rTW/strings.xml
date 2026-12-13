@@ -593,10 +593,9 @@ csv 檔案必須包含以逗號分隔的這些欄位：<br/>
     <string name="statistics_detail_time_since">已過時間</string>
     <string name="statistics_detail_activity_calendar">活動日曆</string>
     <string name="statistics_detail_streaks_history">系列歷史紀錄</string>
-    <string name="statistics_detail_streaks">連續紀錄</string>
-    <string name="statistics_detail_streaks_longest">最久</string>
-    <string name="statistics_detail_streaks_current">現在</string>
-    <string name="statistics_detail_streaks_completion">記錄的規律性</string>
+    <string name="statistics_detail_streaks_longest">最長連續紀錄</string>
+    <string name="statistics_detail_streaks_current">目前連續紀錄</string>
+    <string name="statistics_detail_streaks_days_tracked">已記錄天數</string>
     <string name="statistics_detail_streaks_latest">最新</string>
     <string name="statistics_detail_streaks_any">任何持續時間</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
