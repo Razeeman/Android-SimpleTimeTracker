@@ -1,6 +1,7 @@
 package com.example.util.simpletimetracker.feature_statistics_detail.adapter
 
 import androidx.annotation.ColorInt
+import androidx.core.view.isVisible
 import androidx.core.view.marginTop
 import com.example.util.simpletimetracker.domain.extension.orFalse
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
@@ -15,12 +16,13 @@ fun createStatisticsDetailBarChartAdapterDelegate(
 ) = createRecyclerBindingAdapterDelegate<ViewData, Binding>(
     Binding::inflate,
 ) { binding, item, _ ->
+    item as ViewData
 
-    with(binding.root) {
-        item as ViewData
+    binding.root.tag = item.block
+    binding.root.setMargins(top = binding.root.marginTop)
+    binding.tvStatisticsDetailBarChartEmpty.isVisible = item.showEmptyState
 
-        tag = item.block
-        setMargins(top = marginTop)
+    with(binding.chartStatisticsDetailBar) {
         val viewData = item.data
         showSelectedBarOnStart(viewData.showSelectedBarOnStart)
         setBars(
@@ -43,6 +45,7 @@ data class StatisticsDetailBarChartViewData(
     val block: StatisticsDetailBlock,
     @ColorInt val singleColor: Int?,
     val marginTopDp: Int,
+    val showEmptyState: Boolean,
     val data: StatisticsDetailChartViewData,
 ) : ViewHolderType {
 

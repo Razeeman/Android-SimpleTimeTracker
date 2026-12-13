@@ -88,6 +88,7 @@ class StatisticsDetailTagValuesViewDataMapper @Inject constructor(
                 block = StatisticsDetailBlock.TagValuesChartData,
                 singleColor = null, // Replaced later.
                 marginTopDp = 0,
+                showEmptyState = false,
                 data = chartData,
             )
         }

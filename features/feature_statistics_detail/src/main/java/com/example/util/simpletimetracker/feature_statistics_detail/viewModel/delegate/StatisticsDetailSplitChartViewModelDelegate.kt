@@ -117,6 +117,7 @@ class StatisticsDetailSplitChartViewModelDelegate @Inject constructor(
                 },
                 singleColor = null, // Replaced later.
                 marginTopDp = 0,
+                showEmptyState = false,
                 data = viewData,
             ).mapItem(forComparison = isForComparison),
         )

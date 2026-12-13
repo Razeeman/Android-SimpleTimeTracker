@@ -320,7 +320,9 @@ class StatisticsDetailViewDataMapper @Inject constructor(
             showSelectedBarOnStart = true,
             useSingleColor = !chartIsSplitByActivity,
             drawRoundCaps = !chartIsSplitByActivity,
-        )?.let(::mapChartDataBlock)?.mapItem(forComparison = false)
+        )?.let {
+            mapChartDataBlock(data = it, showEmptyState = data.hasNoRecordedDuration())
+        }?.mapItem(forComparison = false)
         val compareChartData = if (showComparison && chartData != null) {
             mapChartData(
                 data = compareData,
@@ -340,6 +342,7 @@ class StatisticsDetailViewDataMapper @Inject constructor(
                 singleColor = null, // Replaced later.
                 marginTopDp = 16,
                 data = it,
+                showEmptyState = compareData.hasNoRecordedDuration(),
             )
         }?.mapItem(forComparison = true)
         val rangeAverages = mapRangeAverages(
@@ -433,7 +436,7 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         ).takeIf {
             ranges.size > 1
         }?.let {
-            mapChartDataBlock(it)
+            mapChartDataBlock(data = it, showEmptyState = false)
         }
         val chartGroupingViewData = if (availableChartGroupings.size > 1) {
             mapChartGroupingBlock(emptyList())
@@ -1052,11 +1055,19 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         )
     }
 
-    private fun mapChartDataBlock(data: StatisticsDetailChartViewData): StatisticsDetailBarChartViewData {
+    private fun List<ChartBarDataDuration>.hasNoRecordedDuration(): Boolean {
+        return none { bar -> bar.durations.any { (duration, _) -> duration > 0L } }
+    }
+
+    private fun mapChartDataBlock(
+        data: StatisticsDetailChartViewData,
+        showEmptyState: Boolean,
+    ): StatisticsDetailBarChartViewData {
         return StatisticsDetailBarChartViewData(
             block = StatisticsDetailBlock.ChartData,
             singleColor = null,
             marginTopDp = 16, // Replaced later.
+            showEmptyState = showEmptyState,
             data = data,
         )
     }

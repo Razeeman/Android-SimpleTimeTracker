@@ -179,6 +179,7 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
                 block = StatisticsDetailBlock.GoalChartData,
                 singleColor = null, // Replaced later.
                 marginTopDp = 0,
+                showEmptyState = false,
                 data = chartData,
             )
         }

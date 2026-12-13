@@ -258,6 +258,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
                         block = StatisticsDetailBlock.DataDistributionBarChart,
                         singleColor = null, // Replaced later.
                         marginTopDp = 0,
+                        showEmptyState = false,
                         data = chartData,
                     )
                 }

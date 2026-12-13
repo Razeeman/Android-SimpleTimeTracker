@@ -1,20 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.example.util.simpletimetracker.feature_views.barChart.BarChartView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="@dimen/statistics_detail_bar_chart_height"
-    android:layout_marginHorizontal="8dp"
-    app:barCornerRadius="8dp"
-    app:dividerMaxWidth="2dp"
-    app:layout_constraintTop_toTopOf="parent"
-    app:legendLineColor="?appLegendColor"
-    app:legendTextColor="@color/textSecondary"
-    app:legendTextSize="14sp"
-    app:selectedBarBackgroundColor="?appInactiveColor"
-    app:selectedBarTextColor="?appLightTextColor"
-    app:selectedBarColor="?appContrastColor"
-    app:showSelectedBarOnStart="false"
-    tools:barCount="14"
-    tools:goalValue="12"
-    tools:legendTextSuffix="h" />
+    android:layout_marginHorizontal="8dp">
+
+    <com.example.util.simpletimetracker.feature_views.barChart.BarChartView
+        android:id="@+id/chartStatisticsDetailBar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:barCornerRadius="8dp"
+        app:dividerMaxWidth="2dp"
+        app:legendLineColor="?appLegendColor"
+        app:legendTextColor="@color/textSecondary"
+        app:legendTextSize="14sp"
+        app:selectedBarBackgroundColor="?appInactiveColor"
+        app:selectedBarColor="?appContrastColor"
+        app:selectedBarTextColor="?appLightTextColor"
+        app:showSelectedBarOnStart="false"
+        tools:barCount="14"
+        tools:goalValue="12"
+        tools:legendTextSuffix="h" />
+
+    <TextView
+        android:id="@+id/tvStatisticsDetailBarChartEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="@string/no_data"
+        android:textColor="@color/textSecondary"
+        android:textSize="14sp"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+</FrameLayout>

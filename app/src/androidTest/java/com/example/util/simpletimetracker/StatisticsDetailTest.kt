@@ -25,9 +25,11 @@ import com.example.util.simpletimetracker.utils.BaseUiTest
 import com.example.util.simpletimetracker.utils.NavUtils
 import com.example.util.simpletimetracker.utils.checkViewDoesNotExist
 import com.example.util.simpletimetracker.utils.checkViewIsDisplayed
+import com.example.util.simpletimetracker.utils.checkViewIsNotDisplayed
 import com.example.util.simpletimetracker.utils.clickOnCurrentDate
 import com.example.util.simpletimetracker.utils.clickOnCurrentSelectedDate
 import com.example.util.simpletimetracker.utils.clickOnNextDate
+import com.example.util.simpletimetracker.utils.clickOnPrevDate
 import com.example.util.simpletimetracker.utils.clickOnView
 import com.example.util.simpletimetracker.utils.clickOnViewWithText
 import com.example.util.simpletimetracker.utils.dateSelectorMatcher
@@ -635,9 +637,7 @@ class StatisticsDetailTest : BaseUiTest() {
         )
 
         // Bar chart
-        checkViewDoesNotExist(
-            allOf(withTag(StatisticsDetailBlock.ChartData), isCompletelyDisplayed()),
-        )
+        checkViewDoesNotExist(withTag(StatisticsDetailBlock.ChartData))
         checkViewDoesNotExist(
             allOf(withTag(StatisticsDetailBlock.ChartGrouping), isCompletelyDisplayed()),
         )
@@ -889,12 +889,17 @@ class StatisticsDetailTest : BaseUiTest() {
     @Test
     fun statisticsDetailWeek() {
         val name = "TypeName"
+        val comparison = "Comparison activity"
         val tag = "TagName"
         val color = firstColor
         val icon = firstIcon
 
         // Add activity
         testUtils.addActivity(name = name, color = color, icon = icon)
+        testUtils.addActivity(
+            name = comparison,
+            goals = listOf(GoalsTestUtils.getDailyDurationGoal(TimeUnit.HOURS.toSeconds(2))),
+        )
         testUtils.addRecordTag(tag, name)
 
         // Add records
@@ -936,10 +941,7 @@ class StatisticsDetailTest : BaseUiTest() {
         )
 
         // Bar chart
-        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.ChartData)
-        checkViewIsDisplayed(
-            allOf(withTag(StatisticsDetailBlock.ChartData), isCompletelyDisplayed()),
-        )
+        checkOverviewChart(StatisticsDetailBlock.ChartData, isEmpty = false)
         checkViewDoesNotExist(
             allOf(withTag(StatisticsDetailBlock.ChartGrouping), isCompletelyDisplayed()),
         )
@@ -991,7 +993,18 @@ class StatisticsDetailTest : BaseUiTest() {
 
         // Next week
         clickOnNextDate()
+        checkOverviewChart(StatisticsDetailBlock.ChartData, isEmpty = true)
         checkEmptyStatistics()
+        clickOnPrevDate()
+        checkOverviewChart(StatisticsDetailBlock.ChartData, isEmpty = false)
+
+        NavUtils.openOptionsList()
+        clickOnViewWithText(coreR.string.types_compare_hint)
+        clickOnView(allOf(isDescendantOfA(withId(baseR.id.viewRecordTypeItem)), withText(comparison)))
+        pressBack()
+
+        checkOverviewChart(StatisticsDetailBlock.ChartData, isEmpty = false)
+        checkOverviewChart(StatisticsDetailBlock.ChartDataComparison, isEmpty = true)
     }
 
     @Test
@@ -1728,6 +1741,24 @@ class StatisticsDetailTest : BaseUiTest() {
                 isCompletelyDisplayed(),
             ),
         )
+    }
+
+    private fun checkOverviewChart(block: StatisticsDetailBlock, isEmpty: Boolean) = tryAction {
+        scrollStatDetailRecyclerToTag(block)
+        val inChart = isDescendantOfA(allOf(withTag(block), isCompletelyDisplayed()))
+        val chart = allOf(inChart, withId(statisticsDetailR.id.chartStatisticsDetailBar))
+        val emptyLabel = allOf(
+            inChart,
+            withId(statisticsDetailR.id.tvStatisticsDetailBarChartEmpty),
+            withText(coreR.string.no_data),
+        )
+        if (isEmpty) {
+            checkViewIsDisplayed(emptyLabel)
+            checkViewIsNotDisplayed(chart)
+        } else {
+            checkViewIsDisplayed(chart)
+            checkViewIsNotDisplayed(emptyLabel)
+        }
     }
 
     private fun clickOnChartGrouping(withTextId: Int) {
