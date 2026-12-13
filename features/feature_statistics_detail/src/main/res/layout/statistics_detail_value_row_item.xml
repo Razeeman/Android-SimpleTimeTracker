@@ -63,6 +63,20 @@
         app:constraint_referenced_ids="tvValueRowLabel,tvValueRowValue,tvValueRowChange" />
 
     <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvValueRowComparisonLabel"
+        style="@style/StatisticsSecondaryText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toStartOf="@id/tvValueRowComparisonBelow"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/valueRowPrimaryBottom"
+        tools:text="(Dec 10 2026)"
+        tools:visibility="visible" />
+
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvValueRowComparisonBelow"
         style="@style/StatisticsSecondaryText"
         android:layout_width="wrap_content"

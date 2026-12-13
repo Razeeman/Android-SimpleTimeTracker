@@ -738,15 +738,19 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         if (primaryBars.isEmpty() && comparisonBars.isEmpty()) return emptyList()
 
         val emptyValue = resourceRepo.getString(R.string.statistics_detail_empty)
-        fun formatBar(bar: Bar?): String {
+
+        fun formatDuration(bar: Bar?): String {
             if (bar == null) return emptyValue
-            val duration = timeMapper.formatInterval(
+            return timeMapper.formatInterval(
                 interval = bar.duration,
                 forceSeconds = showSeconds,
                 durationFormat = durationFormat,
             )
+        }
+
+        fun formatPeriod(bar: Bar): String {
             val (start, end) = bar.range.calendarRange
-            val period = when (chartGrouping) {
+            return when (chartGrouping) {
                 ChartGrouping.DAILY -> {
                     timeMapper.formatDateYear(start)
                 }
@@ -760,7 +764,6 @@ class StatisticsDetailViewDataMapper @Inject constructor(
                     timeMapper.formatYear(start)
                 }
             }
-            return "$duration · $period"
         }
 
         fun mapRow(
@@ -769,11 +772,13 @@ class StatisticsDetailViewDataMapper @Inject constructor(
             primary: Bar?,
             comparison: Bar?,
         ): StatisticsDetailValueRowViewData {
+            val label = resourceRepo.getString(labelRes)
             return StatisticsDetailValueRowViewData(
                 block = block,
-                label = resourceRepo.getString(labelRes),
-                value = formatBar(primary),
-                comparison = if (showComparison) "(${formatBar(comparison)})" else "",
+                label = primary?.let { "$label · ${formatPeriod(it)}" } ?: label,
+                value = formatDuration(primary),
+                comparisonLabel = comparison?.let { "(${formatPeriod(it)})" },
+                comparison = if (showComparison) "(${formatDuration(comparison)})" else "",
                 clickable = primary?.let {
                     StatisticsDetailClickablePeriod(
                         range = Range(it.range.rangeStart, it.range.rangeEnd),

@@ -21,6 +21,7 @@ fun createStatisticsDetailValueRowAdapterDelegate(
         root.tag = item.block
         tvValueRowLabel.text = item.label
         tvValueRowValue.text = item.value
+        tvValueRowComparisonLabel.setTextOptional(item.comparisonLabel)
         tvValueRowComparisonBelow.setTextOptional(item.comparison)
         val change = item.valueChange as? ValueChange.Present
         tvValueRowChange.setTextOptional(change?.text)
@@ -40,6 +41,7 @@ data class StatisticsDetailValueRowViewData(
     val label: String,
     val value: String,
     val valueChange: ValueChange = ValueChange.None,
+    val comparisonLabel: String? = null,
     val comparison: String = "",
     val clickable: ClickableType? = null,
 ) : ViewHolderType {
