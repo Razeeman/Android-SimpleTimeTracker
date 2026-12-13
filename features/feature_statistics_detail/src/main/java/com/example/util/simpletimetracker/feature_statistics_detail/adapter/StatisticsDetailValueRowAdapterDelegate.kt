@@ -5,14 +5,14 @@ import com.example.util.simpletimetracker.core.extension.getCoordinates
 import com.example.util.simpletimetracker.domain.base.Coordinates
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.createRecyclerBindingAdapterDelegate
-import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailClickablePopup
+import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailCardInternalViewData.ClickableType
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailCardInternalViewData.ValueChange
 import com.example.util.simpletimetracker.feature_views.extension.setTextOptional
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailValueRowViewData as ViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.databinding.StatisticsDetailValueRowItemBinding as Binding
 
 fun createStatisticsDetailValueRowAdapterDelegate(
-    onClick: (StatisticsDetailClickablePopup, Coordinates) -> Unit,
+    onClick: (ClickableType, Coordinates) -> Unit,
 ) = createRecyclerBindingAdapterDelegate<ViewData, Binding>(
     Binding::inflate,
 ) { binding, item, _ ->
@@ -26,10 +26,11 @@ fun createStatisticsDetailValueRowAdapterDelegate(
         tvValueRowChange.setTextOptional(change?.text)
         change?.let { tvValueRowChange.setTextColor(it.color) }
 
-        root.setOnClickListener(item.popup?.let { popup ->
-            OnClickListener { onClick(popup, root.getCoordinates()) }
-        })
-        root.isClickable = item.popup != null
+        val clickListener = item.clickable?.let { clickable ->
+            OnClickListener { onClick(clickable, root.getCoordinates()) }
+        }
+        root.setOnClickListener(clickListener)
+        root.isClickable = item.clickable != null
         root.isFocusable = root.isClickable
     }
 }
@@ -40,7 +41,7 @@ data class StatisticsDetailValueRowViewData(
     val value: String,
     val valueChange: ValueChange = ValueChange.None,
     val comparison: String = "",
-    val popup: StatisticsDetailClickablePopup? = null,
+    val clickable: ClickableType? = null,
 ) : ViewHolderType {
 
     override fun getUniqueId(): Long = block.ordinal.toLong()

@@ -168,6 +168,7 @@ class StatisticsDetailChartInteractor @Inject constructor(
 
         return@withContext statisticsDetailViewDataMapper.mapToChartViewData(
             data = data,
+            ranges = ranges,
             prevData = prevData,
             splitByActivity = splitByActivity,
             canSplitByActivity = canSplitByActivity,
@@ -498,6 +499,7 @@ class StatisticsDetailChartInteractor @Inject constructor(
                 legend = legend,
                 rangeStart = calendar.shiftTimeStamp(rangeStart, startOfDayShift),
                 rangeEnd = calendar.shiftTimeStamp(rangeEnd, startOfDayShift),
+                calendarRange = Range(rangeStart, rangeEnd),
             )
         }
     }
@@ -532,6 +534,7 @@ class StatisticsDetailChartInteractor @Inject constructor(
                 legend = legend,
                 rangeStart = calendar.shiftTimeStamp(rangeStart, startOfDayShift),
                 rangeEnd = calendar.shiftTimeStamp(rangeEnd, startOfDayShift),
+                calendarRange = Range(rangeStart, rangeEnd),
             )
         }
     }
@@ -561,6 +564,7 @@ class StatisticsDetailChartInteractor @Inject constructor(
                 legend = legend,
                 rangeStart = calendar.shiftTimeStamp(rangeStart, startOfDayShift),
                 rangeEnd = calendar.shiftTimeStamp(rangeEnd, startOfDayShift),
+                calendarRange = Range(rangeStart, rangeEnd),
             )
         }
     }
@@ -590,6 +594,7 @@ class StatisticsDetailChartInteractor @Inject constructor(
                 legend = legend,
                 rangeStart = calendar.shiftTimeStamp(rangeStart, startOfDayShift),
                 rangeEnd = calendar.shiftTimeStamp(rangeEnd, startOfDayShift),
+                calendarRange = Range(rangeStart, rangeEnd),
             )
         }
     }

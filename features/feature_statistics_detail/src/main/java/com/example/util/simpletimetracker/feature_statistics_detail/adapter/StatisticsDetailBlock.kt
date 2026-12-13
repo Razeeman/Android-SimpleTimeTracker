@@ -13,6 +13,8 @@ enum class StatisticsDetailBlock : ButtonsRowItemViewData.ButtonsRowId {
     ChartSplitByActivitySort,
     RangeAverages,
     RangeAveragesNonEmpty,
+    RangeMinimum,
+    RangeMaximum,
     Total,
     Average,
     Dates,

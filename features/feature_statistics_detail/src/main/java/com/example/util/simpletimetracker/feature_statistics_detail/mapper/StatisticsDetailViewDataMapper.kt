@@ -42,6 +42,7 @@ import com.example.util.simpletimetracker.feature_statistics_detail.viewData.Sta
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailChartCompositeViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailChartLengthViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailChartViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailClickablePeriod
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailGroupingViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailPreviewViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailSplitGroupingViewData
@@ -287,6 +288,7 @@ class StatisticsDetailViewDataMapper @Inject constructor(
 
     fun mapToChartViewData(
         data: List<ChartBarDataDuration>,
+        ranges: List<ChartBarDataRange>,
         prevData: List<ChartBarDataDuration>,
         splitByActivity: Boolean,
         canSplitByActivity: Boolean,
@@ -354,6 +356,19 @@ class StatisticsDetailViewDataMapper @Inject constructor(
             showSeconds = showSeconds,
             isDarkTheme = isDarkTheme,
         )
+        val rangeExtrema = if (chartData != null && chartMode == ChartMode.DURATIONS) {
+            mapRangeExtrema(
+                ranges = ranges,
+                data = data,
+                compareData = compareData,
+                showComparison = showComparison,
+                chartGrouping = appliedChartGrouping,
+                durationFormat = durationFormat,
+                showSeconds = showSeconds,
+            )
+        } else {
+            emptyList()
+        }
         val chartGroupingViewData = mapToChartGroupingViewData(
             availableChartGroupings = availableChartGroupings,
             appliedChartGrouping = appliedChartGrouping,
@@ -387,7 +402,8 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         val viewDataItems = listOfNotNull(chartData) +
             listOfNotNull(compareChartData) +
             buttons.mapItems() +
-            rangeAverages.mapItems()
+            rangeAverages.mapItems() +
+            rangeExtrema.mapItems()
 
         return StatisticsDetailChartCompositeViewData(
             data = StatisticsDetailChartViewModelDelegate.mapToViewData(viewDataItems),
@@ -605,7 +621,7 @@ class StatisticsDetailViewDataMapper @Inject constructor(
 
         fun getAverage(data: List<ChartBarDataDuration>): Float {
             if (data.isEmpty()) return 0f
-            val sum = data.sumOf { point -> point.durations.sumOf { it.first } }.toFloat()
+            val sum = data.sumOf { it.totalDuration.orZero() }.toFloat()
             return sum / data.size
         }
 
@@ -697,6 +713,90 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         }
 
         return listOf(wholeRange, nonEmpty)
+    }
+
+    private fun mapRangeExtrema(
+        ranges: List<ChartBarDataRange>,
+        data: List<ChartBarDataDuration>,
+        compareData: List<ChartBarDataDuration>,
+        showComparison: Boolean,
+        chartGrouping: ChartGrouping,
+        durationFormat: DurationFormat,
+        showSeconds: Boolean,
+    ): List<StatisticsDetailValueRowViewData> {
+        data class Bar(val range: ChartBarDataRange, val duration: Long)
+
+        fun getNonEmptyBars(series: List<ChartBarDataDuration>): List<Bar> {
+            return series.mapIndexedNotNull { index, bar ->
+                val duration = bar.totalDuration?.takeIf { it != 0L } ?: return@mapIndexedNotNull null
+                Bar(ranges[index], duration)
+            }
+        }
+
+        val primaryBars = getNonEmptyBars(data)
+        val comparisonBars = if (showComparison) getNonEmptyBars(compareData) else emptyList()
+        if (primaryBars.isEmpty() && comparisonBars.isEmpty()) return emptyList()
+
+        val emptyValue = resourceRepo.getString(R.string.statistics_detail_empty)
+        fun formatBar(bar: Bar?): String {
+            if (bar == null) return emptyValue
+            val duration = timeMapper.formatInterval(
+                interval = bar.duration,
+                forceSeconds = showSeconds,
+                durationFormat = durationFormat,
+            )
+            val (start, end) = bar.range.calendarRange
+            val period = when (chartGrouping) {
+                ChartGrouping.DAILY -> {
+                    timeMapper.formatDateYear(start)
+                }
+                ChartGrouping.WEEKLY -> {
+                    "${timeMapper.formatDateYear(start)} – ${timeMapper.formatDateYear(end - 1)}"
+                }
+                ChartGrouping.MONTHLY -> {
+                    timeMapper.formatMonthYear(start)
+                }
+                ChartGrouping.YEARLY -> {
+                    timeMapper.formatYear(start)
+                }
+            }
+            return "$duration · $period"
+        }
+
+        fun mapRow(
+            block: StatisticsDetailBlock,
+            labelRes: Int,
+            primary: Bar?,
+            comparison: Bar?,
+        ): StatisticsDetailValueRowViewData {
+            return StatisticsDetailValueRowViewData(
+                block = block,
+                label = resourceRepo.getString(labelRes),
+                value = formatBar(primary),
+                comparison = if (showComparison) "(${formatBar(comparison)})" else "",
+                clickable = primary?.let {
+                    StatisticsDetailClickablePeriod(
+                        range = Range(it.range.rangeStart, it.range.rangeEnd),
+                    )
+                },
+            )
+        }
+
+        // Bars are ordered earliest first, and minByOrNull/maxByOrNull keep the first tie.
+        return listOf(
+            mapRow(
+                block = StatisticsDetailBlock.RangeMinimum,
+                labelRes = R.string.records_filter_duration_min,
+                primary = primaryBars.minByOrNull(Bar::duration),
+                comparison = comparisonBars.minByOrNull(Bar::duration),
+            ),
+            mapRow(
+                block = StatisticsDetailBlock.RangeMaximum,
+                labelRes = R.string.records_filter_duration_max,
+                primary = primaryBars.maxByOrNull(Bar::duration),
+                comparison = comparisonBars.maxByOrNull(Bar::duration),
+            ),
+        )
     }
 
     private fun mapRangeAveragesLabel(chartGrouping: ChartGrouping): String {

@@ -31,6 +31,7 @@ import com.example.util.simpletimetracker.feature_statistics_detail.interactor.S
 import com.example.util.simpletimetracker.feature_statistics_detail.model.DataDistributionMode
 import com.example.util.simpletimetracker.feature_statistics_detail.model.StatisticsDetailGoalOptionsListItem
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailCardInternalViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailClickablePeriod
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailClickablePopup
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailClickableTracked
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailPreview
@@ -178,6 +179,9 @@ class StatisticsDetailViewModel @Inject constructor(
             is StatisticsDetailClickableTracked -> {
                 onRecordsClick()
             }
+            is StatisticsDetailClickablePeriod -> {
+                onRecordsClick(overlapRange = type.range)
+            }
             is StatisticsDetailClickablePopup -> {
                 PopupParams(
                     message = type.message,
@@ -271,11 +275,16 @@ class StatisticsDetailViewModel @Inject constructor(
         router.back()
     }
 
-    private fun onRecordsClick() {
+    private fun onRecordsClick(overlapRange: Range? = null) {
         val finalFilters = filterDelegate.provideFilter()
-            .map(RecordsFilter::toParams).toList()
+            .map(RecordsFilter::toParams)
 
-        router.navigate(RecordsAllParams(finalFilters))
+        router.navigate(
+            data = RecordsAllParams(
+                filter = finalFilters,
+                overlapRange = overlapRange?.toParams(),
+            ),
+        )
     }
 
     private fun checkTopScroll(

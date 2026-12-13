@@ -7,14 +7,17 @@ import com.example.util.simpletimetracker.core.mapper.MultitaskRecordViewDataMap
 import com.example.util.simpletimetracker.core.mapper.RecordViewDataMapper
 import com.example.util.simpletimetracker.domain.base.UNTRACKED_ITEM_ID
 import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
+import com.example.util.simpletimetracker.domain.record.mapper.RangeMapper
 import com.example.util.simpletimetracker.domain.recordTag.interactor.RecordTagInteractor
 import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTypeGoalInteractor
 import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTypeInteractor
 import com.example.util.simpletimetracker.domain.record.model.MultitaskRecord
+import com.example.util.simpletimetracker.domain.record.model.Range
 import com.example.util.simpletimetracker.domain.record.model.Record
 import com.example.util.simpletimetracker.domain.recordType.model.RecordType
 import com.example.util.simpletimetracker.domain.record.model.RecordsFilter
 import com.example.util.simpletimetracker.domain.record.model.RunningRecord
+import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_records_all.model.RecordsAllSortOrder
 import javax.inject.Inject
@@ -31,11 +34,13 @@ class RecordsAllViewDataInteractor @Inject constructor(
     private val getRunningRecordViewDataMediator: GetRunningRecordViewDataMediator,
     private val multitaskRecordViewDataMapper: MultitaskRecordViewDataMapper,
     private val dateDividerViewDataMapper: DateDividerViewDataMapper,
+    private val rangeMapper: RangeMapper,
 ) {
 
     suspend fun getViewData(
         filter: List<RecordsFilter>,
         sortOrder: RecordsAllSortOrder,
+        overlapRange: Range?,
     ): List<ViewHolderType> = withContext(Dispatchers.Default) {
         val isDarkTheme = prefsInteractor.getDarkMode()
         val useMilitaryTime = prefsInteractor.getUseMilitaryTimeFormat()
@@ -46,11 +51,19 @@ class RecordsAllViewDataInteractor @Inject constructor(
         val recordTags = recordTagInteractor.getAll()
         val goals = recordTypeGoalInteractor.getAllTypeGoals().groupBy { it.idData.value }
 
-        // Show empty records if no filters other than date.
-        val records = filter
-            .takeUnless { it.none { filter -> filter !is RecordsFilter.Date } }
-            .orEmpty()
-            .let { recordFilterInteractor.getByFilter(it) }
+        val records = if (overlapRange == null) {
+            // Show empty records if no filters other than date.
+            val filters = filter.takeIf { it.any { item -> item !is RecordsFilter.Date } }.orEmpty()
+            recordFilterInteractor.getByFilter(filters)
+        } else {
+            // Use the chart's filter scope before narrowing to the exact bar.
+            val filters = filter.filterNot { it is RecordsFilter.Date }
+                .ifEmpty { listOf(RecordsFilter.Date(RangeLength.All, 0)) }
+            rangeMapper.getRecordsFromRange(
+                records = recordFilterInteractor.getByFilter(filters),
+                range = overlapRange,
+            )
+        }
 
         return@withContext records
             .mapNotNull { record ->
