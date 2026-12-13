@@ -832,7 +832,8 @@ class StatisticsDetailTest : BaseUiTest() {
 
     @Test
     fun recordDatePopups() {
-        val name = "Activity"
+        val firstActivity = "First activity"
+        val lastActivity = "Last activity"
         val firstStart = Calendar.getInstance().apply {
             clear()
             set(2021, Calendar.JULY, 14, 12, 0)
@@ -845,11 +846,12 @@ class StatisticsDetailTest : BaseUiTest() {
             prefsInteractor.setDurationFormat(DurationFormat.HOURS)
             prefsInteractor.setShowSeconds(true)
         }
-        testUtils.addActivity(name)
-        testUtils.addRecord(name, timeStarted = firstStart, timeEnded = firstStart + TimeUnit.HOURS.toMillis(2))
-        testUtils.addRecord(name, timeStarted = lastStart, timeEnded = lastEnd)
+        testUtils.addActivity(firstActivity)
+        testUtils.addActivity(lastActivity)
+        testUtils.addRecord(firstActivity, timeStarted = firstStart, timeEnded = firstStart + TimeUnit.HOURS.toMillis(2))
+        testUtils.addRecord(lastActivity, timeStarted = lastStart, timeEnded = lastEnd)
         testUtils.addRecord(
-            name,
+            firstActivity,
             timeStarted = lastStart + TimeUnit.MINUTES.toMillis(15),
             timeEnded = lastStart + TimeUnit.MINUTES.toMillis(30),
         )
@@ -858,7 +860,7 @@ class StatisticsDetailTest : BaseUiTest() {
         NavUtils.openStatisticsScreen()
         clickOnCurrentDate()
         clickOnViewWithText(coreR.string.range_overall)
-        tryAction { clickOnView(allOf(withText(name), isCompletelyDisplayed())) }
+        tryAction { clickOnView(allOf(withText(R.string.statistics_total_tracked), isCompletelyDisplayed())) }
 
         checkRecordCard(
             label = coreR.string.statistics_detail_first_record,
@@ -874,7 +876,7 @@ class StatisticsDetailTest : BaseUiTest() {
         val spanLabel = getString(coreR.string.statistics_detail_record_span)
         val spanDays = "1$dayString 1$hourString 0$minuteString 42$secondString"
 
-        fun checkTimeSince(cardLabel: Int, timestamp: Long) {
+        fun checkPopup(cardLabel: Int, timestamp: Long, activity: String) {
             val label = getString(coreR.string.statistics_detail_time_since)
             val earliest = TimeUnit.MILLISECONDS.toSeconds(beforeDetail - timestamp)
             checkRecordPopup(cardLabel) { message ->
@@ -883,13 +885,13 @@ class StatisticsDetailTest : BaseUiTest() {
                     val interval = TimeUnit.SECONDS.toMillis(seconds)
                     val hours = timeMapper.formatInterval(interval, true, DurationFormat.HOURS)
                     val days = timeMapper.formatInterval(interval, true, DurationFormat.DAYS)
-                    message == "$label\n$hours\n($days)\n\n$spanLabel\n$spanValue\n($spanDays)"
+                    message == "$activity\n\n$label\n$hours\n($days)\n\n$spanLabel\n$spanValue\n($spanDays)"
                 })
             }
         }
 
-        checkTimeSince(coreR.string.statistics_detail_first_record, firstStart)
-        checkTimeSince(coreR.string.statistics_detail_last_record, lastEnd)
+        checkPopup(coreR.string.statistics_detail_first_record, firstStart, firstActivity)
+        checkPopup(coreR.string.statistics_detail_last_record, lastEnd, lastActivity)
     }
 
     @Test
