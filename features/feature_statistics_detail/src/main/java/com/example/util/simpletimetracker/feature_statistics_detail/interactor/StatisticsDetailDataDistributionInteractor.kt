@@ -128,16 +128,6 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
             mode = mode,
             allRecords = records,
         )
-        val chart = mapChart(
-            graph = graph,
-            filterType = filterType,
-            selectedItemId = selectedItemId,
-            statistics = statistics,
-            data = dataHolders,
-            typesMap = typesMap,
-            isDarkTheme = isDarkTheme,
-            animate = animate,
-        )
         val items = mapItemsList(
             statistics = statistics,
             data = dataHolders,
@@ -146,6 +136,17 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
             isDarkTheme = isDarkTheme,
             durationFormat = durationFormat,
             showSeconds = showSeconds,
+        )
+        val chart = mapChart(
+            graph = graph,
+            filterType = filterType,
+            selectedItemId = selectedItemId,
+            statistics = statistics,
+            data = dataHolders,
+            items = items,
+            typesMap = typesMap,
+            isDarkTheme = isDarkTheme,
+            animate = animate,
         )
 
         result += chart
@@ -195,7 +196,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
         isDarkTheme: Boolean,
         durationFormat: DurationFormat,
         showSeconds: Boolean,
-    ): List<ViewHolderType> {
+    ): List<StatisticsSelectableViewData> {
         return statisticsViewDataMapper.mapItemsList(
             shift = shift,
             statistics = statistics,
@@ -221,6 +222,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
         selectedItemId: Long?,
         statistics: List<Statistics>,
         data: Map<Long, StatisticsDataHolder>,
+        items: List<StatisticsSelectableViewData>,
         typesMap: Map<Long, RecordType>,
         isDarkTheme: Boolean,
         animate: Boolean,
@@ -250,6 +252,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
                 mapBarChartData(
                     statistics = statistics,
                     data = data,
+                    titlesById = items.associate { it.data.id to it.data.name },
                     selectedItemId = selectedItemId,
                     isDarkTheme = isDarkTheme,
                     animate = animate,
@@ -269,6 +272,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
     private fun mapBarChartData(
         statistics: List<Statistics>,
         data: Map<Long, StatisticsDataHolder>,
+        titlesById: Map<Long, String>,
         selectedItemId: Long?,
         isDarkTheme: Boolean,
         animate: Boolean,
@@ -299,6 +303,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
                     id = statistic.id,
                     value = value,
                     legend = chart.legend,
+                    selectedBarTitle = titlesById[statistic.id],
                 )
             },
             legendSuffix = legendSuffix,

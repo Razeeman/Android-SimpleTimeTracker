@@ -12,6 +12,8 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.os.Parcelable
+import android.text.TextPaint
+import android.text.TextUtils
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
@@ -92,6 +94,7 @@ class BarChartView @JvmOverloads constructor(
     private var horizontalLegendsSkipCount: Int = 1
     private var selectedBarPosition: Int? = null
     private val selectedBarTextPadding: Int = 6.dpToPx()
+    private val selectedBarTitleMaxWidth: Float = 160.dpToPx().toFloat()
     private val selectedBarBackgroundPadding: Int = 4.dpToPx()
     private val selectedBarBackgroundRadius: Float = 4.dpToPx().toFloat()
     private val selectedBarArrowWidth: Float = 6.dpToPx().toFloat()
@@ -106,7 +109,7 @@ class BarChartView @JvmOverloads constructor(
     private val selectedBarPaint: Paint = Paint()
     private val selectedBarBackgroundPaint: Paint = Paint()
     private val textPaint: Paint = Paint()
-    private val selectedBarTextPaint: Paint = Paint()
+    private val selectedBarTextPaint: TextPaint = TextPaint()
     private val linePaint: Paint = Paint()
     private val goalLinePaint: Paint = Paint()
     private val barPartsDividerPaint: Paint = Paint()
@@ -587,11 +590,19 @@ class BarChartView @JvmOverloads constructor(
         val barTop = valueToPixel(barValue)
         val barCenterX = barWidth * selectedBar + barWidth / 2
         val pointText = getSelectedBarText(bar)
-        val textWidth = selectedBarTextPaint.measureText(pointText)
-        // Use one static text to avoid height jumps between bars.
-        val textToMeasure = getSelectedBarText(bars.firstOrNull() ?: bar)
+        val title = formatSelectedBarTitle(bar.selectedBarTitle, pointText)
+        val hasTitle = !title.isNullOrEmpty()
+        val hintText = if (hasTitle) "$title $pointText" else pointText
+        val textWidth = selectedBarTextPaint.measureText(hintText)
+        val textToMeasure = if (hasTitle) {
+            hintText
+        } else {
+            // Use one static text to avoid height jumps between bars.
+            getSelectedBarText(bars.firstOrNull() ?: bar)
+        }
         selectedBarTextPaint.getTextBounds(textToMeasure, 0, textToMeasure.length, textBounds)
         val textHeight = textBounds.height().toFloat()
+        val textBottom = if (hasTitle) textBounds.bottom else 0
 
         val backgroundWidth = textWidth + 2 * selectedBarTextPadding
         val backgroundHeight = textHeight + 2 * selectedBarTextPadding
@@ -631,9 +642,9 @@ class BarChartView @JvmOverloads constructor(
 
         // Draw text
         canvas.drawText(
-            pointText,
+            hintText,
             bounds.left + selectedBarTextPadding,
-            bounds.bottom - selectedBarTextPadding,
+            bounds.bottom - selectedBarTextPadding - textBottom,
             selectedBarTextPaint,
         )
 
@@ -879,6 +890,20 @@ class BarChartView @JvmOverloads constructor(
         }
     }
 
+    private fun formatSelectedBarTitle(title: String?, legendText: String): String? {
+        if (title.isNullOrBlank()) return null
+
+        val availableWidth = pixelRightBound -
+            2 * selectedBarTextPadding -
+            selectedBarTextPaint.measureText(" $legendText")
+        return TextUtils.ellipsize(
+            title.replace('\n', ' ').replace('\r', ' '),
+            selectedBarTextPaint,
+            availableWidth.coerceIn(0f, selectedBarTitleMaxWidth),
+            TextUtils.TruncateAt.END,
+        ).toString()
+    }
+
     data class ViewData(
         val id: Long,
         // Value to Color.
@@ -886,6 +911,7 @@ class BarChartView @JvmOverloads constructor(
         val value: List<Pair<Float, Int>>,
         val legend: String,
         val selectedBarLegend: String = legend,
+        val selectedBarTitle: String? = null,
     )
 
     @Parcelize
