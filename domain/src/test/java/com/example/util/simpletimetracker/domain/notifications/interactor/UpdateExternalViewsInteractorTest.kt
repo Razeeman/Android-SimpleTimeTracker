@@ -1,5 +1,6 @@
 package com.example.util.simpletimetracker.domain.notifications.interactor
 
+import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
 import com.example.util.simpletimetracker.domain.widget.interactor.WidgetInteractor
 import com.example.util.simpletimetracker.domain.widget.model.WidgetType
 import kotlinx.coroutines.runBlocking
@@ -7,9 +8,11 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
+import org.mockito.kotlin.whenever
 
 class UpdateExternalViewsInteractorTest {
 
+    private val prefsInteractor: PrefsInteractor = mock()
     private val widgetInteractor: WidgetInteractor = mock()
 
     private val subject = UpdateExternalViewsInteractor(
@@ -25,11 +28,13 @@ class UpdateExternalViewsInteractorTest {
         scheduledReminderNotificationInteractor = mock(),
         widgetInteractor = widgetInteractor,
         wearInteractor = mock(),
-        prefsInteractor = mock(),
+        prefsInteractor = prefsInteractor,
     )
 
     @Test
     fun changingRecordActivityRefreshesSingleWidgetsForPreviousActivities(): Unit = runBlocking {
+        whenever(prefsInteractor.getRetroactiveTrackingMode()).thenReturn(false)
+
         subject.onRecordChangeType(originalTypeIds = listOf(1L, 2L))
 
         verify(widgetInteractor).updateSingleWidgets(listOf(1L, 2L))

@@ -21,11 +21,8 @@ fun createStatisticsDetailProgressBarAdapterDelegate() = createRecyclerBindingAd
         progressStatisticsDetail.setIndicatorColor(color)
         progressStatisticsDetail.trackColor = ColorUtils.changeAlpha(color, 0.15f)
 
-        val animate = item.animate.getValue().orFalse()
         val progress = (item.progress * progressStatisticsDetail.max / 100).roundToInt()
-        if (progress != progressStatisticsDetail.progress) {
-            progressStatisticsDetail.setProgressCompat(progress, animate)
-        }
+        progressStatisticsDetail.setCompletionProgress(progress, item.animate.getValue().orFalse())
     }
 }
 

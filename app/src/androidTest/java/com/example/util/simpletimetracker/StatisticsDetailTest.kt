@@ -747,8 +747,18 @@ class StatisticsDetailTest : BaseUiTest() {
         )
         val primaryAverage = "1$hourString 0$minuteString"
         val nonEmptyLabel = getString(coreR.string.statistics_detail_range_averages_non_empty)
-        checkStatisticsValueRow(StatisticsDetailBlock.RangeAverages, dailyLabel, primaryAverage, change = "+100%")
-        checkStatisticsValueRow(StatisticsDetailBlock.RangeAveragesNonEmpty, nonEmptyLabel, primaryAverage, change = "+0%")
+        checkStatisticsValueRow(
+            block = StatisticsDetailBlock.RangeAverages,
+            label = dailyLabel,
+            value = primaryAverage,
+            change = "+100%",
+        )
+        checkStatisticsValueRow(
+            block = StatisticsDetailBlock.RangeAveragesNonEmpty,
+            label = nonEmptyLabel,
+            value = primaryAverage,
+            change = "+0%",
+        )
 
         NavUtils.openOptionsList()
         clickOnViewWithText(coreR.string.types_compare_hint)
@@ -850,7 +860,11 @@ class StatisticsDetailTest : BaseUiTest() {
         }
         testUtils.addActivity(firstActivity)
         testUtils.addActivity(lastActivity)
-        testUtils.addRecord(firstActivity, timeStarted = firstStart, timeEnded = firstStart + TimeUnit.HOURS.toMillis(2))
+        testUtils.addRecord(
+            typeName = firstActivity,
+            timeStarted = firstStart,
+            timeEnded = firstStart + TimeUnit.HOURS.toMillis(2),
+        )
         testUtils.addRecord(lastActivity, timeStarted = lastStart, timeEnded = lastEnd)
         testUtils.addRecord(
             firstActivity,
@@ -882,11 +896,14 @@ class StatisticsDetailTest : BaseUiTest() {
             val earliest = TimeUnit.MILLISECONDS.toSeconds(beforeDetail - timestamp)
             checkRecordPopup(cardLabel) { message ->
                 val latest = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis() - timestamp)
-                assertTrue(message, (earliest..latest).any { seconds ->
-                    val interval = TimeUnit.SECONDS.toMillis(seconds)
-                    val days = timeMapper.formatInterval(interval, true, DurationFormat.DAYS)
-                    message == "$activity\n\n$label - $days\n$spanLabel - $spanValue"
-                })
+                assertTrue(
+                    message,
+                    (earliest..latest).any { seconds ->
+                        val interval = TimeUnit.SECONDS.toMillis(seconds)
+                        val days = timeMapper.formatInterval(interval, true, DurationFormat.DAYS)
+                        message == "$activity\n\n$label - $days\n$spanLabel - $spanValue"
+                    },
+                )
             }
         }
 
