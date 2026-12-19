@@ -174,6 +174,7 @@ class RecordsContainerViewModel @Inject constructor(
             filteredTypeIds = prefsInteractor.getFilteredTypesOnList(),
             filteredCategoryIds = prefsInteractor.getFilteredCategoriesOnList(),
             filteredTagIds = prefsInteractor.getFilteredTagsOnList(),
+            showUntracked = prefsInteractor.getShowUntrackedInRecords(),
         )
         router.navigate(params)
     }

@@ -282,6 +282,7 @@ Pozwala to zobaczyć, ile czasu spędzasz na produktywnych i nieproduktywnych ak
     <string name="types_compare_hint">Porównanie</string>
     <string name="types_filter_show_all">Pokaż wszystkie</string>
     <string name="types_filter_hide_all">Ukryj wszystkie</string>
+    <string name="all_records_filtered_out">Filtr ukrywa wszystkie wpisy</string>
     <string name="show">Pokaż</string>
     <string name="hide">Ukryj</string>
     <string name="chart_filter_type_hint">Typ filtra</string>

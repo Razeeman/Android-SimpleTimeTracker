@@ -328,6 +328,7 @@ class WidgetStatisticsSettingsViewModel @Inject constructor(
             types = getTypesCache(),
             typeIdsFiltered = getActualFilteredIds(),
             isArchivedShown = isArchivedShown,
+            showUntracked = prefsInteractor.getShowUntrackedInStatistics(),
         )
     }
 
@@ -340,6 +341,7 @@ class WidgetStatisticsSettingsViewModel @Inject constructor(
         return chartFilterViewDataInteractor.loadCategoriesViewData(
             categories = getCategoriesCache(),
             categoryIdsFiltered = getActualFilteredIds(),
+            showUntracked = prefsInteractor.getShowUntrackedInStatistics(),
         )
     }
 
@@ -354,6 +356,7 @@ class WidgetStatisticsSettingsViewModel @Inject constructor(
             types = getTypesCache(),
             recordTagsFiltered = getActualFilteredIds(),
             isArchivedShown = isArchivedShown,
+            showUntracked = prefsInteractor.getShowUntrackedInStatistics(),
         )
     }
 

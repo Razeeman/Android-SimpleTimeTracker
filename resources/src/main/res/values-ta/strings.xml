@@ -282,6 +282,7 @@
     <string name="types_compare_hint">ஒப்பீடு</string>
     <string name="types_filter_show_all">அனைத்தையும் காட்டு</string>
     <string name="types_filter_hide_all">அனைத்தையும் மறை</string>
+    <string name="all_records_filtered_out">வடிகட்டியால் அனைத்துப் பதிவுகளும் மறைக்கப்பட்டுள்ளன</string>
     <string name="show">காட்டு</string>
     <string name="hide">மறை</string>
     <string name="chart_filter_type_hint">வடிகட்டி வகை</string>

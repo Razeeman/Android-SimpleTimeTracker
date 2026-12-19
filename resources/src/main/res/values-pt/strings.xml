@@ -282,6 +282,7 @@ Isso permite ver quanto tempo você está gastando em atividades produtivas vers
     <string name="types_compare_hint">Comparação</string>
     <string name="types_filter_show_all">Mostrar todos</string>
     <string name="types_filter_hide_all">Ocultar todos</string>
+    <string name="all_records_filtered_out">Todos os registros foram ocultados pelo filtro</string>
     <string name="show">Mostrar</string>
     <string name="hide">Ocultar</string>
     <string name="chart_filter_type_hint">Tipo de filtro</string>

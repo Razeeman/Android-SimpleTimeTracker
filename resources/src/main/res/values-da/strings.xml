@@ -282,6 +282,7 @@ Så kan du se, hvor meget tid du samlet bruger på produktive og mindre produkti
     <string name="types_compare_hint">Sammenligning</string>
     <string name="types_filter_show_all">Vis alle</string>
     <string name="types_filter_hide_all">Skjul alle</string>
+    <string name="all_records_filtered_out">Alle registreringer er filtreret fra</string>
     <string name="show">Vis</string>
     <string name="hide">Skjul</string>
     <string name="chart_filter_type_hint">Filtertype</string>

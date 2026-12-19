@@ -282,6 +282,7 @@ Les <b>Étiquettes</b> permettent d\'ajouter plus de détails sur un enregistrem
     <string name="types_compare_hint">Comparer</string>
     <string name="types_filter_show_all">Afficher tout</string>
     <string name="types_filter_hide_all">Masquer tout</string>
+    <string name="all_records_filtered_out">Tous les enregistrements sont masqués par le filtre</string>
     <string name="show">Afficher</string>
     <string name="hide">Masquer</string>
     <string name="chart_filter_type_hint">Type de filtre</string>

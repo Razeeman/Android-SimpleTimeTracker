@@ -15,6 +15,7 @@ sealed interface RecordsState {
 
         data class Data(
             val data: RecordsCalendarViewData,
+            val allChoicesHidden: Boolean,
         ) : CalendarData
     }
 }

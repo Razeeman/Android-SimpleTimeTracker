@@ -13,6 +13,7 @@ import com.example.util.simpletimetracker.domain.record.model.Record
 import com.example.util.simpletimetracker.domain.recordTag.model.RecordTag
 import com.example.util.simpletimetracker.domain.recordType.model.RecordType
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
+import com.example.util.simpletimetracker.feature_base_adapter.empty.EmptyViewData
 import com.example.util.simpletimetracker.feature_base_adapter.hint.HintViewData
 import com.example.util.simpletimetracker.feature_base_adapter.record.RecordViewData
 import com.example.util.simpletimetracker.feature_records.R
@@ -78,6 +79,12 @@ class RecordsViewDataMapper @Inject constructor(
             useMilitaryTime = useMilitaryTime,
             durationFormat = durationFormat,
             showSeconds = showSeconds,
+        )
+    }
+
+    fun mapToAllRecordsFilteredOut(): ViewHolderType {
+        return EmptyViewData(
+            message = resourceRepo.getString(R.string.all_records_filtered_out),
         )
     }
 

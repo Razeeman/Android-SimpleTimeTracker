@@ -282,6 +282,7 @@ Dies ermöglicht es dir, zu sehen, wie viel Zeit du insgesamt für produktive ve
     <string name="types_compare_hint">Vergleich</string>
     <string name="types_filter_show_all">Alles anzeigen</string>
     <string name="types_filter_hide_all">Alles ausblenden</string>
+    <string name="all_records_filtered_out">Alle Datensätze wurden durch den Filter ausgeblendet</string>
     <string name="show">Anzeigen</string>
     <string name="hide">Ausblenden</string>
     <string name="chart_filter_type_hint">Filtertyp</string>

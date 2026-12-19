@@ -10,6 +10,7 @@ data class ChartFilterDialogParams(
     val filteredTypeIds: List<Long>,
     val filteredCategoryIds: List<Long>,
     val filteredTagIds: List<Long>,
+    val showUntracked: Boolean,
 ) : Parcelable, ScreenParams {
 
     companion object {
@@ -18,6 +19,7 @@ data class ChartFilterDialogParams(
             filteredTypeIds = emptyList(),
             filteredCategoryIds = emptyList(),
             filteredTagIds = emptyList(),
+            showUntracked = false,
         )
     }
 }

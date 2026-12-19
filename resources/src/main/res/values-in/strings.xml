@@ -282,6 +282,7 @@ Ini memungkinkan Anda melihat berapa banyak waktu yang dihabiskan untuk aktivita
     <string name="types_compare_hint">Perbandingan</string>
     <string name="types_filter_show_all">Tampilkan semua</string>
     <string name="types_filter_hide_all">Sembunyikan semua</string>
+    <string name="all_records_filtered_out">Semua catatan disembunyikan oleh filter</string>
     <string name="show">Tampilkan</string>
     <string name="hide">Sembunyikan</string>
     <string name="chart_filter_type_hint">Jenis filter</string>

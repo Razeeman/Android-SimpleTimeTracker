@@ -282,6 +282,7 @@ Això et permet veure quant de temps dediques a activitats productives versus no
     <string name="types_compare_hint">Comparació</string>
     <string name="types_filter_show_all">Mostra tot</string>
     <string name="types_filter_hide_all">Amaga tot</string>
+    <string name="all_records_filtered_out">El filtre ha ocultat tots els registres</string>
     <string name="show">Mostra</string>
     <string name="hide">Amaga</string>
     <string name="chart_filter_type_hint">Tipus de filtre</string>

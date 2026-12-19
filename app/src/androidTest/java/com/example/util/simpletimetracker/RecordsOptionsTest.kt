@@ -11,10 +11,12 @@ import com.example.util.simpletimetracker.utils.BaseUiTest
 import com.example.util.simpletimetracker.utils.NavUtils
 import com.example.util.simpletimetracker.utils.checkViewDoesNotExist
 import com.example.util.simpletimetracker.utils.checkViewIsDisplayed
+import com.example.util.simpletimetracker.utils.clickOnCurrentDate
 import com.example.util.simpletimetracker.utils.clickOnView
 import com.example.util.simpletimetracker.utils.clickOnViewWithText
 import com.example.util.simpletimetracker.utils.tryAction
 import dagger.hilt.android.testing.HiltAndroidTest
+import kotlinx.coroutines.runBlocking
 import org.hamcrest.CoreMatchers.allOf
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -77,7 +79,7 @@ class RecordsOptionsTest : BaseUiTest() {
         tryAction { checkViewDoesNotExist(allOf(withText(coreR.string.untracked_time_name), isCompletelyDisplayed())) }
         checkViewDoesNotExist(allOf(withText(name1), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withText(name2), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
 
         // Show all
         NavUtils.openOptionsList()
@@ -96,7 +98,7 @@ class RecordsOptionsTest : BaseUiTest() {
         tryAction { checkViewDoesNotExist(allOf(withText(coreR.string.untracked_time_name), isCompletelyDisplayed())) }
         checkViewDoesNotExist(allOf(withText(name1), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withText(name2), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
     }
 
     @Test
@@ -185,7 +187,7 @@ class RecordsOptionsTest : BaseUiTest() {
         checkViewDoesNotExist(allOf(withText(name1), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withText(name2), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withText(name3), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
 
         // Show all
         NavUtils.openOptionsList()
@@ -206,7 +208,7 @@ class RecordsOptionsTest : BaseUiTest() {
         checkViewDoesNotExist(allOf(withText(name1), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withText(name2), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withText(name3), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
     }
 
     @Test
@@ -295,7 +297,7 @@ class RecordsOptionsTest : BaseUiTest() {
         checkViewDoesNotExist(allOf(withSubstring(name1), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withSubstring(name2), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withSubstring(name3), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
 
         // Show all
         NavUtils.openOptionsList()
@@ -316,7 +318,43 @@ class RecordsOptionsTest : BaseUiTest() {
         checkViewDoesNotExist(allOf(withSubstring(name1), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withSubstring(name2), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withSubstring(name3), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
+    }
+
+    @Test
+    fun allFilterChoicesHiddenOnEmptyDate() {
+        val name = "Test"
+        val noData = allOf(withText(coreR.string.no_data), isCompletelyDisplayed())
+        val allFiltered = allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed())
+
+        runBlocking { prefsInteractor.setShowUntrackedInStatistics(false) }
+        testUtils.addActivity(name)
+        NavUtils.openRecordsScreen()
+        clickOnCurrentDate(1)
+        checkViewIsDisplayed(noData)
+
+        NavUtils.openOptionsList()
+        clickOnViewWithText(R.string.chart_filter_hint)
+        val untrackedChoice = allOf(
+            isDescendantOfA(withId(baseR.id.viewRecordTypeItem)),
+            withText(coreR.string.untracked_time_name),
+        )
+        checkViewIsDisplayed(untrackedChoice)
+        clickOnView(allOf(isDescendantOfA(withId(baseR.id.viewRecordTypeItem)), withText(name)))
+        pressBack()
+        tryAction { checkViewIsDisplayed(noData) }
+
+        NavUtils.openOptionsList()
+        clickOnViewWithText(R.string.chart_filter_hint)
+        clickOnView(untrackedChoice)
+        pressBack()
+        tryAction { checkViewIsDisplayed(allFiltered) }
+
+        NavUtils.openOptionsList()
+        clickOnViewWithText(R.string.chart_filter_hint)
+        clickOnViewWithText(coreR.string.types_filter_show_all)
+        pressBack()
+        tryAction { checkViewIsDisplayed(noData) }
     }
 
     @Test
@@ -341,6 +379,20 @@ class RecordsOptionsTest : BaseUiTest() {
         checkViewIsDisplayed(allOf(withId(recordsR.id.viewRecordsCalendar), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withId(recordsR.id.rvRecordsList), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withText(name), isCompletelyDisplayed()))
+
+        val allFiltered = allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed())
+        NavUtils.openOptionsList()
+        clickOnViewWithText(R.string.chart_filter_hint)
+        clickOnViewWithText(coreR.string.types_filter_hide_all)
+        pressBack()
+        tryAction { checkViewIsDisplayed(allFiltered) }
+        checkViewIsDisplayed(allOf(withId(recordsR.id.viewRecordsCalendar), isCompletelyDisplayed()))
+
+        NavUtils.openOptionsList()
+        clickOnViewWithText(R.string.chart_filter_hint)
+        clickOnViewWithText(coreR.string.types_filter_show_all)
+        pressBack()
+        tryAction { checkViewDoesNotExist(allFiltered) }
 
         // Change setting
         NavUtils.openOptionsList()

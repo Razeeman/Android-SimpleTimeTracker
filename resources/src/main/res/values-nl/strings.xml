@@ -282,6 +282,7 @@ Dit stelt je in staat om te zien hoeveel tijd je in totaal besteedt aan producti
     <string name="types_compare_hint">Vergelijking</string>
     <string name="types_filter_show_all">Alles tonen</string>
     <string name="types_filter_hide_all">Alles verbergen</string>
+    <string name="all_records_filtered_out">Alle records zijn weggefilterd</string>
     <string name="show">Weergeven</string>
     <string name="hide">Verbergen</string>
     <string name="chart_filter_type_hint">Filtertype</string>

@@ -8,7 +8,9 @@ import com.example.util.simpletimetracker.core.mapper.RecordViewDataMapper
 import com.example.util.simpletimetracker.core.mapper.TimeMapper
 import com.example.util.simpletimetracker.domain.base.DurationFormat
 import com.example.util.simpletimetracker.domain.base.UNTRACKED_ITEM_ID
+import com.example.util.simpletimetracker.domain.category.interactor.CategoryInteractor
 import com.example.util.simpletimetracker.domain.category.interactor.RecordTypeCategoryInteractor
+import com.example.util.simpletimetracker.domain.category.model.Category
 import com.example.util.simpletimetracker.domain.category.model.RecordTypeCategory
 import com.example.util.simpletimetracker.domain.daysOfWeek.mapper.DaysInCalendarMapper
 import com.example.util.simpletimetracker.domain.extension.dropSeconds
@@ -34,6 +36,7 @@ import com.example.util.simpletimetracker.domain.record.interactor.RecordInterac
 import com.example.util.simpletimetracker.domain.record.interactor.RecordsContainerMultiselectInteractor
 import com.example.util.simpletimetracker.domain.record.model.MultiSelectedRecordId
 import com.example.util.simpletimetracker.domain.record.model.RecordBase
+import com.example.util.simpletimetracker.domain.statistics.interactor.ChartFilterChoicesInteractor
 import com.example.util.simpletimetracker.domain.statistics.model.ChartFilterType
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.record.RecordViewData
@@ -65,10 +68,12 @@ class RecordsViewDataInteractor @Inject constructor(
     private val rangeMapper: RangeMapper,
     private val getRunningRecordViewDataMediator: GetRunningRecordViewDataMediator,
     private val calendarToListShiftMapper: CalendarToListShiftMapper,
+    private val categoryInteractor: CategoryInteractor,
     private val recordTypeCategoryInteractor: RecordTypeCategoryInteractor,
     private val daysInCalendarMapper: DaysInCalendarMapper,
     private val recordsContainerMultiselectInteractor: RecordsContainerMultiselectInteractor,
     private val dailyRecordFilterInteractor: DailyRecordFilterInteractor,
+    private val chartFilterChoicesInteractor: ChartFilterChoicesInteractor,
 ) {
 
     suspend fun getViewData(
@@ -89,11 +94,28 @@ class RecordsViewDataInteractor @Inject constructor(
         val recordTypes = orderedRecordTypes.associateBy(RecordType::id)
         val filterType = prefsInteractor.getListFilterType()
         val recordTags = recordTagInteractor.getAll()
+        val filteredIds = prefsInteractor.getListFilteredIds(filterType)
+        val isCalendarView = prefsInteractor.getShowRecordsCalendar()
+        val allChoicesHidden = !forSharing && filteredIds.isNotEmpty() &&
+            chartFilterChoicesInteractor.areAllChoicesHidden(
+                filterType = filterType,
+                existingIds = when (filterType) {
+                    ChartFilterType.ACTIVITY -> recordTypes.keys
+                    ChartFilterType.CATEGORY -> categoryInteractor.getAll().map(Category::id)
+                    ChartFilterType.RECORD_TAG -> recordTags.map(RecordTag::id)
+                },
+                filteredIds = filteredIds,
+                showUntracked = showUntrackedInRecords,
+            )
+        if (allChoicesHidden && !isCalendarView) {
+            return@withContext RecordsState.RecordsData(
+                data = listOf(recordsViewDataMapper.mapToAllRecordsFilteredOut()),
+            )
+        }
+
         val goals = recordTypeGoalInteractor.getAllTypeGoals().groupBy { it.idData.value }
         val runningRecords = runningRecordInteractor.getAll()
         val recordTypeCategories = suspend { recordTypeCategoryInteractor.getAll() }
-        val filteredIds = prefsInteractor.getListFilteredIds(filterType)
-        val isCalendarView = prefsInteractor.getShowRecordsCalendar()
         val daysInCalendar = if (isCalendarView) {
             prefsInteractor.getDaysInCalendar()
         } else {
@@ -154,6 +176,7 @@ class RecordsViewDataInteractor @Inject constructor(
                     showSeconds = showSeconds,
                     isMilitary = isMilitary,
                     multiSelectedIds = multiSelectedIds,
+                    allChoicesHidden = allChoicesHidden,
                 )
             } else {
                 mapRecordsData(
@@ -176,6 +199,7 @@ class RecordsViewDataInteractor @Inject constructor(
         showSeconds: Boolean,
         isMilitary: Boolean,
         multiSelectedIds: List<MultiSelectedRecordId>,
+        allChoicesHidden: Boolean,
     ): RecordsState.CalendarData.Data {
         val currentTime = if (shift == 0) {
             timeMapper.mapFromStartOfDay(
@@ -228,7 +252,12 @@ class RecordsViewDataInteractor @Inject constructor(
                     isMilitary = isMilitary,
                 )
             }
-            .let(RecordsState.CalendarData::Data)
+            .let {
+                RecordsState.CalendarData.Data(
+                    data = it,
+                    allChoicesHidden = allChoicesHidden,
+                )
+            }
     }
 
     private suspend fun mapRecordsData(

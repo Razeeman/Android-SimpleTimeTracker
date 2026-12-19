@@ -188,6 +188,7 @@ class StatisticsViewModel @Inject constructor(
             filteredTypeIds = prefsInteractor.getFilteredTypes(),
             filteredCategoryIds = prefsInteractor.getFilteredCategories(),
             filteredTagIds = prefsInteractor.getFilteredTags(),
+            showUntracked = prefsInteractor.getShowUntrackedInStatistics(),
         )
         router.navigate(params)
     }

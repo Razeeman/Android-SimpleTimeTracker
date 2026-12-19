@@ -282,6 +282,7 @@ Detta gör att du kan se hur mycket tid du spenderar på produktiva kontra icke-
     <string name="types_compare_hint">Jämförelse</string>
     <string name="types_filter_show_all">Visa alla</string>
     <string name="types_filter_hide_all">Göm alla</string>
+    <string name="all_records_filtered_out">Alla poster har filtrerats bort</string>
     <string name="show">Visa</string>
     <string name="hide">Dölj</string>
     <string name="chart_filter_type_hint">Filtertyp</string>

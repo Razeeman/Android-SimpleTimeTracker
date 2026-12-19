@@ -282,6 +282,7 @@ I <b>tag</b> ti permettono di aggiungere maggiori dettagli a un\'attività speci
     <string name="types_compare_hint">Confronto</string>
     <string name="types_filter_show_all">Mostra tutto</string>
     <string name="types_filter_hide_all">Nascondi tutto</string>
+    <string name="all_records_filtered_out">Il filtro nasconde tutti i record</string>
     <string name="show">Mostra</string>
     <string name="hide">Nascondi</string>
     <string name="chart_filter_type_hint">Tipo di filtro</string>

@@ -282,6 +282,7 @@ Acest lucru îți permite să vezi cât timp petreci în activități productive
     <string name="types_compare_hint">Comparație</string>
     <string name="types_filter_show_all">Arată toate</string>
     <string name="types_filter_hide_all">Ascunde toate</string>
+    <string name="all_records_filtered_out">Filtrul ascunde toate înregistrările</string>
     <string name="show">Afișează</string>
     <string name="hide">Ascunde</string>
     <string name="chart_filter_type_hint">Tip de filtru</string>

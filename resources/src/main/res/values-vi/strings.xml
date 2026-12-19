@@ -282,6 +282,7 @@
     <string name="types_compare_hint">So sánh</string>
     <string name="types_filter_show_all">Hiển thị tất cả</string>
     <string name="types_filter_hide_all">Ẩn tất cả</string>
+    <string name="all_records_filtered_out">Bộ lọc đã ẩn tất cả bản ghi</string>
     <string name="show">Hiển thị</string>
     <string name="hide">Ẩn</string>
     <string name="chart_filter_type_hint">Loại bộ lọc</string>
