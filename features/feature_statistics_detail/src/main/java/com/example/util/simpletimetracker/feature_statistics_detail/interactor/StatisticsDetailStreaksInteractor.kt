@@ -289,8 +289,8 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
 
         val viewData = mutableListOf<StatisticsDetailViewData.Item<*>>()
         viewData += streakGoalTypeData.mapItems()
-        viewData += streaks.mapItem()
         viewData += streakGoalSelectData.mapItems()
+        viewData += streaks.mapItem()
         viewData += completionViewData.mapItems()
         viewData += calendarViewData
         viewData += streaksListViewData
@@ -777,7 +777,8 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
         val value = streak.toString()
         val icon = resourceRepo.getDrawable(R.drawable.streak_fire)
             ?.mutate() ?: return value
-        icon.setTint(resourceRepo.getThemedAttr(R.attr.colorSecondary, isDarkTheme))
+        val tintAttr = if (streak > 0) R.attr.colorSecondary else R.attr.appTextPrimaryColor
+        icon.setTint(resourceRepo.getThemedAttr(tintAttr, isDarkTheme))
 
         // Use whitespace for both the gap and the span so the number is the only spoken text.
         val valueWithIcon = "$value\u00A0\u00A0".toSpannableString()
