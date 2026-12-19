@@ -596,6 +596,7 @@ Exemplo:<br/>
     <string name="statistics_detail_streaks_longest">Série mais longa</string>
     <string name="statistics_detail_streaks_current">Série atual</string>
     <string name="statistics_detail_streaks_days_tracked">Dias registrados</string>
+    <string name="statistics_detail_streaks_history_longest">Maior</string>
     <string name="statistics_detail_streaks_latest">Mais recentes</string>
     <string name="statistics_detail_streaks_any">Qualquer duração</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>

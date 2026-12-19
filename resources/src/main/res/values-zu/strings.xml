@@ -596,6 +596,7 @@ Isibonelo:<br/>
     <string name="statistics_detail_streaks_longest">Uchungechunge olude kakhulu</string>
     <string name="statistics_detail_streaks_current">Uchungechunge lwamanje</string>
     <string name="statistics_detail_streaks_days_tracked">Izinsuku ezirekhodiwe</string>
+    <string name="statistics_detail_streaks_history_longest">Olude kakhulu</string>
     <string name="statistics_detail_streaks_latest">Lakamuva</string>
     <string name="statistics_detail_streaks_any">Noma yisiphi isikhathi</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>

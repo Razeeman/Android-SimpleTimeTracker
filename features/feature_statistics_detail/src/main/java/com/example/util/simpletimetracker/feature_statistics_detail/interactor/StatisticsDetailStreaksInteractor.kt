@@ -374,7 +374,7 @@ class StatisticsDetailStreaksInteractor @Inject constructor(
 
     private fun mapToStreakTypeName(streaksType: StatisticsStreaksType): String {
         return when (streaksType) {
-            StatisticsStreaksType.LONGEST -> R.string.statistics_detail_streaks_longest
+            StatisticsStreaksType.LONGEST -> R.string.statistics_detail_streaks_history_longest
             StatisticsStreaksType.LATEST -> R.string.statistics_detail_streaks_latest
         }.let(resourceRepo::getString)
     }

@@ -1511,7 +1511,7 @@ class StatisticsDetailTest : BaseUiTest() {
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SeriesType)
         clickOnView(
             allOf(
-                withText(coreR.string.statistics_detail_streaks_longest),
+                withText(coreR.string.statistics_detail_streaks_history_longest),
                 isDescendantOfA(withTag(StatisticsDetailBlock.SeriesType)),
             ),
         )
