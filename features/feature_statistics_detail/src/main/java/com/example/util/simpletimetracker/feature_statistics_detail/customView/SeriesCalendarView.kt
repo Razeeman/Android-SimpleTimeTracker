@@ -12,18 +12,19 @@ import android.os.Parcelable
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import android.widget.OverScroller
 import androidx.annotation.ColorInt
+import androidx.core.content.withStyledAttributes
+import com.example.util.simpletimetracker.domain.base.Coordinates
+import com.example.util.simpletimetracker.domain.extension.orZero
+import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_views.SingleTapDetector
 import com.example.util.simpletimetracker.feature_views.SwipeDetector
-import com.example.util.simpletimetracker.feature_views.isHorizontal
-import com.example.util.simpletimetracker.domain.extension.orZero
-import com.example.util.simpletimetracker.domain.base.Coordinates
-import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_views.extension.dpToPx
+import com.example.util.simpletimetracker.feature_views.isHorizontal
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 import kotlinx.parcelize.Parcelize
-import androidx.core.content.withStyledAttributes
 
 class SeriesCalendarView @JvmOverloads constructor(
     context: Context,
@@ -51,6 +52,8 @@ class SeriesCalendarView @JvmOverloads constructor(
     private var dataColumnCount: Int = 0
     private var panFactor: Float = 0f
     private var lastPanFactor: Float = 0f
+    private var isFlingStoppedOnTouch: Boolean = false
+    private var didDragHorizontally: Boolean = false
     private var chartFullWidth: Float = 0f
     private var cellNotPresentColorAlpha = 0.2f
     private var cellPresentColorAlphaBase = 0.6f
@@ -75,7 +78,9 @@ class SeriesCalendarView @JvmOverloads constructor(
         context = context,
         onSlide = ::onSwipe,
         onSlideStop = ::onSwipeStop,
+        onFling = ::onFling,
     )
+    private val flingScroller = OverScroller(context)
 
     private val colorLevelAlphaMap: Map<ViewData.ColorLevel, Int> =
         ViewData.ColorLevel.entries.associateWith { getPresentCellFinalAlpha(it) }
@@ -121,17 +126,40 @@ class SeriesCalendarView @JvmOverloads constructor(
         drawSelectedCell(canvas)
     }
 
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        flingScroller.forceFinished(true)
+    }
+
+    override fun onDetachedFromWindow() {
+        flingScroller.forceFinished(true)
+        super.onDetachedFromWindow()
+    }
+
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         var handled = false
 
         when (event.action) {
-            MotionEvent.ACTION_DOWN -> handled = true
+            MotionEvent.ACTION_DOWN -> {
+                isFlingStoppedOnTouch = !flingScroller.isFinished
+                flingScroller.forceFinished(true)
+                didDragHorizontally = false
+                handled = true
+            }
         }
 
         return handled or
             singleTapDetector.onTouchEvent(event) or
             swipeDetector.onTouchEvent(event)
+    }
+
+    override fun computeScroll() {
+        if (flingScroller.computeScrollOffset()) {
+            panFactor = flingScroller.currX.toFloat().coerceIn(0f, getMaxPanAvailable())
+            lastPanFactor = panFactor
+            postInvalidateOnAnimation()
+        }
     }
 
     fun setClickListener(listener: (ViewData, Coordinates) -> Unit) {
@@ -142,6 +170,8 @@ class SeriesCalendarView @JvmOverloads constructor(
         viewData: List<ViewData>,
         rowsCount: Int,
     ) {
+        flingScroller.forceFinished(true)
+        didDragHorizontally = false
         if (data.size != viewData.size) {
             panFactor = 0f
             lastPanFactor = 0f
@@ -211,6 +241,9 @@ class SeriesCalendarView @JvmOverloads constructor(
     private fun calculateDimensions() {
         dataColumnCount = ceil(data.size.toFloat() / rowsCount).toInt()
         chartFullWidth = dataColumnCount * cellSize
+        val maxPan = getMaxPanAvailable()
+        panFactor = panFactor.coerceIn(0f, maxPan)
+        lastPanFactor = lastPanFactor.coerceIn(0f, maxPan)
     }
 
     private fun drawCells(canvas: Canvas, w: Float, h: Float) {
@@ -329,15 +362,16 @@ class SeriesCalendarView @JvmOverloads constructor(
     @Suppress("UNUSED_PARAMETER")
     private fun onSwipe(offset: Float, direction: SwipeDetector.Direction, event: MotionEvent) {
         if (direction.isHorizontal()) {
+            didDragHorizontally = true
             parent.requestDisallowInterceptTouchEvent(true)
-            panFactor = lastPanFactor + offset
-            coercePan()
+            panFactor = (lastPanFactor + offset).coerceIn(0f, getMaxPanAvailable())
             cancelSelectedCellAnimation()
             invalidate()
         }
     }
 
     private fun onClick(event: MotionEvent) {
+        if (isFlingStoppedOnTouch) return
         val x = event.x
         val y = event.y
 
@@ -368,8 +402,26 @@ class SeriesCalendarView @JvmOverloads constructor(
         lastPanFactor = panFactor
     }
 
-    private fun coercePan() {
-        panFactor = panFactor.coerceIn(0f, (chartFullWidth - width).coerceAtLeast(0f))
+    private fun onFling(velocity: Float, direction: SwipeDetector.Direction) {
+        if (!didDragHorizontally || !direction.isHorizontal()) return
+        val maxPan = getMaxPanAvailable()
+        val velocityX = velocity.toInt()
+        if (velocityX > 0 && panFactor >= maxPan) return
+        if (velocityX < 0 && panFactor <= 0f) return
+        if (velocityX == 0) return
+
+        flingScroller.fling(
+            panFactor.roundToInt(), 0, // Start x, y.
+            velocityX, 0, // Velocity x, y.
+            0, ceil(maxPan).toInt(), // Min, max x.
+            0, 0, // Min, max y.
+        )
+        postInvalidateOnAnimation()
+    }
+
+    private fun getMaxPanAvailable(): Float {
+        if (dataColumnCount <= columnsCount) return 0f
+        return (chartFullWidth - width).coerceAtLeast(0f)
     }
 
     private inner class Data(
