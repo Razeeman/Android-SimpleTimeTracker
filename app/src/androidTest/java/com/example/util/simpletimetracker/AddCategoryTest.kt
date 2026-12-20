@@ -266,11 +266,7 @@ class AddCategoryTest : BaseUiTest() {
         checkViewIsDisplayed(allOf(withId(changeCategoryR.id.previewChangeCategory), matcher))
 
     private fun openGoals() {
-        clickOnView(
-            allOf(
-                withId(changeCategoryR.id.tvChangeCategoryGoalHint),
-                withText(coreR.string.change_record_type_goal_time_hint),
-            ),
-        )
+        onView(withId(changeCategoryR.id.fieldChangeCategoryGoalTime)).perform(nestedScrollTo())
+        clickOnViewWithId(changeCategoryR.id.fieldChangeCategoryGoalTime)
     }
 }

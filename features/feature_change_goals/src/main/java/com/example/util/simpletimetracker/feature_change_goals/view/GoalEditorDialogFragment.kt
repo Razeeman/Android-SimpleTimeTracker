@@ -129,16 +129,17 @@ class GoalEditorDialogFragment : BaseBottomSheetFragment<Binding>(), DurationDia
 
         when (data.type) {
             GoalEditorViewData.Type.Duration -> {
-                tvChangeRecordTypeGoalDurationValue.text = data.value
+                tvChangeRecordTypeGoalDurationValue.text = data.duration
                 fieldChangeRecordTypeGoalDuration.isVisible = true
                 inputChangeRecordTypeGoalCount.isInvisible = true
             }
             GoalEditorViewData.Type.Count -> {
                 val editText = etChangeRecordTypeGoalCountValue
-                if (editText.text.toString() != data.value) {
+                val countText = viewModel.countText
+                if (editText.text.toString() != countText) {
                     val selection = editText.selectionStart.coerceAtLeast(0)
-                    editText.setText(data.value)
-                    editText.setSelection(selection.coerceAtMost(data.value.length))
+                    editText.setText(countText)
+                    editText.setSelection(selection.coerceAtMost(countText.length))
                 }
                 fieldChangeRecordTypeGoalDuration.isInvisible = true
                 inputChangeRecordTypeGoalCount.isVisible = true

@@ -107,7 +107,7 @@ class RecordsAllTest : BaseUiTest() {
 
         // Open records all
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
-        clickOnStatDetailRecycler(withPluralText(coreR.plurals.statistics_detail_times_tracked, 2))
+        clickOnStatDetailRecycler(recordsCountLabel(2))
 
         // Records shown
         checkViewIsDisplayed(firstRecord)
@@ -167,7 +167,13 @@ class RecordsAllTest : BaseUiTest() {
 
         fun checkPopupDay(block: StatisticsDetailBlock, label: Int, vararg comments: String) {
             scrollStatDetailRecyclerToTag(block)
-            clickOnStatDetailRecycler(allOf(isDescendantOfA(withTag(block)), withText(label)))
+            clickOnStatDetailRecycler(
+                allOf(
+                    isDescendantOfA(withTag(block)),
+                    withId(statisticsDetailR.id.containerStatisticsDetailCard),
+                    hasDescendant(withText(label)),
+                ),
+            )
             onView(allOf(withId(coreR.id.btnPopupAction), withText(coreR.string.statistics_detail_section_records)))
                 .inRoot(isPlatformPopup())
                 .perform(click())
@@ -238,11 +244,11 @@ class RecordsAllTest : BaseUiTest() {
         clickOnCurrentDate()
         clickOnViewWithText(coreR.string.range_overall)
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
-        checkViewIsDisplayed(allOf(withPluralText(coreR.plurals.statistics_detail_times_tracked, 2), hasSibling(withText("2"))))
+        checkViewIsDisplayed(allOf(recordsCountLabel(2), hasSibling(withText("2"))))
 
         // Open records all
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
-        clickOnStatDetailRecycler(withPluralText(coreR.plurals.statistics_detail_times_tracked, 2))
+        clickOnStatDetailRecycler(recordsCountLabel(2))
 
         // Records shown
         tryAction { checkViewIsDisplayed(firstRecord) }
@@ -270,7 +276,7 @@ class RecordsAllTest : BaseUiTest() {
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
         checkViewIsDisplayed(
             allOf(
-                withPluralText(coreR.plurals.statistics_detail_times_tracked, 1),
+                recordsCountLabel(1),
                 hasSibling(withText("1")),
             ),
         )
@@ -348,7 +354,7 @@ class RecordsAllTest : BaseUiTest() {
 
         // Open records all
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
-        clickOnStatDetailRecycler(withPluralText(coreR.plurals.statistics_detail_times_tracked, 2))
+        clickOnStatDetailRecycler(recordsCountLabel(2))
 
         // Records shown
         tryAction { checkViewIsDisplayed(firstRecord) }
@@ -386,7 +392,7 @@ class RecordsAllTest : BaseUiTest() {
         tryAction { clickOnCurrentDate() }
         tryAction { clickOnViewWithText(coreR.string.range_overall) }
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
-        clickOnStatDetailRecycler(withPluralText(coreR.plurals.statistics_detail_times_tracked, 1))
+        clickOnStatDetailRecycler(recordsCountLabel(1))
 
         // Check records
         val record1 = allOf(withText(name1), isCompletelyDisplayed())
@@ -409,7 +415,7 @@ class RecordsAllTest : BaseUiTest() {
 
         // Check records
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
-        clickOnStatDetailRecycler(withPluralText(coreR.plurals.statistics_detail_times_tracked, 2))
+        clickOnStatDetailRecycler(recordsCountLabel(2))
         checkViewIsDisplayed(record1)
         checkViewIsDisplayed(record2)
         checkViewDoesNotExist(record3)
@@ -424,10 +430,16 @@ class RecordsAllTest : BaseUiTest() {
 
         // Check records
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
-        clickOnStatDetailRecycler(withPluralText(coreR.plurals.statistics_detail_times_tracked, 0))
+        clickOnStatDetailRecycler(recordsCountLabel(0))
         checkViewDoesNotExist(record1)
         checkViewDoesNotExist(record2)
         checkViewDoesNotExist(record3)
         checkViewIsDisplayed(withText(coreR.string.no_data))
     }
+
+    private fun recordsCountLabel(count: Int) = allOf(
+        isDescendantOfA(withTag(StatisticsDetailBlock.Total)),
+        withId(statisticsDetailR.id.tvStatisticsDetailCardDescription),
+        withPluralText(coreR.plurals.statistics_detail_times_tracked, count),
+    )
 }

@@ -95,6 +95,7 @@ class StatisticsDetailTest : BaseUiTest() {
 
         NavUtils.openOptionsList()
         clickOnViewWithText(coreR.string.types_compare_hint)
+        clickOnViewWithText(coreR.string.activity_hint)
         clickOnView(allOf(isDescendantOfA(withId(baseR.id.viewRecordTypeItem)), withText(comparison)))
         pressBack()
 
@@ -327,6 +328,7 @@ class StatisticsDetailTest : BaseUiTest() {
             rangeId = coreR.string.statistics_detail_chart_weekly,
             average = "3$hourString 0$minuteString",
             averageNonEmpty = "3$hourString 0$minuteString",
+            showNonEmpty = true,
         )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
         checkCard(coreR.string.statistics_detail_total_duration, "6$hourString 0$minuteString")
@@ -370,6 +372,7 @@ class StatisticsDetailTest : BaseUiTest() {
             rangeId = coreR.string.statistics_detail_chart_monthly,
             average = "5$hourString 0$minuteString",
             averageNonEmpty = "5$hourString 0$minuteString",
+            showNonEmpty = true,
         )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
         checkCard(coreR.string.statistics_detail_total_duration, "10$hourString 0$minuteString")
@@ -419,6 +422,7 @@ class StatisticsDetailTest : BaseUiTest() {
             rangeId = coreR.string.statistics_detail_chart_yearly,
             average = "7$hourString 30$minuteString",
             averageNonEmpty = "7$hourString 30$minuteString",
+            showNonEmpty = true,
         )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
         checkCard(coreR.string.statistics_detail_total_duration, "15$hourString 0$minuteString")
@@ -576,6 +580,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -671,6 +676,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -762,6 +768,7 @@ class StatisticsDetailTest : BaseUiTest() {
 
         NavUtils.openOptionsList()
         clickOnViewWithText(coreR.string.types_compare_hint)
+        clickOnViewWithText(coreR.string.activity_hint)
         clickOnView(allOf(isDescendantOfA(withId(baseR.id.viewRecordTypeItem)), withText(comparison)))
         pressBack()
 
@@ -1003,6 +1010,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -1020,11 +1028,12 @@ class StatisticsDetailTest : BaseUiTest() {
         clickOnNextDate()
         checkOverviewChart(StatisticsDetailBlock.ChartData, isEmpty = true)
         checkEmptyStatistics()
-        clickOnPrevDate()
+        clickOnCurrentDate()
         checkOverviewChart(StatisticsDetailBlock.ChartData, isEmpty = false)
 
         NavUtils.openOptionsList()
         clickOnViewWithText(coreR.string.types_compare_hint)
+        clickOnViewWithText(coreR.string.activity_hint)
         clickOnView(allOf(isDescendantOfA(withId(baseR.id.viewRecordTypeItem)), withText(comparison)))
         pressBack()
 
@@ -1148,6 +1157,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -1280,6 +1290,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -1378,6 +1389,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -1485,7 +1497,9 @@ class StatisticsDetailTest : BaseUiTest() {
         ).check { view, exception ->
             if (exception != null) throw exception
             val text = (view as TextView).text as Spanned
-            val icon = text.getSpans(0, text.length, ImageSpan::class.java).single()
+            val icons = text.getSpans(0, text.length, ImageSpan::class.java)
+            assertEquals(1, icons.size)
+            val icon = icons[0]
             val iconStart = text.getSpanStart(icon)
             assertEquals("3", text.subSequence(0, iconStart).trim().toString())
             assertEquals(text.length, text.getSpanEnd(icon))
@@ -1504,7 +1518,8 @@ class StatisticsDetailTest : BaseUiTest() {
             if (exception != null) throw exception
             val progressBar = view as LinearProgressIndicator
             assertEquals(889, progressBar.progress)
-            assertEquals(expectedColor, progressBar.indicatorColor.single())
+            assertEquals(1, progressBar.indicatorColor.size)
+            assertEquals(expectedColor, progressBar.indicatorColor[0])
         }
 
         // Streak type
@@ -1851,11 +1866,10 @@ class StatisticsDetailTest : BaseUiTest() {
             withId(statisticsDetailR.id.tvStatisticsDetailBarChartEmpty),
             withText(coreR.string.no_data),
         )
+        checkViewIsDisplayed(chart)
         if (isEmpty) {
             checkViewIsDisplayed(emptyLabel)
-            checkViewIsNotDisplayed(chart)
         } else {
-            checkViewIsDisplayed(chart)
             checkViewIsNotDisplayed(emptyLabel)
         }
     }
@@ -1909,6 +1923,7 @@ class StatisticsDetailTest : BaseUiTest() {
         average: String = "",
         checkAverage: Boolean = true,
         averageNonEmpty: String,
+        showNonEmpty: Boolean = !checkAverage || average != averageNonEmpty,
     ) {
         checkRangeAverages(
             block = StatisticsDetailBlock.RangeAverages,
@@ -1916,6 +1931,7 @@ class StatisticsDetailTest : BaseUiTest() {
             rangeId = rangeId,
             average = average.takeIf { checkAverage },
             averageNonEmpty = averageNonEmpty,
+            showNonEmpty = showNonEmpty,
         )
     }
 
@@ -1983,7 +1999,12 @@ class StatisticsDetailTest : BaseUiTest() {
 
     private fun checkAllRecords(count: Int, viewCount: Int) {
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
-        clickOnStatDetailRecycler(withPluralText(R.plurals.statistics_detail_times_tracked, count))
+        clickOnStatDetailRecycler(
+            allOf(
+                isDescendantOfA(withTag(StatisticsDetailBlock.Total)),
+                withPluralText(R.plurals.statistics_detail_times_tracked, count),
+            ),
+        )
         tryAction {
             onView(withId(recordsAllR.id.rvRecordsAllList))
                 .check(recyclerItemCount(viewCount))

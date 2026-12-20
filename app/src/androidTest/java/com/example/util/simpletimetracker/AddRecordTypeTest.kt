@@ -224,11 +224,7 @@ class AddRecordTypeTest : BaseUiTest() {
         checkViewIsDisplayed(allOf(withId(changeRecordTypeR.id.previewChangeRecordType), matcher))
 
     private fun openGoals() {
-        clickOnView(
-            allOf(
-                withId(changeRecordTypeR.id.tvChangeRecordTypeGoalHint),
-                withText(coreR.string.change_record_type_goal_time_hint),
-            ),
-        )
+        onView(withId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)).perform(nestedScrollTo())
+        clickOnViewWithId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)
     }
 }

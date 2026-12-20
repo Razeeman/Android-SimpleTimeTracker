@@ -78,12 +78,13 @@ class StatisticsDetailSectionOrderTest : BaseUiTest() {
         assertEquals("", prefsRepo.statisticsDetailSectionOrder)
 
         val savedOrder = "1,0,2,3,4,5,6,7"
-        rotateToLandscape()
+        rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
         checkSheetOrder(swappedOrder)
         tryAction { assertEquals(savedOrder, prefsRepo.statisticsDetailSectionOrder) }
 
         pressBack()
         checkDetailOrder(swappedOrder.filter { it in defaultVisibleSections })
+        rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, Configuration.ORIENTATION_PORTRAIT)
         openReorderSheet()
         checkSheetOrder(swappedOrder)
         activityScenarioRule.scenario.close()
@@ -122,7 +123,7 @@ class StatisticsDetailSectionOrderTest : BaseUiTest() {
         dragSecondSectionToTop()
         checkSheetOrder(swappedOrder)
 
-        rotateToLandscape()
+        rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
         checkSheetOrder(swappedOrder)
         tryAction {
             assertEquals(swappedOrder, runBlocking { prefsInteractor.getStatisticsDetailSectionOrder() })
@@ -194,13 +195,13 @@ class StatisticsDetailSectionOrderTest : BaseUiTest() {
         clickOnViewWithText(coreR.string.range_overall)
     }
 
-    private fun rotateToLandscape() {
+    private fun rotate(requestedOrientation: Int, expectedOrientation: Int) {
         val scenario = activityScenarioRule.scenario
-        scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+        scenario.onActivity { it.requestedOrientation = requestedOrientation }
         tryAction {
             var orientation = Configuration.ORIENTATION_UNDEFINED
             scenario.onActivity { orientation = it.resources.configuration.orientation }
-            assertEquals(Configuration.ORIENTATION_LANDSCAPE, orientation)
+            assertEquals(expectedOrientation, orientation)
         }
     }
 
@@ -217,7 +218,8 @@ class StatisticsDetailSectionOrderTest : BaseUiTest() {
                 val recycler = view as RecyclerView
                 val from = recycler.findViewHolderForAdapterPosition(1)!!.itemView
                 val to = recycler.findViewHolderForAdapterPosition(0)!!.itemView
-                val offset = (from.top + from.height / 2) - (to.top + to.height / 2)
+                // ItemTouchHelper swaps when the dragged row crosses the target row's top.
+                val offset = from.top - to.top + to.height / 3
                 drag(Direction.UP, offset = offset).perform(uiController, from)
             }
         })

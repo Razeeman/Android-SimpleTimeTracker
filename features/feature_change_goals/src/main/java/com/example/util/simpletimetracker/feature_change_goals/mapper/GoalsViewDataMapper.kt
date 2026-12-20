@@ -83,7 +83,6 @@ class GoalsViewDataMapper @Inject constructor(
 
     fun mapGoalEditorViewData(
         state: GoalEditorData,
-        countText: String,
         isDarkTheme: Boolean,
         firstDayOfWeek: DayOfWeek,
     ): GoalEditorViewData {
@@ -103,11 +102,9 @@ class GoalsViewDataMapper @Inject constructor(
         }
         val typeSelectedPosition = availableGoalTypes.indexOf(goalViewData)
             .takeUnless { it == -1 }.orZero()
-        val value = when (goal) {
-            is RecordTypeGoal.Type.Duration -> goal.value.takeIf { it > 0L }
-                ?.let { timeMapper.formatDuration(it) }.orEmpty()
-            is RecordTypeGoal.Type.Count -> countText
-        }
+        val duration = (goal as? RecordTypeGoal.Type.Duration)?.value
+            ?.takeIf { it > 0L }
+            ?.let(timeMapper::formatDuration).orEmpty()
         val typeItems = availableGoalTypes.map {
             when (it) {
                 is GoalEditorViewData.Type.Duration -> R.string.change_record_type_goal_duration
@@ -157,7 +154,7 @@ class GoalsViewDataMapper @Inject constructor(
             typeSelectedPosition = typeSelectedPosition,
             type = goalViewData,
             subtypeItems = subtypeItems,
-            value = value,
+            duration = duration,
             daysOfWeek = daysOfWeek,
         )
     }

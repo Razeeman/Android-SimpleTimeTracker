@@ -3,9 +3,11 @@ package com.example.util.simpletimetracker.utils
 import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
+import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.replaceText
 import androidx.test.espresso.contrib.PickerActions.setDate
 import androidx.test.espresso.contrib.PickerActions.setTime
+import androidx.test.espresso.matcher.RootMatchers.isPlatformPopup
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
@@ -216,12 +218,9 @@ object NavUtils {
                     isDisplayed(),
                 ),
             )
-            clickOnView(
-                allOf(
-                    withText(coreR.string.change_record_type_goal_count),
-                    isDisplayed(),
-                ),
-            )
+            onView(withText(coreR.string.change_record_type_goal_count))
+                .inRoot(isPlatformPopup())
+                .perform(click())
         }
 
         // Enter value

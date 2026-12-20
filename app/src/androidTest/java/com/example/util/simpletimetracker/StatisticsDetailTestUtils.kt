@@ -72,13 +72,14 @@ fun BaseUiTest.checkRangeAverages(
     rangeId: Int,
     average: String?,
     averageNonEmpty: String,
+    showNonEmpty: Boolean = average != averageNonEmpty,
 ) {
     checkStatisticsValueRow(
         block = block,
         label = getString(R.string.statistics_detail_range_averages_title, getString(rangeId)),
         value = average,
     )
-    if (average == averageNonEmpty) {
+    if (!showNonEmpty) {
         checkNoStatisticsValueRows(nonEmptyBlock)
     } else {
         checkStatisticsValueRow(
@@ -122,8 +123,10 @@ fun checkStatisticsValueRow(
             }
 
         if (comparisonBelow != null) {
-            val valueRow = valueView.parent as View
-            assertTrue(comparisonBelowView.top >= valueRow.bottom)
+            val primaryBottom = listOf(labelView, valueView, changeView)
+                .filter { it.visibility == View.VISIBLE }
+                .maxOf { it.bottom }
+            assertTrue(comparisonBelowView.top >= primaryBottom)
         }
     }
 }

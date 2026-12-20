@@ -25,6 +25,7 @@ import com.example.util.simpletimetracker.utils.clickOnView
 import com.example.util.simpletimetracker.utils.clickOnViewWithId
 import com.example.util.simpletimetracker.utils.clickOnViewWithText
 import com.example.util.simpletimetracker.utils.longClickOnView
+import com.example.util.simpletimetracker.utils.scrollRecyclerToView
 import com.example.util.simpletimetracker.utils.tryAction
 import com.example.util.simpletimetracker.utils.typeTextIntoView
 import com.example.util.simpletimetracker.utils.withCardColor
@@ -90,7 +91,10 @@ class ChangeRecordTest : BaseUiTest() {
         clickOnViewWithText(coreR.string.change_record_comment_field)
         clickOnViewWithText(coreR.string.change_record_type_field)
         clickOnRecyclerItem(changeRecordR.id.rvChangeRecordType, withText(name))
-        tryAction { clickOnRecyclerItem(changeRecordR.id.rvChangeRecordCategories, withText(tag1)) }
+        tryAction {
+            scrollRecyclerToView(changeRecordR.id.rvChangeRecordCategories, hasDescendant(withText(tag1)))
+            clickOnRecyclerItem(changeRecordR.id.rvChangeRecordCategories, withText(tag1))
+        }
         clickOnViewWithText(coreR.string.change_record_tag_field)
         clickOnViewWithText(coreR.string.change_record_save)
         checkViewIsDisplayed(allOf(withText(fullName1), isCompletelyDisplayed()))
@@ -121,7 +125,10 @@ class ChangeRecordTest : BaseUiTest() {
         // Change item
         clickOnViewWithText(coreR.string.change_record_type_field)
         clickOnRecyclerItem(changeRecordR.id.rvChangeRecordType, withText(newName))
-        tryAction { clickOnRecyclerItem(changeRecordR.id.rvChangeRecordCategories, withText(tag2)) }
+        tryAction {
+            scrollRecyclerToView(changeRecordR.id.rvChangeRecordCategories, hasDescendant(withText(tag2)))
+            clickOnRecyclerItem(changeRecordR.id.rvChangeRecordCategories, withText(tag2))
+        }
         clickOnViewWithText(coreR.string.change_record_tag_field)
 
         val calendar = Calendar.getInstance().apply {

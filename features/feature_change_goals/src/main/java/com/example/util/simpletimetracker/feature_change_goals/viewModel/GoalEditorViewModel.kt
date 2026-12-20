@@ -49,13 +49,13 @@ class GoalEditorViewModel @Inject constructor(
     private var editorData: GoalEditorData = savedStateHandle.get<RecordTypeGoalParams>(DRAFT_TAG)
         ?.toModel() ?: initialGoal
 
-    private var countText: String
+    var countText: String
         get() {
             return savedStateHandle[COUNT_TEXT_TAG]
                 ?: (initialGoal.type as? Type.Count)?.value
                     ?.takeIf { it > 0L }?.toString().orEmpty()
         }
-        set(value) {
+        private set(value) {
             savedStateHandle[COUNT_TEXT_TAG] = value
         }
 
@@ -149,7 +149,6 @@ class GoalEditorViewModel @Inject constructor(
     private suspend fun loadViewData(): GoalEditorViewData {
         return goalsViewDataMapper.mapGoalEditorViewData(
             state = editorData,
-            countText = countText,
             isDarkTheme = prefsInteractor.getDarkMode(),
             firstDayOfWeek = prefsInteractor.getFirstDayOfWeek(),
         )
