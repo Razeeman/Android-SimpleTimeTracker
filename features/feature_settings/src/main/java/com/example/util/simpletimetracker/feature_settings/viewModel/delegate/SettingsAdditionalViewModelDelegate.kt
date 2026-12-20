@@ -9,12 +9,14 @@ import com.example.util.simpletimetracker.domain.extension.flip
 import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
 import com.example.util.simpletimetracker.domain.notifications.interactor.UpdateExternalViewsInteractor
 import com.example.util.simpletimetracker.domain.record.interactor.RecordsContainerUpdateInteractor
+import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_settings.R
 import com.example.util.simpletimetracker.feature_settings.api.OnSettingChangedInteractor
 import com.example.util.simpletimetracker.feature_settings.api.SettingsBlock
 import com.example.util.simpletimetracker.feature_settings.interactor.SettingsAdditionalViewDataInteractor
 import com.example.util.simpletimetracker.feature_settings.mapper.SettingsAutomatedTrackingMapper
 import com.example.util.simpletimetracker.feature_settings.mapper.SettingsMapper
+import com.example.util.simpletimetracker.feature_settings.model.OptionsContent
 import com.example.util.simpletimetracker.feature_settings.model.SettingsDialogTags
 import com.example.util.simpletimetracker.navigation.Router
 import com.example.util.simpletimetracker.navigation.params.screen.ActivitySuggestionsParams
@@ -56,13 +58,21 @@ class SettingsAdditionalViewModelDelegate @Inject constructor(
         )
     }
 
+    override suspend fun getSheetViewData(content: OptionsContent): List<ViewHolderType>? {
+        return when (content) {
+            OptionsContent.AdditionalAutomatedTracking -> settingsAdditionalViewDataInteractor.executeAutomatedTrackingOptions()
+            else -> null
+        }
+    }
+
     override fun onBlockClicked(block: SettingsBlock) {
         when (block) {
             SettingsBlock.AdditionalCollapse -> onCollapseClick()
             SettingsBlock.AdditionalIgnoreShort -> onIgnoreShortRecordsClicked()
             SettingsBlock.AdditionalShiftStartOfDay -> onStartOfDayClicked()
             SettingsBlock.AdditionalShiftStartOfDayButton -> onStartOfDaySignClicked()
-            SettingsBlock.AdditionalAutomatedTracking -> onAutomatedTrackingHelpClick()
+            SettingsBlock.AdditionalAutomatedTracking -> onAutomatedTrackingClick()
+            SettingsBlock.AdditionalAutomatedTrackingHelp -> onAutomatedTrackingHelpClick()
             SettingsBlock.AdditionalShowTagSelection -> onShowRecordTagSelectionClicked()
             SettingsBlock.AdditionalCloseAfterOneTag -> onRecordTagSelectionCloseClicked()
             SettingsBlock.AdditionalCloseAfterOneTagExcludeActivities -> onCloseAfterOneTagExcludeActivitiesClicked()
@@ -317,6 +327,10 @@ class SettingsAdditionalViewModelDelegate @Inject constructor(
 
     private fun onShortcutsClick() {
         router.navigate(ShortcutsParams)
+    }
+
+    private fun onAutomatedTrackingClick() {
+        parent?.openOptions(OptionsContent.AdditionalAutomatedTracking)
     }
 
     private fun onAutomatedTrackingHelpClick() {

@@ -88,6 +88,11 @@ object NavUtils {
         clickOnSettingsRecyclerText(coreR.string.settings_additional_title)
     }
 
+    fun openSettingsAutomatedTrackingOptions() {
+        scrollSettingsRecyclerToText(coreR.string.settings_automated_tracking)
+        clickOnSettingsRecyclerText(coreR.string.settings_automated_tracking)
+    }
+
     fun openSettingsBackup() {
         scrollSettingsRecyclerToText(coreR.string.settings_backup_title)
         clickOnSettingsRecyclerText(coreR.string.settings_backup_title)
