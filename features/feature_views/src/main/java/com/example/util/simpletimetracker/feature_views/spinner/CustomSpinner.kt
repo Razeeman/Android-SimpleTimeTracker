@@ -43,10 +43,12 @@ class CustomSpinner @JvmOverloads constructor(
         }
         adapter = ArrayAdapter(context, itemLayoutResId)
         binding.customSpinner.adapter = adapter
-        setOnClick {
-            isFromUser = true
-            binding.customSpinner.performClick()
-        }
+        setOnClick(::openDropdown)
+    }
+
+    fun openDropdown() {
+        isFromUser = true
+        binding.customSpinner.performClick()
     }
 
     fun setData(items: List<CustomSpinnerItem>, selectedPosition: Int) {

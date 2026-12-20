@@ -55,6 +55,21 @@ fun createRecordShortcutAdapterDelegate(
         onLongClick?.let { setOnLongClickWith(item, it) }
         onClickWithTransition?.let { setOnClick { onClickWithTransition(item, sharedElements) } }
         onLongClickWithTransition?.let { setOnLongClick { onLongClickWithTransition(item, sharedElements) } }
+        item.spinnerData?.let { binding.bindSpinnerClicks(it.openOnLongClick) }
         binding.btnItemSettings.setOnClick { onButtonClicked?.invoke(item) }
     }
+}
+
+private fun Binding.bindSpinnerClicks(openOnLongClick: Boolean) {
+    val card = viewRecordShortcutItem
+    val spinner = spinnerItemSettings
+
+    // Route touches on the spinner overlay through the card so it stays the shared element.
+    if (openOnLongClick) {
+        card.setOnLongClick(spinner::openDropdown)
+    } else {
+        card.setOnClick(spinner::openDropdown)
+    }
+    spinner.setOnClick { card.performClick() }
+    if (card.isLongClickable) spinner.setOnLongClick { card.performLongClick() }
 }

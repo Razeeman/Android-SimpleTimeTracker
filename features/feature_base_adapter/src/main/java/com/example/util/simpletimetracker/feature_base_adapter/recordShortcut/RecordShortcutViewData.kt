@@ -24,5 +24,6 @@ data class RecordShortcutViewData(
         val selectedPosition: Int,
         val processSameItemSelected: Boolean,
         val isButtonVisible: Boolean,
+        val openOnLongClick: Boolean,
     )
 }

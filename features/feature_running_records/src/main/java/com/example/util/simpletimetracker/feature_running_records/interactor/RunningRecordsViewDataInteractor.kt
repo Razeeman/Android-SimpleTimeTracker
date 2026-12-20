@@ -237,6 +237,7 @@ class RunningRecordsViewDataInteractor @Inject constructor(
             runningRecords = runningRecords,
             searchText = actualSearchText,
             isDarkTheme = isDarkTheme,
+            openSpinnerOnLongClick = startTimersByLongClick,
         )
 
         // Flexbox layout doesn't fully support clipToPadding = false.

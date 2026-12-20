@@ -71,8 +71,7 @@ class OnShortcutClickInteractorImpl @Inject constructor(
     private suspend fun executeSettingAction(
         target: RecordShortcut.Target.Setting,
     ): OnShortcutClickInteractor.ExecuteResult {
-        val action = target.action
-        return when (action) {
+        return when (val action = target.action) {
             is RecordShortcut.SettingAction.Toggle -> {
                 onQuickSettingClickInteractor.execute(action.type)
                 OnShortcutClickInteractor.ExecuteResult.DataChanged

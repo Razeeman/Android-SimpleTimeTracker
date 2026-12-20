@@ -106,10 +106,10 @@ class RunningRecordsViewModel @Inject constructor(
         sharedElements: Pair<Any, String>,
     ) = viewModelScope.launch {
         val startByLongClick = prefsInteractor.getStartTimerByLongClick()
-        if (!startByLongClick) {
-            onRecordTypeStart(item)
-        } else {
+        if (startByLongClick) {
             onRecordTypeEdit(item, sharedElements)
+        } else {
+            onRecordTypeStart(item)
         }
     }
 
@@ -139,10 +139,10 @@ class RunningRecordsViewModel @Inject constructor(
         sharedElements: Pair<Any, String>,
     ) = viewModelScope.launch {
         val startByLongClick = prefsInteractor.getStartTimerByLongClick()
-        if (!startByLongClick) {
-            onRecordTypeEdit(item, sharedElements)
-        } else {
+        if (startByLongClick) {
             onRecordTypeStart(item)
+        } else {
+            onRecordTypeEdit(item, sharedElements)
         }
     }
 
@@ -201,10 +201,10 @@ class RunningRecordsViewModel @Inject constructor(
         sharedElements: Pair<Any, String>,
     ) = viewModelScope.launch {
         val startByLongClick = prefsInteractor.getStartTimerByLongClick()
-        if (!startByLongClick) {
-            onRunningRecordStop(item)
-        } else {
+        if (startByLongClick) {
             onRunningRecordEdit(item, sharedElements)
+        } else {
+            onRunningRecordStop(item)
         }
     }
 
@@ -220,10 +220,10 @@ class RunningRecordsViewModel @Inject constructor(
         item: RecordWithHintViewData,
     ) = viewModelScope.launch {
         val startByLongClick = prefsInteractor.getStartTimerByLongClick()
-        if (!startByLongClick) {
-            onRecordStart(item)
-        } else {
+        if (startByLongClick) {
             onRecordEdit(item)
+        } else {
+            onRecordStart(item)
         }
     }
 
@@ -231,10 +231,10 @@ class RunningRecordsViewModel @Inject constructor(
         item: RecordWithHintViewData,
     ) = viewModelScope.launch {
         val startByLongClick = prefsInteractor.getStartTimerByLongClick()
-        if (!startByLongClick) {
-            onRecordEdit(item)
-        } else {
+        if (startByLongClick) {
             onRecordStart(item)
+        } else {
+            onRecordEdit(item)
         }
     }
 
@@ -279,10 +279,10 @@ class RunningRecordsViewModel @Inject constructor(
     ) {
         viewModelScope.launch {
             val startByLongClick = prefsInteractor.getStartTimerByLongClick()
-            if (!startByLongClick) {
-                onRunningRecordEdit(item, sharedElements)
-            } else {
+            if (startByLongClick) {
                 onRunningRecordStop(item)
+            } else {
+                onRunningRecordEdit(item, sharedElements)
             }
         }
     }
@@ -385,10 +385,10 @@ class RunningRecordsViewModel @Inject constructor(
         sharedElements: Pair<Any, String>?,
     ) = viewModelScope.launch {
         val startByLongClick = prefsInteractor.getStartTimerByLongClick()
-        if (!startByLongClick) {
-            onShortcutStart(item)
-        } else {
+        if (startByLongClick) {
             onShortcutEdit(item, sharedElements)
+        } else {
+            onShortcutStart(item)
         }
     }
 
@@ -397,10 +397,10 @@ class RunningRecordsViewModel @Inject constructor(
         sharedElements: Pair<Any, String>?,
     ) = viewModelScope.launch {
         val startByLongClick = prefsInteractor.getStartTimerByLongClick()
-        if (!startByLongClick) {
-            onShortcutEdit(item, sharedElements)
-        } else {
+        if (startByLongClick) {
             onShortcutStart(item)
+        } else {
+            onShortcutEdit(item, sharedElements)
         }
     }
 
