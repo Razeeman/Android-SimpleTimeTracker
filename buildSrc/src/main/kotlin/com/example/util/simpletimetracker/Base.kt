@@ -5,8 +5,8 @@ object Base {
     const val namespace = "com.example.util.simpletimetracker"
 
     // Raise by 2 to account for wear version code.
-    const val versionCode = 159
-    const val versionName = "1.62"
+    const val versionCode = 161
+    const val versionName = "1.63"
     const val minSDK = 24
     const val currentSDK = 36
 

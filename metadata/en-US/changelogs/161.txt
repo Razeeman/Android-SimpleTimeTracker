@@ -1,0 +1,6 @@
+- Redesign detailed statistics and allow reordering sections
+- Improve streaks, activity calendar, and chart interactions
+- Redesign goal editing
+- Show a message when all records are filtered out
+- Improve French and Traditional Chinese translations
+- General bug fixes and improvements
