@@ -1,6 +1,7 @@
 package com.example.util.simpletimetracker.domain.notifications.interactor
 
 import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
+import com.example.util.simpletimetracker.domain.record.interactor.RunningRecordInteractor
 import com.example.util.simpletimetracker.domain.widget.interactor.WidgetInteractor
 import com.example.util.simpletimetracker.domain.widget.model.WidgetType
 import kotlinx.coroutines.runBlocking
@@ -13,14 +14,16 @@ import org.mockito.kotlin.whenever
 class UpdateExternalViewsInteractorTest {
 
     private val prefsInteractor: PrefsInteractor = mock()
+    private val runningRecordInteractor: RunningRecordInteractor = mock()
     private val widgetInteractor: WidgetInteractor = mock()
+    private val notificationActivitySwitchInteractor: NotificationActivitySwitchInteractor = mock()
 
     private val subject = UpdateExternalViewsInteractor(
         recordTypeCategoryInteractor = mock(),
-        runningRecordInteractor = mock(),
+        runningRecordInteractor = runningRecordInteractor,
         filterActiveGoalsInteractor = mock(),
         notificationTypeInteractor = mock(),
-        notificationActivitySwitchInteractor = mock(),
+        notificationActivitySwitchInteractor = notificationActivitySwitchInteractor,
         notificationInactivityInteractor = mock(),
         notificationActivityInteractor = mock(),
         notificationGoalTimeInteractor = mock(),
@@ -30,6 +33,20 @@ class UpdateExternalViewsInteractorTest {
         wearInteractor = mock(),
         prefsInteractor = prefsInteractor,
     )
+
+    @Test
+    fun deletingArchivedActivityRefreshesLastRecordNotification(): Unit = runBlocking {
+        whenever(runningRecordInteractor.getAll()).thenReturn(emptyList())
+
+        subject.onTypeRemove(
+            typeId = 1L,
+            fromArchive = true,
+            removedGoalIds = emptyList(),
+            affectedCategoryIds = emptySet(),
+        )
+
+        verify(notificationActivitySwitchInteractor).updateNotification()
+    }
 
     @Test
     fun changingRecordActivityRefreshesSingleWidgetsForPreviousActivities(): Unit = runBlocking {
