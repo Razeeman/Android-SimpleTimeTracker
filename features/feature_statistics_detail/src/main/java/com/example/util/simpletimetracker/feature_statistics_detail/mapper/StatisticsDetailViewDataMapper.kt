@@ -2,6 +2,7 @@ package com.example.util.simpletimetracker.feature_statistics_detail.mapper
 
 import android.annotation.SuppressLint
 import android.graphics.Color
+import android.icu.util.Calendar
 import androidx.annotation.StringRes
 import com.example.util.simpletimetracker.core.extension.removeTrailingZeroes
 import com.example.util.simpletimetracker.core.mapper.CategoryViewDataMapper
@@ -534,6 +535,42 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         )
     }
 
+    fun mapToMonthlyChartViewData(
+        data: Map<Int, Float>,
+    ): StatisticsDetailChartViewData {
+        val calendar = timeMapper.newCalendar()
+        val year = calendar.get(Calendar.YEAR)
+        val monthLegends = (Calendar.JANUARY..Calendar.DECEMBER).map { month ->
+            calendar.clear()
+            // Use noon in the middle of the month to avoid month boundaries and DST changes at midnight.
+            calendar.set(year, month, 15, 12, 0, 0)
+            month to timeMapper.formatShortMonth(calendar.timeInMillis)
+        }
+
+        val viewData = monthLegends
+            .map { (month, legend) ->
+                BarChartView.ViewData(
+                    id = 0,
+                    value = listOf(data[month].orZero() to Color.TRANSPARENT),
+                    legend = legend,
+                )
+            }
+
+        return StatisticsDetailChartViewData(
+            data = viewData,
+            legendSuffix = SPLIT_CHART_LEGEND,
+            addLegendToSelectedBar = false,
+            shouldDrawHorizontalLegends = true,
+            showSelectedBarOnStart = false,
+            selectedBarPosition = null,
+            goalValues = emptyList(),
+            yAxisZoomed = false,
+            useSingleColor = true,
+            drawRoundCaps = true,
+            animate = OneShotValue(true),
+        )
+    }
+
     fun mapToSplitChartGroupingViewData(
         rangeLength: RangeLength,
         splitChartGrouping: SplitChartGrouping,
@@ -543,6 +580,7 @@ class StatisticsDetailViewDataMapper @Inject constructor(
             else -> listOf(
                 SplitChartGrouping.HOURLY,
                 SplitChartGrouping.DAILY,
+                SplitChartGrouping.MONTHLY,
             )
         }
 
@@ -1044,6 +1082,7 @@ class StatisticsDetailViewDataMapper @Inject constructor(
         return when (splitChartGrouping) {
             SplitChartGrouping.HOURLY -> R.string.statistics_detail_chart_hourly
             SplitChartGrouping.DAILY -> R.string.statistics_detail_chart_daily
+            SplitChartGrouping.MONTHLY -> R.string.statistics_detail_chart_monthly
         }.let(resourceRepo::getString)
     }
 

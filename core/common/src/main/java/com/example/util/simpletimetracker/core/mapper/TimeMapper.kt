@@ -527,16 +527,28 @@ class TimeMapper @Inject constructor(
         return year1 == year2 && day1 == day2
     }
 
-    fun sameHour(date1: Long, date2: Long, calendar: Calendar): Boolean {
+    fun sameDay(date1: Long, date2: Long, calendar: IcuCalendar): Boolean {
         calendar.apply { timeInMillis = date1 }
-        val year1: Int = calendar.get(Calendar.YEAR)
-        val day1: Int = calendar.get(Calendar.DAY_OF_YEAR)
-        val hour1: Int = calendar.get(Calendar.HOUR_OF_DAY)
+        val year1: Int = calendar.get(IcuCalendar.YEAR)
+        val day1: Int = calendar.get(IcuCalendar.DAY_OF_YEAR)
 
         calendar.apply { timeInMillis = date2 }
-        val year2: Int = calendar.get(Calendar.YEAR)
-        val day2: Int = calendar.get(Calendar.DAY_OF_YEAR)
-        val hour2: Int = calendar.get(Calendar.HOUR_OF_DAY)
+        val year2: Int = calendar.get(IcuCalendar.YEAR)
+        val day2: Int = calendar.get(IcuCalendar.DAY_OF_YEAR)
+
+        return year1 == year2 && day1 == day2
+    }
+
+    fun sameHour(date1: Long, date2: Long, calendar: IcuCalendar): Boolean {
+        calendar.apply { timeInMillis = date1 }
+        val year1: Int = calendar.get(IcuCalendar.YEAR)
+        val day1: Int = calendar.get(IcuCalendar.DAY_OF_YEAR)
+        val hour1: Int = calendar.get(IcuCalendar.HOUR_OF_DAY)
+
+        calendar.apply { timeInMillis = date2 }
+        val year2: Int = calendar.get(IcuCalendar.YEAR)
+        val day2: Int = calendar.get(IcuCalendar.DAY_OF_YEAR)
+        val hour2: Int = calendar.get(IcuCalendar.HOUR_OF_DAY)
 
         return year1 == year2 && day1 == day2 && hour1 == hour2
     }
