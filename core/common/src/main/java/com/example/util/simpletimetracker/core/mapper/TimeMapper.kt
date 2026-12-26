@@ -394,6 +394,9 @@ class TimeMapper @Inject constructor(
         var result = 0L
 
         calendar.firstDayOfWeek = toCalendarDayOfWeek(firstDayOfWeek)
+        // Depends on locale, if it is not 1 then the first days of January
+        // can be in the last week of the previous year.
+        calendar.minimalDaysInFirstWeek = 1
         calendar.timeInMillis = toTime
         result += if (calendarStep == Calendar.WEEK_OF_YEAR && isFirstWeekOfNextYear(calendar)) {
             calendar.getActualMaximum(Calendar.WEEK_OF_YEAR) + 1
