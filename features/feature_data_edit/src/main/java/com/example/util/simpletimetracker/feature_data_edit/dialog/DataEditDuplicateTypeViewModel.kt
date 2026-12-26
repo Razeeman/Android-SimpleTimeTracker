@@ -11,6 +11,7 @@ import com.example.util.simpletimetracker.core.repo.ResourceRepo
 import com.example.util.simpletimetracker.domain.activityFilter.interactor.ActivityFilterInteractor
 import com.example.util.simpletimetracker.domain.activitySuggestion.interactor.ActivitySuggestionInteractor
 import com.example.util.simpletimetracker.domain.category.interactor.RecordTypeCategoryInteractor
+import com.example.util.simpletimetracker.domain.notifications.interactor.UpdateExternalViewsInteractor
 import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
 import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTypeGoalInteractor
 import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTypeInteractor
@@ -39,6 +40,7 @@ class DataEditDuplicateTypeViewModel @Inject constructor(
     private val activityFilterInteractor: ActivityFilterInteractor,
     private val recordTypeViewDataMapper: RecordTypeViewDataMapper,
     private val activitySuggestionInteractor: ActivitySuggestionInteractor,
+    private val externalViewsInteractor: UpdateExternalViewsInteractor,
 ) : ViewModel() {
 
     val viewData: LiveData<List<ViewHolderType>> by lazy {
@@ -111,6 +113,12 @@ class DataEditDuplicateTypeViewModel @Inject constructor(
                 }
                 .takeIf { it.isNotEmpty() }
                 ?.let { activitySuggestionInteractor.add(it) }
+            externalViewsInteractor.onTypeAddOrChange(
+                typeId = addedId,
+                initialCategories = emptySet(),
+                removedCategories = emptySet(),
+                removedGoalIds = emptyList(),
+            )
             updateViewData()
         }
     }
