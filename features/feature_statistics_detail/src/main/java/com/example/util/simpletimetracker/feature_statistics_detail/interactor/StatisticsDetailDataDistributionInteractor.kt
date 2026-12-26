@@ -323,7 +323,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
             selectedBarPosition = selectedBarPosition,
             goalValues = emptyList(),
             yAxisZoomed = false,
-            useSingleColor = true,
+            useSingleColor = false,
             drawRoundCaps = true,
             animate = OneShotValue(animate),
         )
