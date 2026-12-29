@@ -21,16 +21,8 @@ class UntrackedRecordMapper @Inject constructor(
         val untrackedTimeEndRange = min(maxEnd, range.timeEnded)
         if (range.timeStarted > untrackedTimeEndRange) return emptyList()
 
-        return records
-            // Remove parts of the record that are not in the range
-            .map {
-                Range(
-                    max(it.timeStarted, untrackedTimeStart),
-                    min(it.timeEnded, untrackedTimeEndRange),
-                )
-            }
-            // Calculate uncovered ranges
-            .let { unCoveredRangesMapper.map(untrackedTimeStart, untrackedTimeEndRange, it) }
+        return unCoveredRangesMapper
+            .map(untrackedTimeStart, untrackedTimeEndRange, records)
             .filter { filter(it.duration, durationCutoff) }
     }
 
