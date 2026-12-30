@@ -5,11 +5,15 @@ import android.content.Context
 import android.content.Intent
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_CHANGE_RECORD
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_RECORD_EDIT_SUPPORT
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_REMOVE_RECORD
-import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_UPDATE_RECORD
-import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_UPDATE_RUNNING_RECORD
 import com.example.util.simpletimetracker.core.utils.EXTRA_ACTIVITY_NAME
+import com.example.util.simpletimetracker.core.utils.EXTRA_FIND_RECORD_MODE
 import com.example.util.simpletimetracker.core.utils.EXTRA_FIND_RECORD_TIME_STARTED
+import com.example.util.simpletimetracker.core.utils.EXTRA_FIND_RECORD_WITH_ACTIVITY_NAME
+import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_COMMENT
+import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_COMMENT_MODE
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_ID
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_TIME_ENDED
 import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_TIME_STARTED
@@ -28,11 +32,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/**
- * Covers ACTION_EXTERNAL_UPDATE_RECORD, ACTION_EXTERNAL_REMOVE_RECORD and
- * ACTION_EXTERNAL_UPDATE_RUNNING_RECORD end to end: sends the broadcast ordered, reads its
- * answer from the result data, and checks the records left.
- */
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 class ExternalRecordEditBroadcastTest : BaseUiTest() {
@@ -56,7 +55,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
         val record = records().single()
 
         val answer = send(
-            ACTION_EXTERNAL_UPDATE_RECORD,
+            ACTION_EXTERNAL_CHANGE_RECORD,
             EXTRA_RECORD_ID to record.id.toString(),
             EXTRA_FIND_RECORD_TIME_STARTED to start.toString(),
             EXTRA_ACTIVITY_NAME to "rest",
@@ -80,7 +79,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
         val record = records().single()
 
         val answer = send(
-            ACTION_EXTERNAL_UPDATE_RECORD,
+            ACTION_EXTERNAL_CHANGE_RECORD,
             EXTRA_RECORD_ID to record.id.toString(),
             EXTRA_RECORD_TIME_ENDED to (start + 2 * hour).toString(),
         )
@@ -100,7 +99,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
         val record = records().single()
 
         val answer = send(
-            ACTION_EXTERNAL_UPDATE_RECORD,
+            ACTION_EXTERNAL_CHANGE_RECORD,
             EXTRA_RECORD_ID to record.id.toString(),
             EXTRA_FIND_RECORD_TIME_STARTED to (start - 60_000).toString(),
             EXTRA_ACTIVITY_NAME to "rest",
@@ -117,12 +116,12 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
         val record = records().single()
 
         val backwards = send(
-            ACTION_EXTERNAL_UPDATE_RECORD,
+            ACTION_EXTERNAL_CHANGE_RECORD,
             EXTRA_RECORD_ID to record.id.toString(),
             EXTRA_RECORD_TIME_ENDED to (start - 1).toString(),
         )
         val unknown = send(
-            ACTION_EXTERNAL_UPDATE_RECORD,
+            ACTION_EXTERNAL_CHANGE_RECORD,
             EXTRA_RECORD_ID to record.id.toString(),
             EXTRA_ACTIVITY_NAME to "no such activity",
         )
@@ -134,8 +133,30 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
 
     @Test
     fun updateUnknownIdIsNotFound() {
-        assertEquals("not_found", send(ACTION_EXTERNAL_UPDATE_RECORD, EXTRA_RECORD_ID to "987654"))
-        assertEquals("not_found", send(ACTION_EXTERNAL_UPDATE_RECORD))
+        assertEquals("not_found", send(ACTION_EXTERNAL_CHANGE_RECORD, EXTRA_RECORD_ID to "987654"))
+    }
+
+    @Test
+    fun legacyCommentModesStillWork() {
+        testUtils.addActivity("work")
+        testUtils.addRunningRecord("work", timeStarted = start, comment = "old")
+        assertNull(send(ACTION_EXTERNAL_CHANGE_RECORD, EXTRA_RECORD_COMMENT to "new"))
+        send(ACTION_EXTERNAL_CHANGE_RECORD, EXTRA_RECORD_COMMENT_MODE to "append", EXTRA_RECORD_COMMENT to "!")
+        send(ACTION_EXTERNAL_CHANGE_RECORD, EXTRA_RECORD_COMMENT_MODE to "prefix", EXTRA_RECORD_COMMENT to "A ")
+        assertEquals("A new!", runningRecords().single().comment)
+    }
+
+    @Test
+    fun missingIdAndInvalidSelectorsNeverFallBackToCommentChanges() {
+        testUtils.addActivity("work")
+        testUtils.addRunningRecord("work", timeStarted = start, comment = "keep")
+        val before = runningRecords().single()
+        assertEquals("true", send(ACTION_EXTERNAL_QUERY_RECORD_EDIT_SUPPORT))
+        assertEquals("invalid", send(ACTION_EXTERNAL_CHANGE_RECORD, EXTRA_RECORD_TIME_STARTED to start.toString()))
+        assertEquals("invalid", send(ACTION_EXTERNAL_CHANGE_RECORD, EXTRA_ACTIVITY_NAME to "work"))
+        assertEquals("invalid", send(ACTION_EXTERNAL_CHANGE_RECORD, EXTRA_FIND_RECORD_TIME_STARTED to start.toString()))
+        assertEquals("invalid", send(ACTION_EXTERNAL_CHANGE_RECORD, EXTRA_RECORD_ID to "1", EXTRA_RECORD_COMMENT to "x"))
+        assertEquals(before, runningRecords().single())
     }
 
     @Test
@@ -188,8 +209,9 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
         testUtils.addRunningRecord("work", timeStarted = start, comment = "keep me")
 
         val answer = send(
-            ACTION_EXTERNAL_UPDATE_RUNNING_RECORD,
-            EXTRA_ACTIVITY_NAME to "work",
+            ACTION_EXTERNAL_CHANGE_RECORD,
+            EXTRA_FIND_RECORD_MODE to "current",
+            EXTRA_FIND_RECORD_WITH_ACTIVITY_NAME to "work",
             EXTRA_FIND_RECORD_TIME_STARTED to start.toString(),
             EXTRA_RECORD_TIME_STARTED to (start - hour).toString(),
         )
@@ -208,8 +230,9 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
         testUtils.addActivity("rest")
         testUtils.addRunningRecord("work", timeStarted = start)
         fun update(name: String, seen: Long, newStart: Long) = send(
-            ACTION_EXTERNAL_UPDATE_RUNNING_RECORD,
-            EXTRA_ACTIVITY_NAME to name,
+            ACTION_EXTERNAL_CHANGE_RECORD,
+            EXTRA_FIND_RECORD_MODE to "current",
+            EXTRA_FIND_RECORD_WITH_ACTIVITY_NAME to name,
             EXTRA_FIND_RECORD_TIME_STARTED to seen.toString(),
             EXTRA_RECORD_TIME_STARTED to newStart.toString(),
         )
@@ -242,7 +265,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
             setPackage(context.packageName)
             extras.forEach { (key, value) -> putExtra(key, value) }
         }.let { context.sendOrderedBroadcast(it, null, resultReceiver, null, 0, null, null) }
-        latch.await(5, TimeUnit.SECONDS)
+        assertTrue("Timed out waiting for $action", latch.await(5, TimeUnit.SECONDS))
         return data
     }
 }

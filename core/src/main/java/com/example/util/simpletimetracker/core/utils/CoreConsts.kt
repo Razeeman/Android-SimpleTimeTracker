@@ -16,12 +16,9 @@ const val ACTION_EXTERNAL_RESTART_ACTIVITY = "com.razeeman.util.simpletimetracke
 const val ACTION_EXTERNAL_ADD_RECORD = "com.razeeman.util.simpletimetracker.ACTION_ADD_RECORD"
 const val ACTION_EXTERNAL_CHANGE_RECORD = "com.razeeman.util.simpletimetracker.ACTION_CHANGE_RECORD"
 
-// Change or remove one finished record, found by its id (as in ACTION_QUERY_RECORDS),
-// or move the start of a running one, found by its activity's name.
-// All answer in the result data: ok, not_found or invalid.
-const val ACTION_EXTERNAL_UPDATE_RECORD = "com.razeeman.util.simpletimetracker.ACTION_UPDATE_RECORD"
+// Check for extended edits before sending them to an older comment-only receiver.
+const val ACTION_EXTERNAL_QUERY_RECORD_EDIT_SUPPORT = "com.razeeman.util.simpletimetracker.ACTION_QUERY_RECORD_EDIT_SUPPORT"
 const val ACTION_EXTERNAL_REMOVE_RECORD = "com.razeeman.util.simpletimetracker.ACTION_REMOVE_RECORD"
-const val ACTION_EXTERNAL_UPDATE_RUNNING_RECORD = "com.razeeman.util.simpletimetracker.ACTION_UPDATE_RUNNING_RECORD"
 
 const val ACTION_EXTERNAL_CREATE_RECORD_TAG = "com.razeeman.util.simpletimetracker.ACTION_CREATE_TAG"
 const val ACTION_EXTERNAL_AUTOMATIC_BACKUP = "com.razeeman.util.simpletimetracker.ACTION_EXTERNAL_AUTOMATIC_BACKUP"
@@ -40,9 +37,8 @@ val EXTERNAL_ACTIONS = setOf(
     ACTION_EXTERNAL_RESTART_ACTIVITY,
     ACTION_EXTERNAL_ADD_RECORD,
     ACTION_EXTERNAL_CHANGE_RECORD,
-    ACTION_EXTERNAL_UPDATE_RECORD,
+    ACTION_EXTERNAL_QUERY_RECORD_EDIT_SUPPORT,
     ACTION_EXTERNAL_REMOVE_RECORD,
-    ACTION_EXTERNAL_UPDATE_RUNNING_RECORD,
     ACTION_EXTERNAL_CREATE_RECORD_TAG,
     ACTION_EXTERNAL_AUTOMATIC_BACKUP,
     ACTION_EXTERNAL_AUTOMATIC_EXPORT,

@@ -10,6 +10,7 @@ import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_AUTOMATIC_E
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_CHANGE_RECORD
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_CREATE_RECORD_TAG
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_ACTIVITIES
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_RECORD_EDIT_SUPPORT
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_RECORDS
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_RUNNING
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_STATISTICS
@@ -20,8 +21,6 @@ import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_ACTIVI
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_ALL_ACTIVITIES
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_LONGEST_ACTIVITY
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_STOP_SHORTEST_ACTIVITY
-import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_UPDATE_RECORD
-import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_UPDATE_RUNNING_RECORD
 import com.example.util.simpletimetracker.core.utils.EXTERNAL_ACTIONS
 import com.example.util.simpletimetracker.core.utils.EXTRA_ACTIVITY_NAME
 import com.example.util.simpletimetracker.core.utils.EXTRA_ANSWER_TYPE
@@ -40,6 +39,7 @@ import com.example.util.simpletimetracker.core.utils.EXTRA_RECORD_TYPE_ICON
 import com.example.util.simpletimetracker.core.utils.EXTRA_REQUEST_ID
 import com.example.util.simpletimetracker.core.utils.EXTRA_REQUEST_RESPONSE
 import com.example.util.simpletimetracker.core.utils.EXTRA_SHIFT
+import com.example.util.simpletimetracker.domain.notifications.model.ExternalActionFindRecordMode
 import com.example.util.simpletimetracker.feature_notification.automaticBackup.controller.AutomaticBackupBroadcastController
 import com.example.util.simpletimetracker.feature_notification.automaticExport.controller.AutomaticExportBroadcastController
 import com.example.util.simpletimetracker.feature_notification.external.NotificationExternalBroadcastController
@@ -148,39 +148,14 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
                     tagNames = tagNames,
                 )
             }
-            ACTION_EXTERNAL_CHANGE_RECORD -> {
-                val findMode = intent.getStringExtra(EXTRA_FIND_RECORD_MODE)
-                val name = intent.getStringExtra(EXTRA_FIND_RECORD_WITH_ACTIVITY_NAME)
-                val comment = intent.getStringExtra(EXTRA_RECORD_COMMENT)
-                val commentMode = intent.getStringExtra(EXTRA_RECORD_COMMENT_MODE)
-                externalController.onActionExternalRecordChange(
-                    findMode = findMode,
-                    name = name,
-                    comment = comment,
-                    commentMode = commentMode,
-                )
-            }
-            // These answer in the result data: ok, not_found or invalid.
-            ACTION_EXTERNAL_UPDATE_RECORD -> {
-                return externalController.onActionExternalRecordUpdate(
-                    id = intent.getStringExtra(EXTRA_RECORD_ID),
-                    expectedTimeStarted = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED),
-                    name = intent.getStringExtra(EXTRA_ACTIVITY_NAME),
-                    timeStarted = intent.getStringExtra(EXTRA_RECORD_TIME_STARTED),
-                    timeEnded = intent.getStringExtra(EXTRA_RECORD_TIME_ENDED),
-                )
-            }
+            ACTION_EXTERNAL_QUERY_RECORD_EDIT_SUPPORT -> return "true"
+            ACTION_EXTERNAL_CHANGE_RECORD -> return changeRecord(intent)
             ACTION_EXTERNAL_REMOVE_RECORD -> {
+                val expected = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED)
+                if (intent.hasExtra(EXTRA_FIND_RECORD_TIME_STARTED) && expected == null) return "invalid"
                 return externalController.onActionExternalRecordRemove(
                     id = intent.getStringExtra(EXTRA_RECORD_ID),
-                    expectedTimeStarted = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED),
-                )
-            }
-            ACTION_EXTERNAL_UPDATE_RUNNING_RECORD -> {
-                return externalController.onActionExternalRunningRecordUpdate(
-                    name = intent.getStringExtra(EXTRA_ACTIVITY_NAME),
-                    expectedTimeStarted = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED),
-                    timeStarted = intent.getStringExtra(EXTRA_RECORD_TIME_STARTED),
+                    expectedTimeStarted = expected,
                 )
             }
             ACTION_EXTERNAL_CREATE_RECORD_TAG -> {
@@ -217,6 +192,55 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
             }
         }
         return null
+    }
+
+    private suspend fun changeRecord(intent: Intent): String? {
+        val findMode = intent.getStringExtra(EXTRA_FIND_RECORD_MODE)
+        val findName = intent.getStringExtra(EXTRA_FIND_RECORD_WITH_ACTIVITY_NAME)
+        val editFields = listOf(
+            EXTRA_RECORD_ID,
+            EXTRA_RECORD_TIME_STARTED,
+            EXTRA_RECORD_TIME_ENDED,
+            EXTRA_ACTIVITY_NAME,
+            EXTRA_FIND_RECORD_TIME_STARTED,
+        ).filter(intent::hasExtra)
+
+        // Only legacy requests may fall back to the current or last record.
+        if (editFields.isEmpty()) {
+            externalController.onActionExternalRecordChange(
+                findMode = findMode,
+                name = findName,
+                comment = intent.getStringExtra(EXTRA_RECORD_COMMENT),
+                commentMode = intent.getStringExtra(EXTRA_RECORD_COMMENT_MODE),
+            )
+            return null
+        }
+        if (intent.hasExtra(EXTRA_RECORD_COMMENT) || intent.hasExtra(EXTRA_RECORD_COMMENT_MODE)) return "invalid"
+        if (editFields.any { intent.getStringExtra(it) == null }) return "invalid"
+
+        val expected = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED)
+        val start = intent.getStringExtra(EXTRA_RECORD_TIME_STARTED)
+        val end = intent.getStringExtra(EXTRA_RECORD_TIME_ENDED)
+        val name = intent.getStringExtra(EXTRA_ACTIVITY_NAME)
+        if (intent.hasExtra(EXTRA_RECORD_ID)) {
+            if (intent.hasExtra(EXTRA_FIND_RECORD_MODE) || intent.hasExtra(EXTRA_FIND_RECORD_WITH_ACTIVITY_NAME)) {
+                return "invalid"
+            }
+            return externalController.onActionExternalRecordUpdate(
+                id = intent.getStringExtra(EXTRA_RECORD_ID),
+                expectedTimeStarted = expected,
+                name = name,
+                timeStarted = start,
+                timeEnded = end,
+            )
+        }
+        if (findMode != ExternalActionFindRecordMode.CURRENT.dataValue || findName == null) return "invalid"
+        if (start == null || name != null || end != null) return "invalid"
+        return externalController.onActionExternalRunningRecordUpdate(
+            name = findName,
+            expectedTimeStarted = expected,
+            timeStarted = start,
+        )
     }
 
     // Accepts both int and string extras, as string is the only option for adb.
