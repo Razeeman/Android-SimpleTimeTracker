@@ -466,6 +466,8 @@ If <b>\"%s\"</b> setting is enabled, app will send events on activity started or
     <string name="settings_automated_tracking_receive_queries_text"><![CDATA[
 If <b>\"%s\"</b> setting is enabled, app will respond with data to query broadcasts sent by third-party applications for automated tracking.<br/>
     ]]></string>
+    <string name="settings_automated_tracking_allow_record_edits">Allow external record edits</string>
+    <string name="settings_automated_tracking_allow_record_edits_hint">Any app can change or delete finished records and move the start of a running activity.</string>
     <string name="settings_automated_tracking_available_actions">Available actions:</string>
     <string name="settings_automated_tracking_available_events">Available events:</string>
     <string name="settings_automated_tracking_available_queries">Available queries:</string>

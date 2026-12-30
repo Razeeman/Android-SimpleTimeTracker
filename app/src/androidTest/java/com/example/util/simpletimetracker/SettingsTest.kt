@@ -2930,6 +2930,28 @@ class SettingsTest : BaseUiTest() {
     }
 
     @Test
+    fun automatedTrackingAllowRecordEdits() {
+        // Change setting
+        NavUtils.openSettingsScreen()
+        NavUtils.openSettingsAdditional()
+        NavUtils.openSettingsAutomatedTrackingOptions()
+        checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_allow_record_edits))
+        clickOnSettingsCheckboxBesideText(coreR.string.settings_automated_tracking_allow_record_edits)
+        checkCheckboxIsChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_allow_record_edits))
+        pressBack()
+
+        // Change setting back
+        NavUtils.openSettingsAutomatedTrackingOptions()
+        checkCheckboxIsChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_allow_record_edits))
+        clickOnSettingsCheckboxBesideText(coreR.string.settings_automated_tracking_allow_record_edits)
+        checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_allow_record_edits))
+        pressBack()
+        NavUtils.openSettingsAutomatedTrackingOptions()
+        checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_allow_record_edits))
+        pressBack()
+    }
+
+    @Test
     fun showFiltersOnMain() {
         val name = "ActivityFilter"
 

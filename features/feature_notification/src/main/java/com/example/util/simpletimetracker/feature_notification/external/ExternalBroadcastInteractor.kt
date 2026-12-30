@@ -15,6 +15,7 @@ import com.example.util.simpletimetracker.domain.notifications.interactor.Update
 import com.example.util.simpletimetracker.domain.notifications.model.ExternalActionCommentMode
 import com.example.util.simpletimetracker.domain.notifications.model.ExternalActionFindRecordMode
 import com.example.util.simpletimetracker.domain.notifications.model.ExternalCommandStatus
+import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
 import com.example.util.simpletimetracker.domain.record.model.Record
 import com.example.util.simpletimetracker.domain.record.model.RecordBase
 import com.example.util.simpletimetracker.domain.recordTag.interactor.RecordTagInteractor
@@ -39,6 +40,7 @@ class ExternalBroadcastInteractor @Inject constructor(
     private val recordTypeToTagInteractor: RecordTypeToTagInteractor,
     private val removeRecordMediator: RemoveRecordMediator,
     private val externalViewsInteractor: UpdateExternalViewsInteractor,
+    private val prefsInteractor: PrefsInteractor,
 ) {
 
     suspend fun onActionActivityStart(
@@ -227,6 +229,7 @@ class ExternalBroadcastInteractor @Inject constructor(
         timeStarted: String?,
         timeEnded: String?,
     ): String {
+        if (!prefsInteractor.getAutomatedTrackingAllowRecordEdits()) return ANSWER_DISABLED
         val record = findRecord(id, expectedTimeStarted) ?: return ANSWER_NOT_FOUND
         val typeId = if (name != null) getTypeIdByName(name) ?: return ANSWER_INVALID else record.typeId
         val newTimeStarted = if (timeStarted != null) parseTimestamp(timeStarted) ?: return ANSWER_INVALID else record.timeStarted
@@ -251,6 +254,7 @@ class ExternalBroadcastInteractor @Inject constructor(
         id: String?,
         expectedTimeStarted: String?,
     ): String {
+        if (!prefsInteractor.getAutomatedTrackingAllowRecordEdits()) return ANSWER_DISABLED
         val record = findRecord(id, expectedTimeStarted) ?: return ANSWER_NOT_FOUND
         removeRecordMediator.remove(
             recordIds = listOf(record.id),
@@ -272,6 +276,7 @@ class ExternalBroadcastInteractor @Inject constructor(
         expectedTimeStarted: String?,
         timeStarted: String?,
     ): String {
+        if (!prefsInteractor.getAutomatedTrackingAllowRecordEdits()) return ANSWER_DISABLED
         val typeId = name?.let { getTypeIdByName(it) } ?: return ANSWER_NOT_FOUND
         val record = runningRecordInteractor.get(typeId) ?: return ANSWER_NOT_FOUND
         if (expectedTimeStarted != null && parseTimestamp(expectedTimeStarted) != record.timeStarted) {
@@ -397,5 +402,6 @@ class ExternalBroadcastInteractor @Inject constructor(
         private const val ANSWER_OK = "ok"
         private const val ANSWER_NOT_FOUND = "not_found"
         private const val ANSWER_INVALID = "invalid"
+        private const val ANSWER_DISABLED = "disabled"
     }
 }

@@ -83,6 +83,7 @@ class SettingsAdditionalViewModelDelegate @Inject constructor(
             SettingsBlock.AdditionalRetroactiveTrackingMode -> onRetroactiveTrackingModeClicked()
             SettingsBlock.AdditionalSendEvents -> onAutomatedTrackingSendEventsClicked()
             SettingsBlock.AdditionalReceiveQueries -> onAutomatedTrackingReceiveQueriesClicked()
+            SettingsBlock.AdditionalAllowRecordEdits -> onAutomatedTrackingAllowRecordEditsClicked()
             SettingsBlock.AdditionalKeepScreenOn -> onKeepScreenOnClicked()
             SettingsBlock.AdditionalStartTimerByLongClick -> onStartTimerByLongClickClicked()
             SettingsBlock.AdditionalDataEdit -> onDataEditClick()
@@ -292,6 +293,14 @@ class SettingsAdditionalViewModelDelegate @Inject constructor(
         delegateScope.launch {
             val newValue = !prefsInteractor.getAutomatedTrackingReceiveQueries()
             prefsInteractor.setAutomatedTrackingReceiveQueries(newValue)
+            parent?.updateContent()
+        }
+    }
+
+    private fun onAutomatedTrackingAllowRecordEditsClicked() {
+        delegateScope.launch {
+            val newValue = !prefsInteractor.getAutomatedTrackingAllowRecordEdits()
+            prefsInteractor.setAutomatedTrackingAllowRecordEdits(newValue)
             parent?.updateContent()
         }
     }

@@ -222,6 +222,12 @@ class SettingsAdditionalViewDataInteractor @Inject constructor(
                 subtitle = "",
                 isChecked = prefsInteractor.getAutomatedTrackingReceiveQueries(),
             ),
+            SettingsCheckboxViewData(
+                block = SettingsBlock.AdditionalAllowRecordEdits,
+                title = resourceRepo.getString(R.string.settings_automated_tracking_allow_record_edits),
+                subtitle = resourceRepo.getString(R.string.settings_automated_tracking_allow_record_edits_hint),
+                isChecked = prefsInteractor.getAutomatedTrackingAllowRecordEdits(),
+            ),
             SettingsTextViewData(
                 block = SettingsBlock.AdditionalAutomatedTrackingHelp,
                 title = resourceRepo.getString(R.string.help),

@@ -886,6 +886,14 @@ class PrefsInteractor @Inject constructor(
         prefsRepo.automatedTrackingReceiveQueries = value
     }
 
+    suspend fun getAutomatedTrackingAllowRecordEdits(): Boolean = withContext(Dispatchers.IO) {
+        prefsRepo.automatedTrackingAllowRecordEdits
+    }
+
+    suspend fun setAutomatedTrackingAllowRecordEdits(value: Boolean) = withContext(Dispatchers.IO) {
+        prefsRepo.automatedTrackingAllowRecordEdits = value
+    }
+
     suspend fun setWidget(widgetId: Int, recordType: Long) = withContext(Dispatchers.IO) {
         prefsRepo.setWidget(widgetId, recordType)
     }

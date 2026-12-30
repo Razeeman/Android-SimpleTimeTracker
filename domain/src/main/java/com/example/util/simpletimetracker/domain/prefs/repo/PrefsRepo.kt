@@ -180,6 +180,8 @@ interface PrefsRepo {
 
     var automatedTrackingReceiveQueries: Boolean
 
+    var automatedTrackingAllowRecordEdits: Boolean
+
     var automaticBackupUri: String
 
     var automaticBackupError: Boolean

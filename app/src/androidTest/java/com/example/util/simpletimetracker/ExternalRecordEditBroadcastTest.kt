@@ -48,7 +48,49 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
     private val start = (System.currentTimeMillis() - 3 * hour) / 1000 * 1000
 
     @Test
+    fun editsRequireExplicitOptInEvenWhenQueriesAreEnabled() {
+        runBlocking { prefsInteractor.setAutomatedTrackingReceiveQueries(true) }
+        testUtils.addActivity("work")
+        testUtils.addRecord("work", timeStarted = start, timeEnded = start + hour)
+        testUtils.addRunningRecord("work", timeStarted = start + hour)
+        val record = records().single()
+        val running = runningRecords().single()
+        val id = EXTRA_RECORD_ID to record.id.toString()
+
+        assertEquals("true", send(ACTION_EXTERNAL_QUERY_RECORD_EDIT_SUPPORT))
+        assertEquals(
+            "disabled",
+            send(ACTION_EXTERNAL_CHANGE_RECORD, id, EXTRA_RECORD_TIME_ENDED to (start + 600_000).toString()),
+        )
+        assertEquals(
+            "disabled",
+            send(
+                ACTION_EXTERNAL_CHANGE_RECORD,
+                EXTRA_FIND_RECORD_MODE to "current",
+                EXTRA_FIND_RECORD_WITH_ACTIVITY_NAME to "work",
+                EXTRA_RECORD_TIME_STARTED to (start + 2 * hour).toString(),
+            ),
+        )
+        assertEquals("disabled", send(ACTION_EXTERNAL_REMOVE_RECORD, id))
+        assertEquals(record, records().single())
+        assertEquals(running, runningRecords().single())
+    }
+
+    @Test
+    fun turningOffRecordEditsBlocksFurtherChanges() {
+        testUtils.addActivity("work")
+        testUtils.addRecord("work", timeStarted = start, timeEnded = start + hour)
+        val id = EXTRA_RECORD_ID to records().single().id.toString()
+        enableRecordEdits()
+        assertEquals("ok", send(ACTION_EXTERNAL_CHANGE_RECORD, id, EXTRA_RECORD_TIME_ENDED to (start + 600_000).toString()))
+        runBlocking { prefsInteractor.setAutomatedTrackingAllowRecordEdits(false) }
+        assertEquals("disabled", send(ACTION_EXTERNAL_REMOVE_RECORD, id))
+        assertEquals(start + 600_000, records().single().timeEnded)
+    }
+
+    @Test
     fun updateChangesActivityAndTimesAndKeepsComment() {
+        enableRecordEdits()
         testUtils.addActivity("work")
         testUtils.addActivity("rest")
         testUtils.addRecord("work", timeStarted = start, timeEnded = start + hour, comment = "keep me")
@@ -74,6 +116,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
 
     @Test
     fun updateOnlyWhatIsGiven() {
+        enableRecordEdits()
         testUtils.addActivity("work")
         testUtils.addRecord("work", timeStarted = start, timeEnded = start + hour)
         val record = records().single()
@@ -93,6 +136,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
 
     @Test
     fun updateFromOldDataChangesNothing() {
+        enableRecordEdits()
         testUtils.addActivity("work")
         testUtils.addActivity("rest")
         testUtils.addRecord("work", timeStarted = start, timeEnded = start + hour)
@@ -111,6 +155,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
 
     @Test
     fun updateRejectsEndBeforeStartAndUnknownActivity() {
+        enableRecordEdits()
         testUtils.addActivity("work")
         testUtils.addRecord("work", timeStarted = start, timeEnded = start + hour)
         val record = records().single()
@@ -133,6 +178,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
 
     @Test
     fun updateUnknownIdIsNotFound() {
+        enableRecordEdits()
         assertEquals("not_found", send(ACTION_EXTERNAL_CHANGE_RECORD, EXTRA_RECORD_ID to "987654"))
     }
 
@@ -148,6 +194,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
 
     @Test
     fun missingIdAndInvalidSelectorsNeverFallBackToCommentChanges() {
+        enableRecordEdits()
         testUtils.addActivity("work")
         testUtils.addRunningRecord("work", timeStarted = start, comment = "keep")
         val before = runningRecords().single()
@@ -161,6 +208,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
 
     @Test
     fun removeDeletesOnlyThatRecord() {
+        enableRecordEdits()
         testUtils.addActivity("work")
         testUtils.addRecord("work", timeStarted = start, timeEnded = start + hour)
         testUtils.addRecord("work", timeStarted = start + hour, timeEnded = start + 2 * hour)
@@ -178,6 +226,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
 
     @Test
     fun removeFromOldDataChangesNothing() {
+        enableRecordEdits()
         testUtils.addActivity("work")
         testUtils.addRecord("work", timeStarted = start, timeEnded = start + hour)
         val record = records().single()
@@ -194,6 +243,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
 
     @Test
     fun runningRecordIsNotARecord() {
+        enableRecordEdits()
         testUtils.addActivity("work")
         testUtils.addRunningRecord("work")
         val activityId = typeId("work")
@@ -205,6 +255,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
 
     @Test
     fun updateRunningMovesItsStartAndKeepsComment() {
+        enableRecordEdits()
         testUtils.addActivity("work")
         testUtils.addRunningRecord("work", timeStarted = start, comment = "keep me")
 
@@ -226,6 +277,7 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
 
     @Test
     fun updateRunningRejectsOldDataFutureStartAndWhatIsNotRunning() {
+        enableRecordEdits()
         testUtils.addActivity("work")
         testUtils.addActivity("rest")
         testUtils.addRunningRecord("work", timeStarted = start)
@@ -242,6 +294,10 @@ class ExternalRecordEditBroadcastTest : BaseUiTest() {
         assertEquals("not_found", update("nobody", start, start - hour))
         assertEquals("invalid", update("work", start, System.currentTimeMillis() + hour))
         assertEquals(start, runningRecords().single().timeStarted)
+    }
+
+    private fun enableRecordEdits() = runBlocking {
+        prefsInteractor.setAutomatedTrackingAllowRecordEdits(true)
     }
 
     private fun runningRecords(): List<RunningRecord> = runBlocking { runningRecordInteractor.getAll() }

@@ -416,6 +416,10 @@ class PrefsRepoImpl @Inject constructor(
         KEY_AUTOMATED_TRACKING_RECEIVE_QUERIES, false,
     )
 
+    override var automatedTrackingAllowRecordEdits: Boolean by prefs.delegate(
+        KEY_AUTOMATED_TRACKING_ALLOW_RECORD_EDITS, false,
+    )
+
     override var automaticBackupUri: String by prefs.delegate(
         KEY_AUTOMATIC_BACKUP_URI, "",
     )
@@ -863,6 +867,7 @@ class PrefsRepoImpl @Inject constructor(
         const val KEY_RECORD_TAG_SELECTION_CLOSE_AFTER_ONE = "recordTagSelectionCloseAfterOne"
         const val KEY_AUTOMATED_TRACKING_SEND_EVENTS = "automatedTrackingSendEvents"
         const val KEY_AUTOMATED_TRACKING_RECEIVE_QUERIES = "automatedTrackingReceiveQueries"
+        const val KEY_AUTOMATED_TRACKING_ALLOW_RECORD_EDITS = "automatedTrackingAllowRecordEdits"
         const val KEY_REPEAT_BUTTON_TYPE = "repeatButtonType"
         const val KEY_WIDGET_TRANSPARENCY_PERCENT = "widgetTransparencyPercent"
         const val KEY_ALWAYS_SHOW_WIDGET_ACTIVITY_COLORS = "alwaysShowWidgetActivityColors"
