@@ -20,4 +20,7 @@ sealed interface StatisticsDetailOptionsListItem : OptionsListParams.Item.Id {
 
     @Parcelize
     data object SelectRange : StatisticsDetailOptionsListItem, CommonOptionsListItem.SelectRange
+
+    @Parcelize
+    data object ReorderSections : StatisticsDetailOptionsListItem
 }

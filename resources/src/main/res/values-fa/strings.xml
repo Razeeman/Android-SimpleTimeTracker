@@ -282,6 +282,7 @@
     <string name="types_compare_hint">مقایسه</string>
     <string name="types_filter_show_all">نمایش همه</string>
     <string name="types_filter_hide_all">مخفی کردن همه</string>
+    <string name="all_records_filtered_out">همهٔ سوابق با فیلتر پنهان شده‌اند</string>
     <string name="show">نمایش</string>
     <string name="hide">مخفی کردن</string>
     <string name="chart_filter_type_hint">نوع فیلتر</string>
@@ -556,6 +557,16 @@
     <string name="partial_restore_filter_hint">انتخاب کنید کدام داده از فایل وارد شود.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">نمای کلی</string>
+    <string name="statistics_detail_section_records">سوابق</string>
+    <string name="statistics_detail_section_consistency">تداوم</string>
+    <string name="statistics_detail_section_time_patterns">الگوهای زمانی</string>
+    <string name="statistics_detail_section_related_activities">فعالیت‌های مرتبط</string>
+    <string name="statistics_detail_section_goals">اهداف</string>
+    <string name="statistics_detail_section_breakdown">توزیع</string>
+    <string name="statistics_detail_reorder_sections">تغییر ترتیب بخش‌ها</string>
+    <string name="statistics_detail_section_order_default">پیش‌فرض</string>
+
     <string name="statistics_detail_chart_hourly">هر ساعت</string>
     <string name="statistics_detail_chart_daily">هر روز</string>
     <string name="statistics_detail_chart_weekly">هر هفته</string>
@@ -574,32 +585,28 @@
 
     <string name="statistics_detail_total_duration">کل</string>
     <string name="statistics_detail_total_without_overlaps">بدون همپوشانی</string>
-    <string name="statistics_detail_record_length">طول تاریخچه</string>
     <string name="statistics_detail_shortest_record">کوتاه ترین</string>
     <string name="statistics_detail_average_record">متوسط</string>
     <string name="statistics_detail_longest_record">طولانی ترین</string>
-    <string name="statistics_detail_record_time">طول تاریخچه</string>
     <string name="statistics_detail_first_record">اولین</string>
     <string name="statistics_detail_last_record">آخرین</string>
     <string name="statistics_detail_record_span">بازه</string>
     <string name="statistics_detail_time_since">از زمان</string>
-    <string name="statistics_detail_streaks">ردیفی</string>
-    <string name="statistics_detail_streaks_longest">طولانی ترین</string>
-    <string name="statistics_detail_streaks_current">فعلی</string>
-    <string name="statistics_detail_streaks_completion">نرخ تکمیل</string>
-    <string name="statistics_detail_streaks_completion_percentage">درصد</string>
-    <string name="statistics_detail_streaks_completion_count">شمردن</string>
+    <string name="statistics_detail_activity_calendar">تقویم فعالیت‌ها</string>
+    <string name="statistics_detail_streaks_history">تاریخچهٔ دنباله‌ها</string>
+    <string name="statistics_detail_streaks_longest">طولانی‌ترین دنباله</string>
+    <string name="statistics_detail_streaks_current">دنبالهٔ فعلی</string>
+    <string name="statistics_detail_streaks_days_tracked">روزهای ثبت‌شده</string>
+    <string name="statistics_detail_streaks_history_longest">طولانی ترین</string>
     <string name="statistics_detail_streaks_latest">آخرین</string>
     <string name="statistics_detail_streaks_any">هر مدت</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">توزیع</string>
     <string name="statistics_detail_data_split_pie_chart">دایره</string>
     <string name="statistics_detail_data_split_bar_chart">ستون ها</string>
-    <string name="statistics_detail_day_split_hint">پراکندگی روزانه</string>
     <string name="statistics_detail_duration_split_hint">پراکندگی طول تاریخچه</string>
     <string name="statistics_detail_next_activities_hint">برترین فعالیت های بعدی</string>
     <string name="statistics_detail_multitasking_activities_hint">چند کاره برتر</string>
-    <string name="statistics_detail_goals_hint">بیش از حد یا کسری هدف</string>
+    <string name="statistics_detail_goals_hint">اختلاف با هدف</string>
     <string name="statistics_detail_goals_excess">مازاد</string>
     <string name="statistics_detail_goals_deficit">کسری</string>
     <string name="statistics_detail_goals_balance">مانده</string>

@@ -41,6 +41,7 @@ class StatisticsDetailOptionsListMapperImpl @Inject constructor(
             // Back to today will not work on overall range because of only one item in the list.
             StatisticsDetailOptionsListItem.BackToToday
                 .takeIf { rangeLength != RangeLength.All },
+            StatisticsDetailOptionsListItem.ReorderSections,
         ).filter {
             !filterHidden || it !in hiddenContainerOptions
         }.mapNotNull { id ->
@@ -49,9 +50,15 @@ class StatisticsDetailOptionsListMapperImpl @Inject constructor(
                 is StatisticsDetailOptionsListItem.SelectDate -> mapCommonItem(id)
                 is StatisticsDetailOptionsListItem.SelectRange -> mapCommonItem(id)
                 is StatisticsDetailOptionsListItem.BackToToday -> mapCommonItem(id)
+                is StatisticsDetailOptionsListItem.ReorderSections,
+                -> OptionsListParams.Item(
+                    id = id,
+                    text = resourceRepo.getString(R.string.statistics_detail_reorder_sections),
+                    icon = R.drawable.ic_reorder_24px,
+                )
                 is StatisticsDetailOptionsListItem.Compare,
                 -> OptionsListParams.Item(
-                    id = StatisticsDetailOptionsListItem.Compare,
+                    id = id,
                     text = resourceRepo.getString(R.string.types_compare_hint),
                     icon = R.drawable.compare,
                 )
@@ -74,6 +81,7 @@ class StatisticsDetailOptionsListMapperImpl @Inject constructor(
             is ContainerOptionsModel.DetailedStatistics.SelectDate -> StatisticsDetailOptionsListItem.SelectDate
             is ContainerOptionsModel.DetailedStatistics.SelectRange -> StatisticsDetailOptionsListItem.SelectRange
             is ContainerOptionsModel.DetailedStatistics.BackToToday -> StatisticsDetailOptionsListItem.BackToToday
+            is ContainerOptionsModel.DetailedStatistics.ReorderSections -> StatisticsDetailOptionsListItem.ReorderSections
         }
     }
 
@@ -84,6 +92,7 @@ class StatisticsDetailOptionsListMapperImpl @Inject constructor(
             is StatisticsDetailOptionsListItem.SelectDate -> ContainerOptionsModel.DetailedStatistics.SelectDate
             is StatisticsDetailOptionsListItem.SelectRange -> ContainerOptionsModel.DetailedStatistics.SelectRange
             is StatisticsDetailOptionsListItem.BackToToday -> ContainerOptionsModel.DetailedStatistics.BackToToday
+            is StatisticsDetailOptionsListItem.ReorderSections -> ContainerOptionsModel.DetailedStatistics.ReorderSections
         }
     }
 

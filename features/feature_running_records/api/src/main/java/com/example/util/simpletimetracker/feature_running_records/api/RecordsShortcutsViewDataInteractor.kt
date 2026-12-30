@@ -14,5 +14,6 @@ interface RecordsShortcutsViewDataInteractor {
         runningRecords: List<RunningRecord>,
         searchText: String,
         isDarkTheme: Boolean,
+        openSpinnerOnLongClick: Boolean = false,
     ): List<RecordShortcutViewData>
 }

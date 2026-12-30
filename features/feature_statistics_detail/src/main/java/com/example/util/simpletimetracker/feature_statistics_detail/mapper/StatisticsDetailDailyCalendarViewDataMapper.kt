@@ -60,6 +60,7 @@ class StatisticsDetailDailyCalendarViewDataMapper @Inject constructor(
         return StatisticsDetailHintViewData(
             block = StatisticsDetailBlock.DailyCalendarHint,
             text = resourceRepo.getString(R.string.statistics_daily_calendar_hint),
+            compact = false,
         )
     }
 }

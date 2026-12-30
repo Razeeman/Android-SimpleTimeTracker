@@ -8,8 +8,10 @@ import com.example.util.simpletimetracker.core.base.ViewModelDelegate
 import com.example.util.simpletimetracker.core.extension.lazySuspend
 import com.example.util.simpletimetracker.core.extension.set
 import com.example.util.simpletimetracker.core.extension.toParams
+import com.example.util.simpletimetracker.core.repo.ResourceRepo
 import com.example.util.simpletimetracker.core.viewData.RangeSelectionOptionsListItem
 import com.example.util.simpletimetracker.domain.base.Coordinates
+import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
 import com.example.util.simpletimetracker.domain.record.model.Range
 import com.example.util.simpletimetracker.domain.record.model.RecordBase
 import com.example.util.simpletimetracker.domain.record.model.RecordsFilter
@@ -22,15 +24,18 @@ import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.view.B
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.StatisticsViewData
 import com.example.util.simpletimetracker.feature_date_selection.api.DateSelectorMapper
 import com.example.util.simpletimetracker.feature_date_selection.api.DateSelectorViewModelDelegate
+import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailPreviewsViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesCalendarClick
 import com.example.util.simpletimetracker.feature_statistics_detail.api.StatisticsDetailOptionsListItem
 import com.example.util.simpletimetracker.feature_statistics_detail.api.StatisticsDetailOptionsListMapper
-import com.example.util.simpletimetracker.feature_statistics_detail.customView.SeriesCalendarView
 import com.example.util.simpletimetracker.feature_statistics_detail.interactor.StatisticsDetailContentInteractor
+import com.example.util.simpletimetracker.feature_statistics_detail.interactor.StatisticsDetailSectionOrderInteractor
 import com.example.util.simpletimetracker.feature_statistics_detail.model.DataDistributionMode
 import com.example.util.simpletimetracker.feature_statistics_detail.model.StatisticsDetailGoalOptionsListItem
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailCardInternalViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailClickablePeriod
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailClickablePopup
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailClickableTracked
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailPreview
@@ -55,15 +60,20 @@ import com.example.util.simpletimetracker.navigation.params.screen.OptionsListPa
 import com.example.util.simpletimetracker.navigation.params.screen.RecordsAllParams
 import com.example.util.simpletimetracker.navigation.params.screen.RecordsFilterResultParams
 import com.example.util.simpletimetracker.navigation.params.screen.StatisticsDetailParams
+import com.example.util.simpletimetracker.navigation.params.screen.StatisticsDetailSectionOrderDialogParams
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.getValue
 
 @HiltViewModel
 class StatisticsDetailViewModel @Inject constructor(
     val dateSelectorViewModelDelegate: DateSelectorViewModelDelegate,
     private val router: Router,
+    private val resourceRepo: ResourceRepo,
     private val statisticsDetailContentInteractor: StatisticsDetailContentInteractor,
+    private val sectionOrderInteractor: StatisticsDetailSectionOrderInteractor,
     private val previewDelegate: StatisticsDetailPreviewViewModelDelegate,
     statsDelegate: StatisticsDetailStatsViewModelDelegate,
     private val streaksDelegate: StatisticsDetailStreaksViewModelDelegate,
@@ -78,6 +88,7 @@ class StatisticsDetailViewModel @Inject constructor(
     dataDistributionDelegate: StatisticsDetailDataDistributionViewModelDelegate,
     tagValueDelegate: StatisticsDetailTagValueViewModelDelegate,
     private val statisticsDetailOptionsListMapper: StatisticsDetailOptionsListMapper,
+    private val prefsInteractor: PrefsInteractor,
 ) : BaseViewModel() {
 
     val scrollToTop: LiveData<Unit> = SingleLiveEvent()
@@ -85,6 +96,7 @@ class StatisticsDetailViewModel @Inject constructor(
     val previewViewData: LiveData<StatisticsDetailPreviewCompositeViewData?> by previewDelegate::viewData
 
     private lateinit var extra: StatisticsDetailParams
+    private var updateContentJob: Job? = null
     private var scrolledToTop: Boolean = false
     private var lastRenderedDateItem: InfiniteRecyclerAdapter.Data? = null
 
@@ -119,6 +131,9 @@ class StatisticsDetailViewModel @Inject constructor(
         if (this::extra.isInitialized) return
         this.extra = extra
         delegates.forEach { it.initialize(extra) }
+        viewModelScope.launch {
+            sectionOrderInteractor.updates.collect { updateContent() }
+        }
         viewModelScope.launch {
             val currentPosition = rangeDelegate.provideRangePosition()
             dateSelectorViewModelDelegate.initialize(currentPosition)
@@ -178,10 +193,26 @@ class StatisticsDetailViewModel @Inject constructor(
             is StatisticsDetailClickableTracked -> {
                 onRecordsClick()
             }
+            is StatisticsDetailClickablePeriod -> {
+                onRecordsClick(overlapRange = type.range)
+            }
             is StatisticsDetailClickablePopup -> {
+                val action = type.dayTimestamp?.let { timestamp ->
+                    val text = resourceRepo.getString(R.string.statistics_detail_section_records)
+                    PopupParams.Action(
+                        text = text,
+                        onClick = {
+                            viewModelScope.launch {
+                                val overlapRange = rangeDelegate.getDayRange(timestamp)
+                                onRecordsClick(overlapRange)
+                            }
+                        },
+                    )
+                }
                 PopupParams(
                     message = type.message,
                     anchorCoordinates = coordinates,
+                    action = action,
                 ).let(router::show)
             }
         }
@@ -240,6 +271,7 @@ class StatisticsDetailViewModel @Inject constructor(
             is StatisticsDetailOptionsListItem.BackToToday -> rangeDelegate.onBackToTodayClick()
             is StatisticsDetailOptionsListItem.SelectDate -> rangeDelegate.onSelectDateClick()
             is StatisticsDetailOptionsListItem.SelectRange -> rangeDelegate.onSelectRangeClick()
+            is StatisticsDetailOptionsListItem.ReorderSections -> router.navigate(StatisticsDetailSectionOrderDialogParams)
         }
     }
 
@@ -263,19 +295,24 @@ class StatisticsDetailViewModel @Inject constructor(
         delegates.forEach { it.onTagValuesSettingsChanged(result) }
     }
 
-    fun onStreaksCalendarClick(viewData: SeriesCalendarView.ViewData, coordinates: Coordinates) {
-        delegates.forEach { it.onStreaksCalendarClick(viewData, coordinates) }
+    fun onStreaksCalendarClick(click: StatisticsDetailSeriesCalendarClick) {
+        delegates.forEach { it.onStreaksCalendarClick(click) }
     }
 
     fun onBackPressed() {
         router.back()
     }
 
-    private fun onRecordsClick() {
+    private fun onRecordsClick(overlapRange: Range? = null) {
         val finalFilters = filterDelegate.provideFilter()
-            .map(RecordsFilter::toParams).toList()
+            .map(RecordsFilter::toParams)
 
-        router.navigate(RecordsAllParams(finalFilters))
+        router.navigate(
+            data = RecordsAllParams(
+                filter = finalFilters,
+                overlapRange = overlapRange?.toParams(),
+            ),
+        )
     }
 
     private fun checkTopScroll(
@@ -302,16 +339,20 @@ class StatisticsDetailViewModel @Inject constructor(
     }
 
     private fun updateContent() {
-        val data = loadContent()
-        content.set(data)
-        checkTopScroll(data)
+        updateContentJob?.cancel()
+        updateContentJob = viewModelScope.launch {
+            val data = loadContent()
+            content.set(data)
+            checkTopScroll(data)
+        }
     }
 
     // TODO remove liveData, access simple field instead
-    private fun loadContent(): List<ViewHolderType> {
+    private suspend fun loadContent(): List<ViewHolderType> {
         return statisticsDetailContentInteractor.getContent(
             previewViewData = previewViewData.value?.preview,
             delegates = delegates,
+            sectionOrder = prefsInteractor.getStatisticsDetailSectionOrder(),
         )
     }
 

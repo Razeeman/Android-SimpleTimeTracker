@@ -282,6 +282,7 @@ Lokhu kukuvumela ukuthi ubone isikhathi osichitha emisebenzini esebenzayo nezing
     <string name="types_compare_hint">Ukuqhathanisa</string>
     <string name="types_filter_show_all">Khombisa konke</string>
     <string name="types_filter_hide_all">Fihla konke</string>
+    <string name="all_records_filtered_out">Isihlungi sifihle wonke amarekhodi</string>
     <string name="show">Bonisa</string>
     <string name="hide">Fihla</string>
     <string name="chart_filter_type_hint">Uhlobo lwesihlungi</string>
@@ -556,6 +557,16 @@ Isibonelo:<br/>
     <string name="partial_restore_filter_hint">Khetha ukuthi iyiphi idatha ezofakwa kufayela.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Uhlolojikelele</string>
+    <string name="statistics_detail_section_records">Amarekhodi</string>
+    <string name="statistics_detail_section_consistency">Ukungaguquguquki</string>
+    <string name="statistics_detail_section_time_patterns">Amaphethini esikhathi</string>
+    <string name="statistics_detail_section_related_activities">Imisebenzi ehlobene</string>
+    <string name="statistics_detail_section_goals">Imigomo</string>
+    <string name="statistics_detail_section_breakdown">Ukwabiwa</string>
+    <string name="statistics_detail_reorder_sections">Hlela kabusha izigaba</string>
+    <string name="statistics_detail_section_order_default">Okuzenzakalelayo</string>
+
     <string name="statistics_detail_chart_hourly">ngehora</string>
     <string name="statistics_detail_chart_daily">ngensuku</string>
     <string name="statistics_detail_chart_weekly">ngeviki</string>
@@ -574,32 +585,28 @@ Isibonelo:<br/>
 
     <string name="statistics_detail_total_duration">Sekukonke</string>
     <string name="statistics_detail_total_without_overlaps">Ngaphandle kokugqagqana</string>
-    <string name="statistics_detail_record_length">Ubude berekhodi</string>
     <string name="statistics_detail_shortest_record">Irekhodi emfishane</string>
     <string name="statistics_detail_average_record">Imvama</string>
     <string name="statistics_detail_longest_record">Irekhodi ede</string>
-    <string name="statistics_detail_record_time">Isikhathi serekhodi</string>
     <string name="statistics_detail_first_record">Okokuqala</string>
     <string name="statistics_detail_last_record">Okokugcina</string>
     <string name="statistics_detail_record_span">Isikhathi</string>
     <string name="statistics_detail_time_since">Isikhathi esidlule</string>
-    <string name="statistics_detail_streaks">Uchungechunge</string>
-    <string name="statistics_detail_streaks_longest">Olude kakhulu</string>
-    <string name="statistics_detail_streaks_current">Okwamanje</string>
-    <string name="statistics_detail_streaks_completion">Izinga lokuphothula</string>
-    <string name="statistics_detail_streaks_completion_percentage">Iphesenti</string>
-    <string name="statistics_detail_streaks_completion_count">Inani</string>
+    <string name="statistics_detail_activity_calendar">Ikhalenda lemisebenzi</string>
+    <string name="statistics_detail_streaks_history">Umlando wochungechunge</string>
+    <string name="statistics_detail_streaks_longest">Uchungechunge olude kakhulu</string>
+    <string name="statistics_detail_streaks_current">Uchungechunge lwamanje</string>
+    <string name="statistics_detail_streaks_days_tracked">Izinsuku ezirekhodiwe</string>
+    <string name="statistics_detail_streaks_history_longest">Olude kakhulu</string>
     <string name="statistics_detail_streaks_latest">Lakamuva</string>
     <string name="statistics_detail_streaks_any">Noma yisiphi isikhathi</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Ukwabiwa</string>
     <string name="statistics_detail_data_split_pie_chart">Isekeli</string>
     <string name="statistics_detail_data_split_bar_chart">Ema-Bars</string>
-    <string name="statistics_detail_day_split_hint">Ukwabiwa kosuku</string>
     <string name="statistics_detail_duration_split_hint">Ukwabiwa kwesikhathi serekhodi</string>
     <string name="statistics_detail_next_activities_hint">Imisebenzi elandelayo ephezulu</string>
     <string name="statistics_detail_multitasking_activities_hint">Imisebenzi ephezulu yenziwe ngesikhathi esifanayo</string>
-    <string name="statistics_detail_goals_hint">Ukweqa noma ukusilela kwezinhloso</string>
+    <string name="statistics_detail_goals_hint">Umehluko uma kuqhathaniswa nomgomo</string>
     <string name="statistics_detail_goals_excess">Okweqile</string>
     <string name="statistics_detail_goals_deficit">Ukusilela</string>
     <string name="statistics_detail_goals_balance">Ibhalansi</string>

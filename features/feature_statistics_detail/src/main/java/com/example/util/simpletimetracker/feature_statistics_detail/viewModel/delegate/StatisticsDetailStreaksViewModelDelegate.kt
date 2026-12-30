@@ -7,12 +7,13 @@ import com.example.util.simpletimetracker.core.extension.set
 import com.example.util.simpletimetracker.core.mapper.TimeMapper
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.view.ButtonsRowViewData
 import com.example.util.simpletimetracker.domain.recordType.extension.getDaily
-import com.example.util.simpletimetracker.domain.base.Coordinates
+import com.example.util.simpletimetracker.domain.recordType.extension.getLongest
 import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
 import com.example.util.simpletimetracker.domain.record.model.RecordsFilter
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.ButtonsRowItemViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailSeriesCalendarClick
 import com.example.util.simpletimetracker.feature_statistics_detail.customView.SeriesCalendarView
 import com.example.util.simpletimetracker.feature_statistics_detail.interactor.StatisticsDetailGetGoalFromFilterInteractor
 import com.example.util.simpletimetracker.feature_statistics_detail.interactor.StatisticsDetailStreaksInteractor
@@ -27,6 +28,7 @@ import com.example.util.simpletimetracker.feature_statistics_detail.viewData.Sta
 import com.example.util.simpletimetracker.navigation.Router
 import com.example.util.simpletimetracker.navigation.params.notification.PopupParams
 import com.example.util.simpletimetracker.navigation.params.screen.OptionsListParams
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -48,6 +50,10 @@ class StatisticsDetailStreaksViewModelDelegate @Inject constructor(
     private var dailyGoals: Result<List<RecordTypeGoal>>? = null
     private var compareDailyGoals: Result<List<RecordTypeGoal>>? = null
     private var dailyGoalPosition: Int? = null
+    private var isHistoryExpanded = false
+    private var updateViewDataJob: Job? = null
+    private var calendarGoal: RecordTypeGoal? = null
+    private var comparisonCalendarGoal: RecordTypeGoal? = null
 
     override fun attach(parent: StatisticsDetailViewModelDelegate.Parent) {
         this.parent = parent
@@ -58,7 +64,8 @@ class StatisticsDetailStreaksViewModelDelegate @Inject constructor(
     }
 
     override fun updateViewData(animate: Boolean) {
-        delegateScope.launch {
+        updateViewDataJob?.cancel()
+        updateViewDataJob = delegateScope.launch {
             streaksViewData.set(loadStreaksViewData())
             parent?.updateContent()
         }
@@ -95,8 +102,16 @@ class StatisticsDetailStreaksViewModelDelegate @Inject constructor(
     }
 
     override fun onButtonClick(block: StatisticsDetailBlock) {
-        if (block != StatisticsDetailBlock.SeriesGoalSelect) return
-        delegateScope.launch { showGoalSelectionDialog() }
+        when (block) {
+            StatisticsDetailBlock.SeriesGoalSelect -> {
+                delegateScope.launch { showGoalSelectionDialog() }
+            }
+            StatisticsDetailBlock.SeriesHistoryToggle -> {
+                isHistoryExpanded = !isHistoryExpanded
+                updateViewData()
+            }
+            else -> Unit
+        }
     }
 
     fun onGoalSelected(position: Int) {
@@ -124,14 +139,30 @@ class StatisticsDetailStreaksViewModelDelegate @Inject constructor(
         }
     }
 
-    override fun onStreaksCalendarClick(
-        viewData: SeriesCalendarView.ViewData,
-        coordinates: Coordinates,
-    ) {
-        PopupParams(
-            message = timeMapper.formatDayDateYear(viewData.rangeStart),
-            anchorCoordinates = coordinates,
-        ).let(router::show)
+    override fun onStreaksCalendarClick(click: StatisticsDetailSeriesCalendarClick) {
+        if (click.cell is SeriesCalendarView.ViewData.Dummy) return
+
+        val goal = if (click.block == StatisticsDetailBlock.SeriesCalendarComparison) {
+            comparisonCalendarGoal
+        } else {
+            calendarGoal
+        }
+        delegateScope.launch {
+            val date = timeMapper.formatDayDateYear(click.cell.rangeStart)
+            val value = if (goal?.type !is RecordTypeGoal.Type.Count) {
+                timeMapper.formatInterval(
+                    interval = click.cell.value,
+                    forceSeconds = prefsInteractor.getShowSeconds(),
+                    durationFormat = prefsInteractor.getDurationFormat(),
+                )
+            } else {
+                click.cell.value.toString()
+            }
+            PopupParams(
+                message = "$date\n$value",
+                anchorCoordinates = click.coordinates,
+            ).let(router::show)
+        }
     }
 
     private suspend fun getDailyGoals(
@@ -171,6 +202,10 @@ class StatisticsDetailStreaksViewModelDelegate @Inject constructor(
 
     private suspend fun loadStreaksViewData(): StatisticsDetailStreaksViewData? {
         val parent = parent ?: return null
+        val goals = getDailyGoals()
+        val compareGoal = getCompareDailyGoals().getLongest()
+        val goal = streaksInteractor.getSelectedGoal(goals, dailyGoalPosition)
+        val selectedStreaksGoal = streaksGoal
 
         return streaksInteractor.getStreaksViewData(
             records = parent.records,
@@ -179,11 +214,16 @@ class StatisticsDetailStreaksViewModelDelegate @Inject constructor(
             rangeLength = parent.rangeLength,
             rangePosition = parent.rangePosition,
             streaksType = prefsInteractor.getStatisticsStreaksType(),
-            streaksGoal = streaksGoal,
-            goals = getDailyGoals(),
-            compareGoals = getCompareDailyGoals(),
-            dailyGoalPosition = dailyGoalPosition,
-        )
+            streaksGoal = selectedStreaksGoal,
+            goals = goals,
+            goal = goal,
+            compareGoal = compareGoal,
+            isHistoryExpanded = isHistoryExpanded,
+        ).also {
+            // Save the selected goals to format calendar values when a cell is tapped.
+            calendarGoal = goal.takeIf { selectedStreaksGoal == StreaksGoal.GOAL }
+            comparisonCalendarGoal = compareGoal.takeIf { selectedStreaksGoal == StreaksGoal.GOAL }
+        }
     }
 
     companion object : StatisticsDetailViewData.Key

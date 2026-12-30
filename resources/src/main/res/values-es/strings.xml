@@ -282,6 +282,7 @@ Esto te permite ver cuánto tiempo estás dedicando a actividades productivas fr
     <string name="types_compare_hint">Comparación</string>
     <string name="types_filter_show_all">Mostrar todo</string>
     <string name="types_filter_hide_all">Ocultar todo</string>
+    <string name="all_records_filtered_out">El filtro oculta todos los registros</string>
     <string name="show">Mostrar</string>
     <string name="hide">Ocultar</string>
     <string name="chart_filter_type_hint">Tipo de filtro</string>
@@ -556,6 +557,16 @@ Ejemplo:<br/>
     <string name="partial_restore_filter_hint">Seleccione qué datos se importarán del archivo.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Resumen</string>
+    <string name="statistics_detail_section_records">Registros</string>
+    <string name="statistics_detail_section_consistency">Constancia</string>
+    <string name="statistics_detail_section_time_patterns">Patrones temporales</string>
+    <string name="statistics_detail_section_related_activities">Actividades relacionadas</string>
+    <string name="statistics_detail_section_goals">Objetivos</string>
+    <string name="statistics_detail_section_breakdown">Desglose</string>
+    <string name="statistics_detail_reorder_sections">Reordenar secciones</string>
+    <string name="statistics_detail_section_order_default">Por defecto</string>
+
     <string name="statistics_detail_chart_hourly">hora</string>
     <string name="statistics_detail_chart_daily">día</string>
     <string name="statistics_detail_chart_weekly">semana</string>
@@ -574,32 +585,28 @@ Ejemplo:<br/>
 
     <string name="statistics_detail_total_duration">Total</string>
     <string name="statistics_detail_total_without_overlaps">Sin superposiciones</string>
-    <string name="statistics_detail_record_length">Longitud de registro</string>
     <string name="statistics_detail_shortest_record">Más corto</string>
     <string name="statistics_detail_average_record">Promedio</string>
     <string name="statistics_detail_longest_record">Más largo</string>
-    <string name="statistics_detail_record_time">Hora de registro</string>
     <string name="statistics_detail_first_record">Primero</string>
     <string name="statistics_detail_last_record">Último</string>
     <string name="statistics_detail_record_span">Período</string>
     <string name="statistics_detail_time_since">Tiempo transcurrido</string>
-    <string name="statistics_detail_streaks">Serie</string>
-    <string name="statistics_detail_streaks_longest">Más largo</string>
-    <string name="statistics_detail_streaks_current">Actual</string>
-    <string name="statistics_detail_streaks_completion">Tasa de finalización</string>
-    <string name="statistics_detail_streaks_completion_percentage">Porcentaje</string>
-    <string name="statistics_detail_streaks_completion_count">Contar</string>
+    <string name="statistics_detail_activity_calendar">Calendario de actividad</string>
+    <string name="statistics_detail_streaks_history">Historial de series</string>
+    <string name="statistics_detail_streaks_longest">Serie más larga</string>
+    <string name="statistics_detail_streaks_current">Serie actual</string>
+    <string name="statistics_detail_streaks_days_tracked">Días registrados</string>
+    <string name="statistics_detail_streaks_history_longest">Más largo</string>
     <string name="statistics_detail_streaks_latest">Más reciente</string>
     <string name="statistics_detail_streaks_any">Cualquier duración</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Distribución</string>
     <string name="statistics_detail_data_split_pie_chart">Círculo</string>
     <string name="statistics_detail_data_split_bar_chart">Columnas</string>
-    <string name="statistics_detail_day_split_hint">Distribución diaria</string>
     <string name="statistics_detail_duration_split_hint">Distribución de la duración del registro</string>
     <string name="statistics_detail_next_activities_hint">Principales próximas actividades</string>
     <string name="statistics_detail_multitasking_activities_hint">Principal multitarea</string>
-    <string name="statistics_detail_goals_hint">Exceso o déficit de goles</string>
+    <string name="statistics_detail_goals_hint">Diferencia respecto al objetivo</string>
     <string name="statistics_detail_goals_excess">Exceso</string>
     <string name="statistics_detail_goals_deficit">Déficit</string>
     <string name="statistics_detail_goals_balance">Balance</string>

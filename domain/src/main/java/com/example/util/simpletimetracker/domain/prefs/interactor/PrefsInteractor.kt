@@ -21,6 +21,7 @@ import com.example.util.simpletimetracker.domain.recordType.model.CardOrder
 import com.example.util.simpletimetracker.domain.statistics.model.ChartFilterType
 import com.example.util.simpletimetracker.domain.statistics.model.ChartValueMode
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
+import com.example.util.simpletimetracker.domain.statistics.model.StatisticsDetailSection
 import com.example.util.simpletimetracker.domain.statistics.model.StatisticsDetailTagValueSettings
 import com.example.util.simpletimetracker.domain.statistics.model.StatisticsStreaksType
 import com.example.util.simpletimetracker.domain.widget.model.GridWidgetData
@@ -224,6 +225,21 @@ class PrefsInteractor @Inject constructor(
             .toMutableMap().apply { put(value.tagId, value) }
             .let { serializeStatisticsDetailTagValueSettings(it.values) }
         prefsRepo.statisticsDetailTagValueSettings = settings
+    }
+
+    suspend fun getStatisticsDetailSectionOrder(): List<StatisticsDetailSection> = withContext(Dispatchers.IO) {
+        val savedOrder = prefsRepo.statisticsDetailSectionOrder
+            .split(',')
+            .mapNotNull(::mapToStatisticsDetailSection)
+        // Keep the saved order and append any missing sections in their default order.
+        (savedOrder + StatisticsDetailSection.defaultOrder).distinct()
+    }
+
+    suspend fun setStatisticsDetailSectionOrder(order: List<StatisticsDetailSection>) = withContext(Dispatchers.IO) {
+        prefsRepo.statisticsDetailSectionOrder = order.joinToString(
+            separator = ",",
+            transform = ::mapFromStatisticsDetailSection,
+        )
     }
 
     suspend fun getFileExportRange(): RangeLength = withContext(Dispatchers.IO) {
@@ -1217,6 +1233,7 @@ class PrefsInteractor @Inject constructor(
                 202 -> ContainerOptionsModel.DetailedStatistics.SelectDate
                 203 -> ContainerOptionsModel.DetailedStatistics.SelectRange
                 204 -> ContainerOptionsModel.DetailedStatistics.BackToToday
+                205 -> ContainerOptionsModel.DetailedStatistics.ReorderSections
                 else -> null
             }
         }
@@ -1241,6 +1258,7 @@ class PrefsInteractor @Inject constructor(
                 is ContainerOptionsModel.DetailedStatistics.SelectDate -> 202
                 is ContainerOptionsModel.DetailedStatistics.SelectRange -> 203
                 is ContainerOptionsModel.DetailedStatistics.BackToToday -> 204
+                is ContainerOptionsModel.DetailedStatistics.ReorderSections -> 205
             }.toString()
         }
         prefsRepo.hiddenContainerOptions = data.map(::map).toSet()
@@ -1438,6 +1456,33 @@ class PrefsInteractor @Inject constructor(
                 append(if (settings.yAxisZoomed) 1 else 0)
             }
         }.toSet()
+    }
+
+    private fun mapToStatisticsDetailSection(value: String): StatisticsDetailSection? {
+        return when (value.toIntOrNull()) {
+            0 -> StatisticsDetailSection.Overview
+            1 -> StatisticsDetailSection.Records
+            2 -> StatisticsDetailSection.Consistency
+            3 -> StatisticsDetailSection.TimePatterns
+            4 -> StatisticsDetailSection.RelatedActivities
+            5 -> StatisticsDetailSection.Goals
+            6 -> StatisticsDetailSection.TagValues
+            7 -> StatisticsDetailSection.Breakdown
+            else -> null
+        }
+    }
+
+    private fun mapFromStatisticsDetailSection(section: StatisticsDetailSection): String {
+        return when (section) {
+            is StatisticsDetailSection.Overview -> 0
+            is StatisticsDetailSection.Records -> 1
+            is StatisticsDetailSection.Consistency -> 2
+            is StatisticsDetailSection.TimePatterns -> 3
+            is StatisticsDetailSection.RelatedActivities -> 4
+            is StatisticsDetailSection.Goals -> 5
+            is StatisticsDetailSection.TagValues -> 6
+            is StatisticsDetailSection.Breakdown -> 7
+        }.toString()
     }
 
     companion object {

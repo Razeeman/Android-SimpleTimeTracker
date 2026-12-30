@@ -29,7 +29,7 @@
     <dimen name="color_icon_recycler_margin">8dp</dimen>
 
     <dimen name="button_height">58dp</dimen>
-    <dimen name="button_height_short">46dp</dimen>
+    <dimen name="button_height_short">48dp</dimen>
     <dimen name="button_corner_radius">8dp</dimen>
 
     <dimen name="range_selection_button_width">60dp</dimen>

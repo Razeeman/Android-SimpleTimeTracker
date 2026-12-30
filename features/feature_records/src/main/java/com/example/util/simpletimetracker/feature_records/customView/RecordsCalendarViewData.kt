@@ -25,6 +25,7 @@ data class RecordsCalendarViewData(
         val end: Long,
         val isSelected: Boolean,
         val data: Data,
+        val activityRank: Int?,
     ) {
 
         sealed interface Data {

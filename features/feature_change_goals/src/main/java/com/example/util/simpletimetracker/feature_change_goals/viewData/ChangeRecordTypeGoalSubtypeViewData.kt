@@ -7,7 +7,6 @@ data class ChangeRecordTypeGoalSubtypeViewData(
     val subtype: RecordTypeGoal.Subtype,
     override val name: String,
     override val isSelected: Boolean,
-    override val textSizeSp: Int?,
 ) : ButtonsRowViewData() {
 
     override val id: Long = subtype::class.java.simpleName.hashCode().toLong()

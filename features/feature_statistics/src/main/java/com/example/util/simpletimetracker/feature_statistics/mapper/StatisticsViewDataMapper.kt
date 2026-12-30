@@ -43,6 +43,12 @@ class StatisticsViewDataMapper @Inject constructor(
         )
     }
 
+    fun mapToAllRecordsFilteredOut(): ViewHolderType {
+        return EmptyViewData(
+            message = resourceRepo.getString(R.string.all_records_filtered_out),
+        )
+    }
+
     fun mapToNoStatistics(): ViewHolderType {
         val emptyHint = resourceRepo.getString(R.string.no_statistics_exist)
         val dateHint = resourceRepo.getString(R.string.record_date_hint)

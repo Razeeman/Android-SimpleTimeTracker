@@ -182,6 +182,7 @@ class OptionsListCustomizationTest : BaseUiTest() {
         checkViewIsDisplayed(withText(R.string.range_select_day))
         checkViewIsDisplayed(withText(R.string.range_select_range))
         checkViewIsDisplayed(withText(R.string.range_back_to_today))
+        checkViewIsDisplayed(withText(coreR.string.statistics_detail_reorder_sections))
 
         pressBack()
         pressBack()
@@ -221,6 +222,7 @@ class OptionsListCustomizationTest : BaseUiTest() {
         listOf(
             R.string.range_select_day,
             R.string.range_back_to_today,
+            coreR.string.statistics_detail_reorder_sections,
         ).forEach {
             checkCheckboxIsChecked(customizeOptionCheckboxMatcher(it))
             clickOnCustomizeOptionCheckbox(it)
@@ -236,6 +238,7 @@ class OptionsListCustomizationTest : BaseUiTest() {
         checkViewDoesNotExist(withText(R.string.types_compare_hint))
         checkViewDoesNotExist(withText(R.string.range_select_day))
         checkViewDoesNotExist(withText(R.string.range_back_to_today))
+        checkViewDoesNotExist(withText(coreR.string.statistics_detail_reorder_sections))
         checkViewIsDisplayed(withText(R.string.chart_filter_hint))
         checkViewIsDisplayed(withText(R.string.range_select_range))
 

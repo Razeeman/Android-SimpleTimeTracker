@@ -38,6 +38,8 @@ interface PrefsRepo {
 
     var statisticsDetailTagValueSettings: Set<String>
 
+    var statisticsDetailSectionOrder: String
+
     var fileExportRange: Int
     var fileExportRangeCustomStart: Long
     var fileExportRangeCustomEnd: Long

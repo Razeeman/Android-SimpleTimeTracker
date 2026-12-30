@@ -125,6 +125,7 @@ class RecordsAllViewModel @Inject constructor(
         return recordsAllViewDataInteractor.getViewData(
             filter = extra.filter.map(RecordsFilterParam::toModel),
             sortOrder = sortOrder,
+            overlapRange = extra.overlapRange?.toModel(),
         )
     }
 

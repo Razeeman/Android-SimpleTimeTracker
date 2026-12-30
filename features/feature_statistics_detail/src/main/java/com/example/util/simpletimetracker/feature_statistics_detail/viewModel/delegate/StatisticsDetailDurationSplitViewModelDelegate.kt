@@ -65,6 +65,7 @@ class StatisticsDetailDurationSplitViewModelDelegate @Inject constructor(
                 StatisticsDetailHintViewData(
                     block = StatisticsDetailBlock.DurationSplitHint,
                     text = resourceRepo.getString(R.string.statistics_detail_duration_split_hint),
+                    compact = false,
                 ).mapItem()
             } else {
                 null
@@ -77,6 +78,7 @@ class StatisticsDetailDurationSplitViewModelDelegate @Inject constructor(
                 },
                 singleColor = null, // Replaced later.
                 marginTopDp = 0,
+                showEmptyState = false,
                 data = viewData,
             ).mapItem(forComparison = isForComparison),
         )

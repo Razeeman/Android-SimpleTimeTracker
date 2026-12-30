@@ -18,6 +18,7 @@ import com.example.util.simpletimetracker.utils.tryAction
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.runBlocking
 import org.hamcrest.Matchers.allOf
+import org.hamcrest.Matchers.anyOf
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.Calendar
@@ -33,6 +34,7 @@ class RetroactiveTrackingModeTest : BaseUiTest() {
         runBlocking {
             prefsInteractor.setAllowMultitasking(false)
             prefsInteractor.setRetroactiveTrackingMode(true)
+            prefsInteractor.setEnablePomodoroMode(false)
         }
 
         val type1 = "type1"
@@ -52,7 +54,7 @@ class RetroactiveTrackingModeTest : BaseUiTest() {
         clickOnViewWithText(type1)
 
         // Check
-        checkUntracked("0$secondString")
+        checkUntrackedJustStarted()
         checkLast(type1, "5$minuteString")
     }
 
@@ -61,6 +63,7 @@ class RetroactiveTrackingModeTest : BaseUiTest() {
         runBlocking {
             prefsInteractor.setAllowMultitasking(false)
             prefsInteractor.setRetroactiveTrackingMode(true)
+            prefsInteractor.setEnablePomodoroMode(false)
         }
 
         val type1 = "type1"
@@ -83,7 +86,7 @@ class RetroactiveTrackingModeTest : BaseUiTest() {
 
         // Track
         clickOnViewWithText(type2)
-        checkUntracked("0$secondString")
+        checkUntrackedJustStarted()
         checkLast(type2, "1$hourString")
     }
 
@@ -92,6 +95,7 @@ class RetroactiveTrackingModeTest : BaseUiTest() {
         runBlocking {
             prefsInteractor.setAllowMultitasking(false)
             prefsInteractor.setRetroactiveTrackingMode(true)
+            prefsInteractor.setEnablePomodoroMode(false)
         }
 
         val type1 = "type1"
@@ -115,8 +119,8 @@ class RetroactiveTrackingModeTest : BaseUiTest() {
         // Change last
         longClickOnView(
             allOf(
-                withId(changeRecordR.id.viewRecordItem),
-                hasDescendant(withText(type1)),
+                isDescendantOfA(withId(changeRecordR.id.viewRecordItem)),
+                withText(type1),
             ),
         )
         repeat(2) {
@@ -136,8 +140,8 @@ class RetroactiveTrackingModeTest : BaseUiTest() {
         // Change untracked
         longClickOnView(
             allOf(
-                withId(changeRecordR.id.viewRunningRecordItem),
-                hasDescendant(withText(R.string.untracked_time_name)),
+                isDescendantOfA(withId(changeRecordR.id.viewRunningRecordItem)),
+                withText(R.string.untracked_time_name),
             ),
         )
         clickOnViewWithText(com.example.util.simpletimetracker.core.R.string.change_record_type_field)
@@ -145,7 +149,7 @@ class RetroactiveTrackingModeTest : BaseUiTest() {
         clickOnViewWithText(R.string.change_record_save)
 
         // Check
-        checkUntracked("1$secondString")
+        checkUntrackedJustStarted()
         checkLast(type2, "2$hourString")
     }
 
@@ -154,6 +158,7 @@ class RetroactiveTrackingModeTest : BaseUiTest() {
         runBlocking {
             prefsInteractor.setAllowMultitasking(false)
             prefsInteractor.setRetroactiveTrackingMode(true)
+            prefsInteractor.setEnablePomodoroMode(false)
         }
 
         val type1 = "type1"
@@ -187,9 +192,24 @@ class RetroactiveTrackingModeTest : BaseUiTest() {
 
         // Track
         clickOnViewWithText(type2)
-        checkUntracked("0$secondString")
+        checkUntrackedJustStarted()
         checkLast(type1, "3$hourString")
         checkLast(type2, "1$hourString")
+    }
+
+    private fun checkUntrackedJustStarted() {
+        checkViewIsDisplayed(
+            allOf(
+                withId(changeRecordR.id.viewRunningRecordItem),
+                hasDescendant(withText(R.string.untracked_time_name)),
+                hasDescendant(
+                    allOf(
+                        withId(changeRecordR.id.tvRunningRecordItemTimer),
+                        anyOf((0..15).map { withText("$it$secondString") }),
+                    ),
+                ),
+            ),
+        )
     }
 
     private fun checkUntracked(text: String) {

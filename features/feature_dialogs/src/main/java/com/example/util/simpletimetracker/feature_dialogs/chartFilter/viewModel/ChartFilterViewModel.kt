@@ -10,13 +10,12 @@ import com.example.util.simpletimetracker.core.mapper.ChartFilterViewDataMapper
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.view.ButtonsRowViewData
 import com.example.util.simpletimetracker.core.viewData.ChartFilterTypeViewData
 import com.example.util.simpletimetracker.domain.base.ARCHIVED_BUTTON_ITEM_ID
-import com.example.util.simpletimetracker.domain.base.UNCATEGORIZED_ITEM_ID
-import com.example.util.simpletimetracker.domain.base.UNTRACKED_ITEM_ID
 import com.example.util.simpletimetracker.domain.extension.addOrRemove
 import com.example.util.simpletimetracker.domain.category.interactor.CategoryInteractor
 import com.example.util.simpletimetracker.domain.category.model.Category
 import com.example.util.simpletimetracker.domain.recordTag.interactor.RecordTagInteractor
 import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTypeInteractor
+import com.example.util.simpletimetracker.domain.statistics.interactor.ChartFilterChoicesInteractor
 import com.example.util.simpletimetracker.domain.statistics.model.ChartFilterType
 import com.example.util.simpletimetracker.domain.recordTag.model.RecordTag
 import com.example.util.simpletimetracker.domain.recordType.model.RecordType
@@ -37,6 +36,7 @@ class ChartFilterViewModel @Inject constructor(
     private val recordTagInteractor: RecordTagInteractor,
     private val chartFilterViewDataMapper: ChartFilterViewDataMapper,
     private val chartFilterViewDataInteractor: ChartFilterViewDataInteractor,
+    private val chartFilterChoicesInteractor: ChartFilterChoicesInteractor,
 ) : ViewModel() {
 
     lateinit var extra: ChartFilterDialogParams
@@ -125,20 +125,27 @@ class ChartFilterViewModel @Inject constructor(
     }
 
     fun onHideAllClick() = viewModelScope.launch {
-        when (filterType) {
+        when (val type = filterType) {
             ChartFilterType.ACTIVITY -> {
-                typeIdsFiltered = getTypesCache().map(RecordType::id) +
-                    UNTRACKED_ITEM_ID
+                typeIdsFiltered = chartFilterChoicesInteractor.getChoiceIds(
+                    filterType = type,
+                    existingIds = getTypesCache().map(RecordType::id),
+                    showUntracked = true,
+                )
             }
             ChartFilterType.CATEGORY -> {
-                categoryIdsFiltered = getCategoriesCache().map(Category::id) +
-                    UNTRACKED_ITEM_ID +
-                    UNCATEGORIZED_ITEM_ID
+                categoryIdsFiltered = chartFilterChoicesInteractor.getChoiceIds(
+                    filterType = type,
+                    existingIds = getCategoriesCache().map(Category::id),
+                    showUntracked = true,
+                )
             }
             ChartFilterType.RECORD_TAG -> {
-                recordTagIdsFiltered = getTagsCache().map(RecordTag::id) +
-                    UNTRACKED_ITEM_ID +
-                    UNCATEGORIZED_ITEM_ID
+                recordTagIdsFiltered = chartFilterChoicesInteractor.getChoiceIds(
+                    filterType = type,
+                    existingIds = getTagsCache().map(RecordTag::id),
+                    showUntracked = true,
+                )
             }
         }
         sendResult()
@@ -217,6 +224,7 @@ class ChartFilterViewModel @Inject constructor(
             types = getTypesCache(),
             typeIdsFiltered = typeIdsFiltered,
             isArchivedShown = isArchivedShown,
+            showUntracked = extra.showUntracked,
         )
     }
 
@@ -229,6 +237,7 @@ class ChartFilterViewModel @Inject constructor(
         return chartFilterViewDataInteractor.loadCategoriesViewData(
             categories = getCategoriesCache(),
             categoryIdsFiltered = categoryIdsFiltered,
+            showUntracked = extra.showUntracked,
         )
     }
 
@@ -243,6 +252,7 @@ class ChartFilterViewModel @Inject constructor(
             types = getTypesCache(),
             recordTagsFiltered = recordTagIdsFiltered,
             isArchivedShown = isArchivedShown,
+            showUntracked = extra.showUntracked,
         )
     }
 }

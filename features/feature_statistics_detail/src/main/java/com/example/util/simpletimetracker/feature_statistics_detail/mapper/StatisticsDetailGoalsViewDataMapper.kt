@@ -17,6 +17,7 @@ import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.Button
 import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBarChartViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailButtonViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailCardViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHintViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartBarDataDuration
@@ -86,6 +87,7 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
                 title = title,
                 marginTopDp = 10,
                 data = goalStats,
+                isElevated = true,
             )
         }
 
@@ -96,6 +98,7 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
         data: List<ChartBarDataDuration>,
         prevData: List<ChartBarDataDuration>,
         chartGoal: RecordTypeGoal?,
+        showGoalSelector: Boolean,
         rangeLength: RangeLength,
         availableChartGroupings: List<ChartGrouping>,
         appliedChartGrouping: ChartGrouping,
@@ -107,9 +110,10 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
         isDarkTheme: Boolean,
         startOfDayShift: Long,
     ): List<ViewHolderType> {
+        chartGoal ?: return emptyList()
         val goalValue = chartGoal.adjustedValue
         if (goalValue == 0L) return emptyList()
-        val goalRange = chartGoal?.range ?: return emptyList()
+        val goalRange = chartGoal.range
         val goalSubtype = chartGoal.subtype
         val goalDaysOfWeek = chartGoal.daysOfWeek
 
@@ -142,7 +146,9 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
             useSingleColor = false,
             drawRoundCaps = true,
         )
-        val (title, rangeAverages) = statisticsDetailViewDataMapper.getRangeAverages(
+        val rangeAverages = statisticsDetailViewDataMapper.mapRangeAverages(
+            block = StatisticsDetailBlock.GoalRangeAverages,
+            nonEmptyBlock = StatisticsDetailBlock.GoalRangeAveragesNonEmpty,
             data = goalData,
             prevData = goalChartPrevData,
             compareData = emptyList(),
@@ -162,25 +168,18 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
             availableChartLengths = availableChartLengths,
             appliedChartLength = appliedChartLength,
         )
-        val goalTotals = mapGoalExcessDeficitTotals(
-            goalData = goalData,
-            chartMode = chartMode,
-            durationFormat = durationFormat,
-            showSeconds = showSeconds,
-        )
 
         if (chartData != null) {
             items += StatisticsDetailHintViewData(
                 block = StatisticsDetailBlock.GoalExcessDeficitHint,
                 text = resourceRepo.getString(R.string.statistics_detail_goals_hint),
+                compact = true,
             )
-        }
-
-        if (chartData != null) {
             items += StatisticsDetailBarChartViewData(
                 block = StatisticsDetailBlock.GoalChartData,
                 singleColor = null, // Replaced later.
                 marginTopDp = 0,
+                showEmptyState = false,
                 data = chartData,
             )
         }
@@ -204,25 +203,44 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
             )
         }
 
-        if (rangeAverages.isNotEmpty()) {
-            items += StatisticsDetailCardViewData(
-                block = StatisticsDetailBlock.GoalRangeAverages,
-                title = title,
-                marginTopDp = 0,
-                data = rangeAverages,
+        if (showGoalSelector) {
+            // Update margin top depending on if it has buttons before.
+            val hasButtonsBefore = items.lastOrNull() is ButtonsRowItemViewData
+            val marginTopDp = if (hasButtonsBefore) -10 else 4
+            items += mapGoalSelectViewData(
+                selectedGoal = chartGoal,
+                marginTopDp = marginTopDp,
             )
         }
 
         if (chartData != null) {
-            items += StatisticsDetailCardViewData(
-                block = StatisticsDetailBlock.GoalTotals,
-                title = "",
-                marginTopDp = 0,
-                data = goalTotals,
+            items += mapGoalExcessDeficitTotals(
+                goalData = goalData,
+                chartMode = chartMode,
+                durationFormat = durationFormat,
+                showSeconds = showSeconds,
             )
         }
 
+        items += rangeAverages
+
         return items
+    }
+
+    private fun mapGoalSelectViewData(
+        selectedGoal: RecordTypeGoal,
+        marginTopDp: Int,
+    ): StatisticsDetailButtonViewData {
+        return StatisticsDetailButtonViewData(
+            marginTopDp = marginTopDp,
+            data = StatisticsDetailButtonViewData.Button(
+                block = StatisticsDetailBlock.GoalSelect,
+                text = mapGoalName(selectedGoal),
+                isSelected = false,
+                hasIcon = true,
+            ),
+            dataSecond = null,
+        )
     }
 
     private fun mapGoalExcessDeficitTotals(
@@ -230,7 +248,7 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
         chartMode: ChartMode,
         durationFormat: DurationFormat,
         showSeconds: Boolean,
-    ): List<StatisticsDetailCardInternalViewData> {
+    ): StatisticsDetailCardViewData {
         val barValues = goalData.map { bar -> bar.totalDuration.orZero() }
         val negativeValue = barValues.filter { it < 0L }.sum()
         val positiveValue = barValues.filter { it > 0L }.sum()
@@ -249,31 +267,37 @@ class StatisticsDetailGoalsViewDataMapper @Inject constructor(
             }
         }
 
-        return listOf(
-            StatisticsDetailCardInternalViewData(
-                value = formatInterval(negativeValue),
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-                secondValue = "",
-                description = resourceRepo.getString(R.string.statistics_detail_goals_deficit),
-                titleTextSizeSp = 14,
-                subtitleTextSizeSp = 12,
+        return StatisticsDetailCardViewData(
+            block = StatisticsDetailBlock.GoalTotals,
+            title = "",
+            marginTopDp = 0,
+            data = listOf(
+                StatisticsDetailCardInternalViewData(
+                    value = formatInterval(negativeValue),
+                    valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
+                    secondValue = "",
+                    description = resourceRepo.getString(R.string.statistics_detail_goals_deficit),
+                    titleTextSizeSp = 14,
+                    subtitleTextSizeSp = 12,
+                ),
+                StatisticsDetailCardInternalViewData(
+                    value = formatInterval(positiveValue),
+                    valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
+                    secondValue = "",
+                    description = resourceRepo.getString(R.string.statistics_detail_goals_excess),
+                    titleTextSizeSp = 14,
+                    subtitleTextSizeSp = 12,
+                ),
+                StatisticsDetailCardInternalViewData(
+                    value = formatInterval(total),
+                    valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
+                    secondValue = "",
+                    description = resourceRepo.getString(R.string.statistics_detail_goals_balance),
+                    titleTextSizeSp = 14,
+                    subtitleTextSizeSp = 12,
+                ),
             ),
-            StatisticsDetailCardInternalViewData(
-                value = formatInterval(total),
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-                secondValue = "",
-                description = resourceRepo.getString(R.string.statistics_detail_goals_balance),
-                titleTextSizeSp = 14,
-                subtitleTextSizeSp = 12,
-            ),
-            StatisticsDetailCardInternalViewData(
-                value = formatInterval(positiveValue),
-                valueChange = StatisticsDetailCardInternalViewData.ValueChange.None,
-                secondValue = "",
-                description = resourceRepo.getString(R.string.statistics_detail_goals_excess),
-                titleTextSizeSp = 14,
-                subtitleTextSizeSp = 12,
-            ),
+            isElevated = true,
         )
     }
 

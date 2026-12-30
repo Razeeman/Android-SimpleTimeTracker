@@ -2855,11 +2855,18 @@ class SettingsTest : BaseUiTest() {
     fun automatedTracking() {
         NavUtils.openSettingsScreen()
         NavUtils.openSettingsAdditional()
-        scrollSettingsRecyclerToText(coreR.string.settings_automated_tracking)
-        clickOnSettingsButtonBesideText(coreR.string.settings_automated_tracking)
+        NavUtils.openSettingsAutomatedTrackingOptions()
+        checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_send_events))
+        checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_receive_queries))
+        clickOnSettingsRecyclerText(coreR.string.help)
         checkViewIsDisplayed(
             allOf(withId(dialogsR.id.tvHelpDialogTitle), withText(coreR.string.settings_automated_tracking)),
         )
+        pressBack()
+        checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_send_events))
+        checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_receive_queries))
+        checkViewIsDisplayed(withText(coreR.string.help))
+        pressBack()
     }
 
     @Test
@@ -2872,10 +2879,11 @@ class SettingsTest : BaseUiTest() {
         // Change setting
         NavUtils.openSettingsScreen()
         NavUtils.openSettingsAdditional()
-        scrollSettingsRecyclerToText(coreR.string.settings_automated_tracking_send_events)
+        NavUtils.openSettingsAutomatedTrackingOptions()
         checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_send_events))
         clickOnSettingsCheckboxBesideText(coreR.string.settings_automated_tracking_send_events)
         checkCheckboxIsChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_send_events))
+        pressBack()
 
         // Start stop activity
         NavUtils.openRunningRecordsScreen()
@@ -2884,10 +2892,14 @@ class SettingsTest : BaseUiTest() {
 
         // Change setting
         NavUtils.openSettingsScreen()
-        scrollSettingsRecyclerToText(coreR.string.settings_automated_tracking_send_events)
+        NavUtils.openSettingsAutomatedTrackingOptions()
         checkCheckboxIsChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_send_events))
         clickOnSettingsCheckboxBesideText(coreR.string.settings_automated_tracking_send_events)
         checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_send_events))
+        pressBack()
+        NavUtils.openSettingsAutomatedTrackingOptions()
+        checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_send_events))
+        pressBack()
 
         // Start stop activity
         NavUtils.openRunningRecordsScreen()
@@ -2900,18 +2912,21 @@ class SettingsTest : BaseUiTest() {
         // Change setting
         NavUtils.openSettingsScreen()
         NavUtils.openSettingsAdditional()
-        scrollSettingsRecyclerToText(coreR.string.settings_automated_tracking_receive_queries)
+        NavUtils.openSettingsAutomatedTrackingOptions()
         checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_receive_queries))
         clickOnSettingsCheckboxBesideText(coreR.string.settings_automated_tracking_receive_queries)
         checkCheckboxIsChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_receive_queries))
+        pressBack()
 
         // Change setting back
-        NavUtils.openSettingsScreen()
-        NavUtils.openSettingsAdditional()
-        scrollSettingsRecyclerToText(coreR.string.settings_automated_tracking_receive_queries)
+        NavUtils.openSettingsAutomatedTrackingOptions()
         checkCheckboxIsChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_receive_queries))
         clickOnSettingsCheckboxBesideText(coreR.string.settings_automated_tracking_receive_queries)
         checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_receive_queries))
+        pressBack()
+        NavUtils.openSettingsAutomatedTrackingOptions()
+        checkCheckboxIsNotChecked(settingsCheckboxBesideText(coreR.string.settings_automated_tracking_receive_queries))
+        pressBack()
     }
 
     @Test

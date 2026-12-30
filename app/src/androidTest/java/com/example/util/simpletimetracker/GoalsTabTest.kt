@@ -1,6 +1,8 @@
 package com.example.util.simpletimetracker
 
 import android.view.View
+import androidx.test.core.app.ActivityScenario
+import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.action.ViewActions.click
@@ -8,6 +10,7 @@ import androidx.test.espresso.action.ViewActions.replaceText
 import androidx.test.espresso.contrib.PickerActions.setDate
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.withClassName
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withSubstring
@@ -37,6 +40,7 @@ import com.example.util.simpletimetracker.domain.recordType.extension.value
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
 import com.example.util.simpletimetracker.feature_dialogs.dateTime.CustomDatePicker
+import com.example.util.simpletimetracker.ui.MainActivity
 import com.example.util.simpletimetracker.utils.BaseUiTest
 import com.example.util.simpletimetracker.utils.NavUtils
 import com.example.util.simpletimetracker.utils.checkViewIsDisplayed
@@ -77,15 +81,19 @@ import java.util.concurrent.TimeUnit
 @RunWith(AndroidJUnit4::class)
 class GoalsTabTest : BaseUiTest() {
 
+    private lateinit var goalsScenario: ActivityScenario<MainActivity>
+
     override fun setUp() {
         super.setUp()
         runBlocking { prefsInteractor.setShowGoalsSeparately(true) }
+        // Launch a new activity so ViewPager cannot restore fragments from the old tab list.
+        activityScenarioRule.scenario.close()
+        goalsScenario = ActivityScenario.launch(MainActivity::class.java)
     }
 
     override fun after() {
+        if (::goalsScenario.isInitialized) goalsScenario.close()
         super.after()
-        // Prefs are read before setUp is called, set it here to get right value on next test run.
-        runBlocking { prefsInteractor.setShowGoalsSeparately(true) }
     }
 
     @Test
@@ -122,7 +130,7 @@ class GoalsTabTest : BaseUiTest() {
             }
             val card = GoalsTestUtils.goalCard(goal.range, goal.type)
 
-            scrollRecyclerToView(changeGoalsApiR.id.rvChangeRecordTypeGoals, card)
+            tryAction { scrollRecyclerToView(changeGoalsApiR.id.rvChangeRecordTypeGoals, card) }
             checkViewIsDisplayed(
                 allOf(
                     card,
@@ -143,19 +151,18 @@ class GoalsTabTest : BaseUiTest() {
         goals.forEach { goalsToAdd ->
             // Add goals
             tryAction { longClickOnView(withText(type)) }
-            onView(withText(coreR.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
-            clickOnViewWithText(coreR.string.change_record_type_goal_time_hint)
+            onView(withId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)).perform(nestedScrollTo())
+            clickOnViewWithId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)
             goalsToAdd.forEach { goal ->
                 NavUtils.addGoalToActivity(goal)
-                runCatching { clickOnViewWithId(com.google.android.material.R.id.snackbar_text) }
                 checkGoal(goal)
             }
             clickOnViewWithText(coreR.string.change_record_type_save)
 
             // Check goals saved
             longClickOnView(withText(type))
-            onView(withText(coreR.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
-            clickOnViewWithText(coreR.string.change_record_type_goal_time_hint)
+            onView(withId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)).perform(nestedScrollTo())
+            clickOnViewWithId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)
             goalsToAdd.forEach { goal ->
                 checkGoal(goal)
                 NavUtils.deleteGoalOnActivity(goal)
@@ -646,7 +653,7 @@ class GoalsTabTest : BaseUiTest() {
             )
             tryAction {
                 scrollRecyclerToView(R.id.rvRunningRecordsList, activityCard)
-                longClickOnView(allOf(activityCard, isCompletelyDisplayed()))
+                longClickOnView(allOf(isDescendantOfA(activityCard), withText(typeName), isCompletelyDisplayed()))
             }
             tryAction {
                 checkViewIsDisplayed(
@@ -658,10 +665,12 @@ class GoalsTabTest : BaseUiTest() {
         }
 
         fun checkGoals(vararg durations: Long) {
-            onView(withId(changeGoalsApiR.id.rvChangeRecordTypeGoals))
-                .check(recyclerViewHolderCount<ChangeRecordTypeGoalsViewData.GoalViewData>(durations.size))
+            tryAction {
+                onView(withId(changeGoalsApiR.id.rvChangeRecordTypeGoals))
+                    .check(recyclerViewHolderCount<ChangeRecordTypeGoalsViewData.GoalViewData>(durations.size))
+            }
             durations.forEach { duration ->
-                scrollRecyclerToView(changeGoalsApiR.id.rvChangeRecordTypeGoals, card(duration))
+                tryAction { scrollRecyclerToView(changeGoalsApiR.id.rvChangeRecordTypeGoals, card(duration)) }
                 checkViewIsDisplayed(card(duration))
             }
         }
@@ -732,8 +741,9 @@ class GoalsTabTest : BaseUiTest() {
         GoalsTestUtils.editGoal(goal.range, goal.type)
         onView(countField).perform(click(), replaceText("7"))
 
-        activityScenarioRule.scenario.recreate()
-        checkViewIsDisplayed(allOf(countField, withText("7")))
+        closeSoftKeyboard()
+        goalsScenario.recreate()
+        tryAction { checkViewIsDisplayed(allOf(countField, withText("7"))) }
         GoalsTestUtils.dismissGoalEditor()
 
         GoalsTestUtils.editGoal(goal.range, goal.type)

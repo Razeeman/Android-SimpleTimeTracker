@@ -2,5 +2,6 @@
 <resources>
 
     <dimen name="statistics_detail_bar_chart_height">200dp</dimen>
+    <dimen name="statistics_detail_horizontal_inset">8dp</dimen>
 
 </resources>

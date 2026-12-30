@@ -282,6 +282,7 @@
     <string name="types_compare_hint">比較</string>
     <string name="types_filter_show_all">すべて表示</string>
     <string name="types_filter_hide_all">すべて隠す</string>
+    <string name="all_records_filtered_out">フィルタにより、すべての記録が非表示になっています</string>
     <string name="show">表示</string>
     <string name="hide">非表示</string>
     <string name="chart_filter_type_hint">フィルタータイプ</string>
@@ -556,6 +557,16 @@ CSV ファイルには、カンマで区切られた次の列が含まれてい�
     <string name="partial_restore_filter_hint">ファイルからインポートするデータを選択します。</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">概要</string>
+    <string name="statistics_detail_section_records">計測記録</string>
+    <string name="statistics_detail_section_consistency">継続状況</string>
+    <string name="statistics_detail_section_time_patterns">時間帯・曜日の傾向</string>
+    <string name="statistics_detail_section_related_activities">関連アクティビティ</string>
+    <string name="statistics_detail_section_goals">目標</string>
+    <string name="statistics_detail_section_breakdown">内訳</string>
+    <string name="statistics_detail_reorder_sections">セクションの並べ替え</string>
+    <string name="statistics_detail_section_order_default">デフォルト</string>
+
     <string name="statistics_detail_chart_hourly">毎時</string>
     <string name="statistics_detail_chart_daily">日次</string>
     <string name="statistics_detail_chart_weekly">週次</string>
@@ -574,32 +585,28 @@ CSV ファイルには、カンマで区切られた次の列が含まれてい�
 
     <string name="statistics_detail_total_duration">合計</string>
     <string name="statistics_detail_total_without_overlaps">重複なし</string>
-    <string name="statistics_detail_record_length">記録長</string>
     <string name="statistics_detail_shortest_record">最短</string>
     <string name="statistics_detail_average_record">平均</string>
     <string name="statistics_detail_longest_record">最長</string>
-    <string name="statistics_detail_record_time">計測記録時間</string>
     <string name="statistics_detail_first_record">最初</string>
     <string name="statistics_detail_last_record">最後</string>
     <string name="statistics_detail_record_span">期間</string>
     <string name="statistics_detail_time_since">経過時間</string>
-    <string name="statistics_detail_streaks">シリーズ</string>
-    <string name="statistics_detail_streaks_longest">最長</string>
-    <string name="statistics_detail_streaks_current">現時点</string>
-    <string name="statistics_detail_streaks_completion">完了率</string>
-    <string name="statistics_detail_streaks_completion_percentage">パーセンテージ</string>
-    <string name="statistics_detail_streaks_completion_count">カウント</string>
+    <string name="statistics_detail_activity_calendar">アクティビティカレンダー</string>
+    <string name="statistics_detail_streaks_history">シリーズ履歴</string>
+    <string name="statistics_detail_streaks_longest">最長連続記録</string>
+    <string name="statistics_detail_streaks_current">現在の連続記録</string>
+    <string name="statistics_detail_streaks_days_tracked">記録した日数</string>
+    <string name="statistics_detail_streaks_history_longest">最長</string>
     <string name="statistics_detail_streaks_latest">最新</string>
     <string name="statistics_detail_streaks_any">任意の期間</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">分布</string>
     <string name="statistics_detail_data_split_pie_chart">丸</string>
     <string name="statistics_detail_data_split_bar_chart">コラム</string>
-    <string name="statistics_detail_day_split_hint">日次記録</string>
     <string name="statistics_detail_duration_split_hint">記録期間分布</string>
     <string name="statistics_detail_next_activities_hint">次に注目のアクティビティ</string>
     <string name="statistics_detail_multitasking_activities_hint">トップのマルチタスク</string>
-    <string name="statistics_detail_goals_hint">目標超過または不足</string>
+    <string name="statistics_detail_goals_hint">目標との差</string>
     <string name="statistics_detail_goals_excess">過剰</string>
     <string name="statistics_detail_goals_deficit">赤字</string>
     <string name="statistics_detail_goals_balance">差し引き</string>

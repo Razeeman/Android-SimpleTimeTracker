@@ -37,6 +37,7 @@ class CustomizeOptionsMenuMapper @Inject constructor(
             is DetailedStatistics.SelectDate -> SettingsBlock.CustomizeOptionsMenuDetailedStatisticsSelectDate
             is DetailedStatistics.SelectRange -> SettingsBlock.CustomizeOptionsMenuDetailedStatisticsSelectRange
             is DetailedStatistics.BackToToday -> SettingsBlock.CustomizeOptionsMenuDetailedStatisticsBackToToday
+            is DetailedStatistics.ReorderSections -> SettingsBlock.CustomizeOptionsMenuDetailedStatisticsReorderSections
         }
     }
 
@@ -57,6 +58,7 @@ class CustomizeOptionsMenuMapper @Inject constructor(
             SettingsBlock.CustomizeOptionsMenuDetailedStatisticsSelectDate -> DetailedStatistics.SelectDate
             SettingsBlock.CustomizeOptionsMenuDetailedStatisticsSelectRange -> DetailedStatistics.SelectRange
             SettingsBlock.CustomizeOptionsMenuDetailedStatisticsBackToToday -> DetailedStatistics.BackToToday
+            SettingsBlock.CustomizeOptionsMenuDetailedStatisticsReorderSections -> DetailedStatistics.ReorderSections
             else -> null
         }
     }

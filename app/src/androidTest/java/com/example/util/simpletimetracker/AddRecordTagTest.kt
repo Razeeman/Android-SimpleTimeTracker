@@ -615,11 +615,7 @@ class AddRecordTagTest : BaseUiTest() {
         checkViewIsDisplayed(allOf(withId(changeRecordTagR.id.previewChangeRecordTag), matcher))
 
     private fun openGoals() {
-        clickOnView(
-            allOf(
-                withId(changeRecordTagR.id.tvChangeRecordTagGoalHint),
-                withText(coreR.string.change_record_type_goal_time_hint),
-            ),
-        )
+        onView(withId(changeRecordTagR.id.fieldChangeRecordTagGoalTime)).perform(nestedScrollTo())
+        clickOnViewWithId(changeRecordTagR.id.fieldChangeRecordTagGoalTime)
     }
 }

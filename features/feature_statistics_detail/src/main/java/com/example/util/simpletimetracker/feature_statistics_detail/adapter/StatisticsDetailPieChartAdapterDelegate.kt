@@ -1,7 +1,8 @@
 package com.example.util.simpletimetracker.feature_statistics_detail.adapter
 
-import com.example.util.simpletimetracker.domain.extension.orFalse
+import androidx.core.view.isInvisible
 import com.example.util.simpletimetracker.domain.base.OneShotValue
+import com.example.util.simpletimetracker.domain.extension.orFalse
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.createRecyclerBindingAdapterDelegate
 import com.example.util.simpletimetracker.feature_views.pieChart.PiePortion
@@ -14,18 +15,25 @@ fun createStatisticsDetailPieChartAdapterDelegate(
     Binding::inflate,
 ) { binding, item, _ ->
 
-    with(binding.root) {
+    with(binding) {
         item as ViewData
 
-        tag = item.block
-        resetAnimation()
-        setSegments(
+        root.tag = item.block
+
+        chartStatisticsDetailPie.resetAnimation()
+        chartStatisticsDetailPie.setSegments(
             data = item.data,
             selectedPiePosition = item.selectedPiePosition,
             piesAreClickable = true,
             animateOpen = item.animate.getValue().orFalse(),
         )
-        setOnPieClickListener { onPieClick(item.block, it) }
+        chartStatisticsDetailPie.setOnPieClickListener { onPieClick(item.block, it) }
+
+        val selection = item.selection
+        binding.layoutPieSelection.isInvisible = selection == null
+        binding.tvPieSelectionName.text = selection?.name
+        binding.tvPieSelectionPercent.text = selection?.percent
+        binding.tvPieSelectionDuration.text = selection?.duration
     }
 }
 
@@ -34,7 +42,14 @@ data class StatisticsDetailPieChartViewData(
     val data: List<PiePortion>,
     val selectedPiePosition: Int?,
     val animate: OneShotValue<Boolean>,
+    val selection: Selection?,
 ) : ViewHolderType {
+
+    data class Selection(
+        val name: String,
+        val percent: String,
+        val duration: String,
+    )
 
     override fun getUniqueId(): Long = block.ordinal.toLong()
 

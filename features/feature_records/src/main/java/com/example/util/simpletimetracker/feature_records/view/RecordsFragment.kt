@@ -154,11 +154,13 @@ class RecordsFragment :
             is RecordsState.CalendarData.Loading -> {
                 loaderRecordsCalendar.root.alpha = 1f
                 viewRecordsCalendar.root.alpha = 0f
+                tvRecordsCalendarAllFiltered.isVisible = false
             }
             is RecordsState.CalendarData.Data -> {
                 loaderRecordsCalendar.root.animateAlpha(isVisible = false, duration = 200)
                 viewRecordsCalendar.root.animateAlpha(isVisible = true, duration = 100)
                 viewRecordsCalendar.root.setData(state.data)
+                tvRecordsCalendarAllFiltered.isVisible = state.allChoicesHidden
             }
         }
     }

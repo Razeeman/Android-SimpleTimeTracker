@@ -1,6 +1,5 @@
 package com.example.util.simpletimetracker.feature_statistics_detail.interactor
 
-import com.example.util.simpletimetracker.core.repo.ResourceRepo
 import com.example.util.simpletimetracker.domain.recordType.extension.getDaily
 import com.example.util.simpletimetracker.domain.recordType.extension.getMonthly
 import com.example.util.simpletimetracker.domain.recordType.extension.getWeekly
@@ -23,10 +22,6 @@ import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartG
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartLength
 import com.example.util.simpletimetracker.feature_statistics_detail.model.ChartSplitSortMode
 import com.example.util.simpletimetracker.domain.statistics.model.ChartValueMode
-import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
-import com.example.util.simpletimetracker.feature_statistics_detail.R
-import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
-import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailButtonViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailGoalsCompositeViewData
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -39,7 +34,6 @@ class StatisticsDetailGoalsInteractor @Inject constructor(
     private val prefsInteractor: PrefsInteractor,
     private val statisticsDetailGetGoalFromFilterInteractor: StatisticsDetailGetGoalFromFilterInteractor,
     private val recordTypeInteractor: RecordTypeInteractor,
-    private val resourceRepo: ResourceRepo,
 ) {
 
     fun getSelectedGoal(
@@ -150,6 +144,7 @@ class StatisticsDetailGoalsInteractor @Inject constructor(
             data = data,
             prevData = prevData,
             chartGoal = chartGoal,
+            showGoalSelector = chartGoals.size > 1,
             rangeLength = rangeLength,
             availableChartGroupings = compositeData.availableChartGroupings,
             appliedChartGrouping = compositeData.appliedChartGrouping,
@@ -161,14 +156,9 @@ class StatisticsDetailGoalsInteractor @Inject constructor(
             isDarkTheme = isDarkTheme,
             startOfDayShift = startOfDayShift,
         )
-        val goalSelectViewData = mapGoalSelectViewData(
-            goals = chartGoals,
-            selectedGoal = chartGoal,
-            isDarkTheme = isDarkTheme,
-        )
 
         return@withContext StatisticsDetailGoalsCompositeViewData(
-            viewData = statsViewData + goalSelectViewData + chartViewData,
+            viewData = statsViewData + chartViewData,
             appliedChartGrouping = compositeData.appliedChartGrouping,
             appliedChartLength = compositeData.appliedChartLength,
         )
@@ -211,25 +201,6 @@ class StatisticsDetailGoalsInteractor @Inject constructor(
             ChartGrouping.MONTHLY -> RangeLength.Month
             ChartGrouping.YEARLY -> RangeLength.Year
         }
-    }
-
-    private fun mapGoalSelectViewData(
-        goals: List<RecordTypeGoal>,
-        selectedGoal: RecordTypeGoal?,
-        isDarkTheme: Boolean,
-    ): List<ViewHolderType> {
-        if (goals.size <= 1) return emptyList()
-        selectedGoal ?: return emptyList()
-
-        return StatisticsDetailButtonViewData(
-            marginTopDp = 10,
-            data = StatisticsDetailButtonViewData.Button(
-                block = StatisticsDetailBlock.GoalSelect,
-                text = statisticsDetailGoalsViewDataMapper.mapGoalName(selectedGoal),
-                color = resourceRepo.getThemedAttr(R.attr.appInactiveColor, isDarkTheme),
-            ),
-            dataSecond = null,
-        ).let(::listOf)
     }
 
     private fun getLongestGoal(

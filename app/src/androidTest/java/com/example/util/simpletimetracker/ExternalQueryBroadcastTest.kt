@@ -8,7 +8,9 @@ import androidx.core.content.ContextCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_ACTIVITIES
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_RECORDS
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_RUNNING
+import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_QUERY_STATISTICS
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_RESPONSE_ACTIVITIES
 import com.example.util.simpletimetracker.core.utils.ACTION_EXTERNAL_RESPONSE_RUNNING
 import com.example.util.simpletimetracker.core.utils.EXTRA_ANSWER_TYPE
@@ -47,6 +49,26 @@ class ExternalQueryBroadcastTest : BaseUiTest() {
         )
 
         assertNull(data)
+    }
+
+    @Test
+    fun orderedQueriesPreserveInitialResultDataWhenSettingDisabled() {
+        val initialData = "initial result"
+        val queryActions = listOf(
+            ACTION_EXTERNAL_QUERY_ACTIVITIES,
+            ACTION_EXTERNAL_QUERY_RUNNING,
+            ACTION_EXTERNAL_QUERY_RECORDS,
+            ACTION_EXTERNAL_QUERY_STATISTICS,
+        )
+
+        queryActions.forEach { queryAction ->
+            val data = sendOrderedAndAwaitResult(
+                queryAction = queryAction,
+                initialData = initialData,
+            )
+
+            assertEquals(queryAction, initialData, data)
+        }
     }
 
     @Test
@@ -153,6 +175,7 @@ class ExternalQueryBroadcastTest : BaseUiTest() {
 
         val data = sendOrderedAndAwaitResult(
             queryAction = ACTION_EXTERNAL_QUERY_RUNNING,
+            initialData = "initial result",
         )
 
         assertEquals("work:${timeStarted / 1000}", data)
@@ -196,6 +219,7 @@ class ExternalQueryBroadcastTest : BaseUiTest() {
 
     private fun sendOrderedAndAwaitResult(
         queryAction: String,
+        initialData: String,
         timeoutSeconds: Long = 5,
     ): String? {
         val latch = CountDownLatch(1)
@@ -208,8 +232,8 @@ class ExternalQueryBroadcastTest : BaseUiTest() {
         }
         Intent(queryAction).apply {
             setPackage(context.packageName)
-        }.let { context.sendOrderedBroadcast(it, null, resultReceiver, null, 0, null, null) }
-        latch.await(timeoutSeconds, TimeUnit.SECONDS)
+        }.let { context.sendOrderedBroadcast(it, null, resultReceiver, null, 0, initialData, null) }
+        assertTrue("Timed out waiting for $queryAction", latch.await(timeoutSeconds, TimeUnit.SECONDS))
         return data
     }
 }

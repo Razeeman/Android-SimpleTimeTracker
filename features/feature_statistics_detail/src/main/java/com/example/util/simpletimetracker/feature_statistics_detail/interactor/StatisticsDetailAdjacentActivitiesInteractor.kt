@@ -15,7 +15,8 @@ import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTyp
 import com.example.util.simpletimetracker.domain.recordType.model.RecordType
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
-import com.example.util.simpletimetracker.feature_base_adapter.hint.HintViewData
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHintViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.mapper.StatisticsDetailViewDataMapper
 import kotlinx.coroutines.Dispatchers
@@ -79,18 +80,20 @@ class StatisticsDetailAdjacentActivitiesInteractor @Inject constructor(
 
         val nextActivities = nextActivitiesIds
             .let(::mapPreviews)
-        val nextActivitiesHint = resourceRepo
-            .getString(R.string.statistics_detail_next_activities_hint)
-            .let(::HintViewData)
-            .takeIf { nextActivities.isNotEmpty() }
+        val nextActivitiesHint = StatisticsDetailHintViewData(
+            block = StatisticsDetailBlock.NextActivitiesHint,
+            text = resourceRepo.getString(R.string.statistics_detail_next_activities_hint),
+            compact = true,
+        ).takeIf { nextActivities.isNotEmpty() }
             .let(::listOfNotNull)
 
         val multitaskingActivities = multitaskingActivitiesIds
             .let(::mapPreviews)
-        val multitaskingActivitiesHint = resourceRepo
-            .getString(R.string.statistics_detail_multitasking_activities_hint)
-            .let(::HintViewData)
-            .takeIf { multitaskingActivities.isNotEmpty() }
+        val multitaskingActivitiesHint = StatisticsDetailHintViewData(
+            block = StatisticsDetailBlock.MultitaskingActivitiesHint,
+            text = resourceRepo.getString(R.string.statistics_detail_multitasking_activities_hint),
+            compact = true,
+        ).takeIf { multitaskingActivities.isNotEmpty() }
             .let(::listOfNotNull)
 
         return@withContext nextActivitiesHint +

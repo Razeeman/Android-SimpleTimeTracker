@@ -51,6 +51,7 @@ sealed interface RecordsFilter {
         data object SameTimes : DuplicationsItem
     }
 
+    // TODO Include the segment start so filters distinguish segments with the same record IDs.
     sealed interface ManuallyFilteredItem {
         data class Tracked(val id: Long) : ManuallyFilteredItem
         data class Running(val id: Long) : ManuallyFilteredItem

@@ -433,6 +433,11 @@
         android:label="PomodoroSettingsFragment"
         tools:layout="@layout/pomodoro_settings_fragment" />
     <dialog
+        android:id="@+id/statisticsDetailSectionOrderDialogFragment"
+        android:name="com.example.util.simpletimetracker.feature_statistics_detail.sectionOrder.StatisticsDetailSectionOrderDialogFragment"
+        android:label="@string/statistics_detail_reorder_sections"
+        tools:layout="@layout/statistics_detail_section_order_dialog_fragment" />
+    <dialog
         android:id="@+id/statisticsTagValuesSettingsDialogFragment"
         android:name="com.example.util.simpletimetracker.feature_statistics_detail.settings.view.StatisticsTagValuesSettingsDialogFragment"
         android:label="StatisticsTagValuesSettingsDialogFragment" />

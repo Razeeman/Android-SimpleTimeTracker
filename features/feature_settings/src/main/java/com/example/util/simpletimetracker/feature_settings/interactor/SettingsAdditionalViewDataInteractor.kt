@@ -19,7 +19,6 @@ import com.example.util.simpletimetracker.feature_settings.views.SettingsSelecto
 import com.example.util.simpletimetracker.feature_settings.views.SettingsSelectorWithButtonViewData
 import com.example.util.simpletimetracker.feature_settings.views.SettingsSpinnerViewData
 import com.example.util.simpletimetracker.feature_settings.views.SettingsTextViewData
-import com.example.util.simpletimetracker.feature_settings.views.SettingsTextWithButtonViewData
 import com.example.util.simpletimetracker.feature_settings.views.SettingsTopViewData
 import java.util.Calendar
 import javax.inject.Inject
@@ -174,30 +173,10 @@ class SettingsAdditionalViewDataInteractor @Inject constructor(
                 text = resourceRepo.getString(R.string.settings_start_of_day_hint),
                 topSpaceIsVisible = false,
             )
-            result += SettingsTextWithButtonViewData(
-                buttonBlock = SettingsBlock.AdditionalAutomatedTracking,
-                data = SettingsTextViewData(
-                    block = SettingsBlock.AdditionalAutomatedTracking,
-                    title = resourceRepo.getString(R.string.settings_automated_tracking),
-                    subtitle = "",
-                    dividerIsVisible = false,
-                    layoutIsClickable = false,
-                ),
-            )
-            result += SettingsCheckboxViewData(
-                block = SettingsBlock.AdditionalSendEvents,
-                title = resourceRepo.getString(R.string.settings_automated_tracking_send_events),
+            result += SettingsTextViewData(
+                block = SettingsBlock.AdditionalAutomatedTracking,
+                title = resourceRepo.getString(R.string.settings_automated_tracking),
                 subtitle = "",
-                isChecked = prefsInteractor.getAutomatedTrackingSendEvents(),
-                topSpaceIsVisible = false,
-                dividerIsVisible = false,
-            )
-            result += SettingsCheckboxViewData(
-                block = SettingsBlock.AdditionalReceiveQueries,
-                title = resourceRepo.getString(R.string.settings_automated_tracking_receive_queries),
-                subtitle = "",
-                isChecked = prefsInteractor.getAutomatedTrackingReceiveQueries(),
-                topSpaceIsVisible = false,
             )
             result += SettingsTextViewData(
                 block = SettingsBlock.AdditionalDataEdit,
@@ -227,6 +206,28 @@ class SettingsAdditionalViewDataInteractor @Inject constructor(
         )
 
         return result
+    }
+
+    suspend fun executeAutomatedTrackingOptions(): List<ViewHolderType> {
+        return listOf(
+            SettingsCheckboxViewData(
+                block = SettingsBlock.AdditionalSendEvents,
+                title = resourceRepo.getString(R.string.settings_automated_tracking_send_events),
+                subtitle = "",
+                isChecked = prefsInteractor.getAutomatedTrackingSendEvents(),
+            ),
+            SettingsCheckboxViewData(
+                block = SettingsBlock.AdditionalReceiveQueries,
+                title = resourceRepo.getString(R.string.settings_automated_tracking_receive_queries),
+                subtitle = "",
+                isChecked = prefsInteractor.getAutomatedTrackingReceiveQueries(),
+            ),
+            SettingsTextViewData(
+                block = SettingsBlock.AdditionalAutomatedTrackingHelp,
+                title = resourceRepo.getString(R.string.help),
+                subtitle = "",
+            ),
+        )
     }
 
     private suspend fun loadIgnoreShortRecordsViewData(): String {

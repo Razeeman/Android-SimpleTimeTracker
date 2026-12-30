@@ -15,7 +15,7 @@ import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTyp
 import com.example.util.simpletimetracker.domain.recordType.interactor.FilterActiveGoalsInteractor
 import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTypeInteractor
 import com.example.util.simpletimetracker.domain.record.interactor.RunningRecordInteractor
-import com.example.util.simpletimetracker.domain.statistics.model.ChartFilterType
+import com.example.util.simpletimetracker.domain.statistics.interactor.ChartFilterChoicesInteractor
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
 import com.example.util.simpletimetracker.domain.recordType.model.RecordType
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
@@ -46,6 +46,7 @@ class StatisticsViewDataInteractor @Inject constructor(
     private val runningRecordInteractor: RunningRecordInteractor,
     private val filterGoalsByDayOfWeekInteractor: FilterGoalsByDayOfWeekInteractor,
     private val getGoalCompletionEstimateInteractor: GetGoalCompletionEstimateInteractor,
+    private val chartFilterChoicesInteractor: ChartFilterChoicesInteractor,
 ) {
 
     suspend fun getViewData(
@@ -62,18 +63,24 @@ class StatisticsViewDataInteractor @Inject constructor(
         val showDuration = rangeLength !is RangeLength.All
         val types = recordTypeInteractor.getAll().associateBy(RecordType::id)
         val showGoalsSeparately = prefsInteractor.getShowGoalsSeparately()
-
-        val filteredIds = when (filterType) {
-            ChartFilterType.ACTIVITY -> prefsInteractor.getFilteredTypes()
-            ChartFilterType.CATEGORY -> prefsInteractor.getFilteredCategories()
-            ChartFilterType.RECORD_TAG -> prefsInteractor.getFilteredTags()
-        }
+        val filteredIds = prefsInteractor.getChartFilteredIds(filterType)
 
         // Get data.
         val dataHolders = statisticsMediator.getDataHolders(
             filterType = filterType,
             types = types,
         )
+        val allChoicesHidden = !forSharing && filteredIds.isNotEmpty() &&
+            chartFilterChoicesInteractor.areAllChoicesHidden(
+                filterType = filterType,
+                existingIds = dataHolders.keys,
+                filteredIds = filteredIds,
+                showUntracked = prefsInteractor.getShowUntrackedInStatistics(),
+            )
+        if (allChoicesHidden) {
+            return@withContext listOf(statisticsViewDataMapper.mapToAllRecordsFilteredOut())
+        }
+
         val range = timeMapper.getRangeStartAndEnd(
             rangeLength = rangeLength,
             shift = shift,

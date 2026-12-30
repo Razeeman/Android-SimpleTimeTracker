@@ -11,7 +11,7 @@ data class GoalEditorViewData(
     val typeSelectedPosition: Int,
     val type: Type,
     val subtypeItems: List<ButtonsRowViewData>,
-    val value: String,
+    val duration: String,
     val daysOfWeek: List<ViewHolderType>,
 ) {
     sealed interface Type {

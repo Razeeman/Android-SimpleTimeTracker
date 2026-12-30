@@ -11,11 +11,13 @@ import com.example.util.simpletimetracker.utils.BaseUiTest
 import com.example.util.simpletimetracker.utils.NavUtils
 import com.example.util.simpletimetracker.utils.checkViewDoesNotExist
 import com.example.util.simpletimetracker.utils.checkViewIsDisplayed
+import com.example.util.simpletimetracker.utils.clickOnCurrentDate
 import com.example.util.simpletimetracker.utils.clickOnView
 import com.example.util.simpletimetracker.utils.clickOnViewWithText
 import com.example.util.simpletimetracker.utils.tryAction
 import dagger.hilt.android.testing.HiltAndroidTest
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.runBlocking
 import org.hamcrest.CoreMatchers.allOf
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -25,6 +27,39 @@ import com.example.util.simpletimetracker.feature_base_adapter.R as baseR
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 class StatisticsFilterTest : BaseUiTest() {
+
+    @Test
+    fun allFilterChoicesHiddenOnEmptyDate() {
+        val name = "Test"
+        val noData = allOf(withText(coreR.string.no_data), isCompletelyDisplayed())
+        val allFiltered = allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed())
+
+        runBlocking { prefsInteractor.setShowUntrackedInStatistics(false) }
+        NavUtils.openStatisticsScreen()
+        clickOnCurrentDate()
+        clickOnViewWithText(coreR.string.range_day)
+        clickOnCurrentDate(1)
+        checkViewIsDisplayed(noData)
+
+        NavUtils.openFilter()
+        clickOnViewWithText(coreR.string.types_filter_hide_all)
+        pressBack()
+        tryAction { checkViewIsDisplayed(noData) }
+
+        testUtils.addActivity(name)
+        NavUtils.openFilter()
+        checkViewDoesNotExist(
+            allOf(isDescendantOfA(withId(baseR.id.viewRecordTypeItem)), withText(coreR.string.untracked_time_name)),
+        )
+        clickOnView(allOf(isDescendantOfA(withId(baseR.id.viewRecordTypeItem)), withText(name)))
+        pressBack()
+        tryAction { checkViewIsDisplayed(allFiltered) }
+
+        NavUtils.openFilter()
+        clickOnViewWithText(coreR.string.types_filter_show_all)
+        pressBack()
+        tryAction { checkViewIsDisplayed(noData) }
+    }
 
     @Test
     fun statisticsFilterType() {
@@ -88,7 +123,7 @@ class StatisticsFilterTest : BaseUiTest() {
         checkViewDoesNotExist(allOf(withText(name1), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withText(name2), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withId(R.id.tvStatisticsItemDuration), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
 
         // Show all
         NavUtils.openFilter()
@@ -109,7 +144,7 @@ class StatisticsFilterTest : BaseUiTest() {
         checkViewDoesNotExist(allOf(withText(name1), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withText(name2), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withId(R.id.tvStatisticsItemDuration), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
     }
 
     @Test
@@ -209,7 +244,7 @@ class StatisticsFilterTest : BaseUiTest() {
         tryAction { checkViewDoesNotExist(allOf(withText(tag1), isCompletelyDisplayed())) }
         checkViewDoesNotExist(allOf(withText(tag2), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withId(R.id.tvStatisticsItemDuration), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
 
         // Show all
         NavUtils.openFilter()
@@ -232,7 +267,7 @@ class StatisticsFilterTest : BaseUiTest() {
         checkViewDoesNotExist(allOf(withText(coreR.string.untracked_time_name), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withText(coreR.string.uncategorized_time_name), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withId(R.id.tvStatisticsItemDuration), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
     }
 
     @Test
@@ -332,7 +367,7 @@ class StatisticsFilterTest : BaseUiTest() {
         tryAction { checkViewDoesNotExist(allOf(withText(tag1), isCompletelyDisplayed())) }
         checkViewDoesNotExist(allOf(withText(tag2), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withId(R.id.tvStatisticsItemDuration), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
 
         // Show all
         NavUtils.openFilter()
@@ -355,6 +390,6 @@ class StatisticsFilterTest : BaseUiTest() {
         checkViewDoesNotExist(allOf(withText(coreR.string.untracked_time_name), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withText(coreR.string.change_record_untagged), isCompletelyDisplayed()))
         checkViewDoesNotExist(allOf(withId(R.id.tvStatisticsItemDuration), isCompletelyDisplayed()))
-        checkViewIsDisplayed(allOf(withText(coreR.string.no_data), isCompletelyDisplayed()))
+        checkViewIsDisplayed(allOf(withText(coreR.string.all_records_filtered_out), isCompletelyDisplayed()))
     }
 }

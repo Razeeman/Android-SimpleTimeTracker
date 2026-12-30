@@ -28,7 +28,7 @@ class RetryTestRule(val retryCount: Int = 5) : TestRule {
                         return
                     } catch (t: Throwable) {
                         caughtThrowable = t
-                        Log.e(tag, "${description.displayName}: run ${i + 1} failed")
+                        Log.e(tag, "${description.displayName}: run ${i + 1} failed", t)
                     }
                 }
 

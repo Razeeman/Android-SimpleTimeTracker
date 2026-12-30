@@ -61,14 +61,16 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
         val action = intent?.action ?: return
         if (action !in EXTERNAL_ACTIONS) return
-        goAsync { result -> handleIntent(intent, action, result) }
+        val ordered = isOrderedBroadcast
+        goAsync { result ->
+            val answer = handleIntent(intent, action)
+            // Answer is also set as result data, so ordered broadcasts
+            // (ex. "adb shell am broadcast") can read it without a receiver.
+            if (ordered && answer != null) result.resultData = answer
+        }
     }
 
-    private suspend fun handleIntent(
-        intent: Intent,
-        action: String,
-        result: BroadcastReceiver.PendingResult,
-    ) {
+    private suspend fun handleIntent(intent: Intent, action: String): String? {
         when (action) {
             ACTION_EXTERNAL_AUTOMATIC_BACKUP -> {
                 try {
@@ -160,7 +162,7 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
             }
             // These answer in the result data: ok, not_found or invalid.
             ACTION_EXTERNAL_UPDATE_RECORD -> {
-                result.resultData = externalController.onActionExternalRecordUpdate(
+                return externalController.onActionExternalRecordUpdate(
                     id = intent.getStringExtra(EXTRA_RECORD_ID),
                     expectedTimeStarted = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED),
                     name = intent.getStringExtra(EXTRA_ACTIVITY_NAME),
@@ -169,13 +171,13 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
                 )
             }
             ACTION_EXTERNAL_REMOVE_RECORD -> {
-                result.resultData = externalController.onActionExternalRecordRemove(
+                return externalController.onActionExternalRecordRemove(
                     id = intent.getStringExtra(EXTRA_RECORD_ID),
                     expectedTimeStarted = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED),
                 )
             }
             ACTION_EXTERNAL_UPDATE_RUNNING_RECORD -> {
-                result.resultData = externalController.onActionExternalRunningRecordUpdate(
+                return externalController.onActionExternalRunningRecordUpdate(
                     name = intent.getStringExtra(EXTRA_ACTIVITY_NAME),
                     expectedTimeStarted = intent.getStringExtra(EXTRA_FIND_RECORD_TIME_STARTED),
                     timeStarted = intent.getStringExtra(EXTRA_RECORD_TIME_STARTED),
@@ -194,28 +196,27 @@ class ExternalNotificationReceiver : BroadcastReceiver() {
                     color = color,
                 )
             }
-            // Answer is also set as result data, so ordered broadcasts
-            // (ex. "adb shell am broadcast") can read it without a receiver.
             ACTION_EXTERNAL_QUERY_ACTIVITIES -> {
                 val answerType = intent.getStringExtra(EXTRA_ANSWER_TYPE)
-                result.resultData = externalController.onActionExternalQueryActivities(answerType)
+                return externalController.onActionExternalQueryActivities(answerType)
             }
             ACTION_EXTERNAL_QUERY_RUNNING -> {
                 val answerType = intent.getStringExtra(EXTRA_ANSWER_TYPE)
-                result.resultData = externalController.onActionExternalQueryRunning(answerType)
+                return externalController.onActionExternalQueryRunning(answerType)
             }
             ACTION_EXTERNAL_QUERY_RECORDS -> {
-                result.resultData = externalController.onActionExternalQueryRecords(
+                return externalController.onActionExternalQueryRecords(
                     shift = intent.getShiftExtra(),
                 )
             }
             ACTION_EXTERNAL_QUERY_STATISTICS -> {
-                result.resultData = externalController.onActionExternalQueryStatistics(
+                return externalController.onActionExternalQueryStatistics(
                     shift = intent.getShiftExtra(),
                     filterType = intent.getStringExtra(EXTRA_FILTER_TYPE),
                 )
             }
         }
+        return null
     }
 
     // Accepts both int and string extras, as string is the only option for adb.

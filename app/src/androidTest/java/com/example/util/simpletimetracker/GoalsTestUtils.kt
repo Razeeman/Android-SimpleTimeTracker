@@ -3,8 +3,11 @@ package com.example.util.simpletimetracker
 import android.view.View
 import android.widget.TextView
 import androidx.test.espresso.Espresso.closeSoftKeyboard
+import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.ViewInteraction
+import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.matcher.RootMatchers.isPlatformPopup
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.BoundedMatcher
 import androidx.test.espresso.matcher.ViewMatchers.hasSibling
@@ -26,6 +29,7 @@ import com.example.util.simpletimetracker.utils.clickOnRecyclerItem
 import com.example.util.simpletimetracker.utils.clickOnView
 import com.example.util.simpletimetracker.utils.clickOnViewWithId
 import com.example.util.simpletimetracker.utils.scrollRecyclerToView
+import com.example.util.simpletimetracker.utils.tryAction
 import org.hamcrest.CoreMatchers.allOf
 import org.hamcrest.Matcher
 import org.hamcrest.Description
@@ -138,7 +142,7 @@ object GoalsTestUtils {
 
     fun addGoal(range: RecordTypeGoal.Range = RecordTypeGoal.Range.Daily) {
         val addButton = withText(R.string.running_records_add_type)
-        scrollRecyclerToView(changeGoalsApiR.id.rvChangeRecordTypeGoals, addButton)
+        tryAction { scrollRecyclerToView(changeGoalsApiR.id.rvChangeRecordTypeGoals, addButton) }
         clickOnRecyclerItem(
             changeGoalsApiR.id.rvChangeRecordTypeGoals,
             addButton,
@@ -151,12 +155,9 @@ object GoalsTestUtils {
                     isDisplayed(),
                 ),
             )
-            clickOnView(
-                allOf(
-                    withText(getRangeStringResId(range)),
-                    isDisplayed(),
-                ),
-            )
+            onView(withText(getRangeStringResId(range)))
+                .inRoot(isPlatformPopup())
+                .perform(click())
         }
     }
 
@@ -166,7 +167,7 @@ object GoalsTestUtils {
         value: String? = null,
     ) {
         val card = goalCard(range, type, value)
-        scrollRecyclerToView(changeGoalsApiR.id.rvChangeRecordTypeGoals, card)
+        tryAction { scrollRecyclerToView(changeGoalsApiR.id.rvChangeRecordTypeGoals, card) }
         clickOnView(card)
     }
 
@@ -184,7 +185,7 @@ object GoalsTestUtils {
                 val parts = view.text.toString().split(" · ")
                 if (parts.getOrNull(1) != view.context.getString(getRangeStringResId(range))) return false
                 val target = parts.last()
-                val count = target.substringBefore(' ').toLongOrNull()
+                val count = target.split(" ").first().toLongOrNull()
                 val isCount = count != null && target == "$count " + view.resources.getQuantityString(
                     R.plurals.statistics_detail_times_tracked,
                     count.toInt(),

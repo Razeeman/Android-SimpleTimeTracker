@@ -398,7 +398,6 @@
                 android:layout_marginHorizontal="@dimen/edit_screen_margin_horizontal"
                 android:insetTop="3dp"
                 android:text="@string/change_record_tag_select_activity_hint"
-                android:textAllCaps="false"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/fieldChangeRecordTagDefaultType"

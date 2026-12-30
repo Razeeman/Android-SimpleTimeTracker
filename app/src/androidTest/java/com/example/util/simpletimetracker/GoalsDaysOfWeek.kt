@@ -35,6 +35,7 @@ import org.junit.runner.RunWith
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 import com.example.util.simpletimetracker.feature_change_goals.R as changeGoalsR
+import com.example.util.simpletimetracker.feature_change_record_type.R as changeRecordTypeR
 import com.example.util.simpletimetracker.feature_dialogs.R as dialogsR
 import com.example.util.simpletimetracker.feature_statistics.R as statisticsR
 
@@ -60,8 +61,8 @@ class GoalsDaysOfWeek : BaseUiTest() {
 
         // Check
         tryAction { longClickOnView(withText(name)) }
-        onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
-        clickOnViewWithText(R.string.change_record_type_goal_time_hint)
+        onView(withId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)).perform(nestedScrollTo())
+        clickOnViewWithId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)
 
         listOf(
             RecordTypeGoal.Range.Session,
@@ -95,8 +96,8 @@ class GoalsDaysOfWeek : BaseUiTest() {
         tryAction { longClickOnView(withText(name)) }
 
         // No days by default
-        onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
-        clickOnViewWithText(R.string.change_record_type_goal_time_hint)
+        onView(withId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)).perform(nestedScrollTo())
+        clickOnViewWithId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)
         checkViewDoesNotExist(withText(R.string.day_of_week_sunday))
         GoalsTestUtils.addGoal()
 
@@ -145,8 +146,8 @@ class GoalsDaysOfWeek : BaseUiTest() {
 
         // Change days
         tryAction { longClickOnView(withText(name1)) }
-        onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
-        clickOnViewWithText(R.string.change_record_type_goal_time_hint)
+        onView(withId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)).perform(nestedScrollTo())
+        clickOnViewWithId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)
         GoalsTestUtils.editGoal(RecordTypeGoal.Range.Daily, RecordTypeGoal.Type.Duration(1))
         clickOnView(withText(R.string.day_of_week_monday))
         clickOnView(withText(R.string.day_of_week_wednesday))
@@ -156,8 +157,8 @@ class GoalsDaysOfWeek : BaseUiTest() {
 
         // Days are saved
         tryAction { longClickOnView(withText(name1)) }
-        onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
-        clickOnViewWithText(R.string.change_record_type_goal_time_hint)
+        onView(withId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)).perform(nestedScrollTo())
+        clickOnViewWithId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)
         GoalsTestUtils.editGoal(RecordTypeGoal.Range.Daily, RecordTypeGoal.Type.Duration(1))
         checkTypeDay(stringResId = R.string.day_of_week_sunday, colorResId = R.color.colorActive)
         checkTypeDay(stringResId = R.string.day_of_week_monday, colorResId = R.color.colorInactive)
@@ -171,8 +172,8 @@ class GoalsDaysOfWeek : BaseUiTest() {
         pressBack()
 
         tryAction { longClickOnView(withText(name2)) }
-        onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
-        clickOnViewWithText(R.string.change_record_type_goal_time_hint)
+        onView(withId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)).perform(nestedScrollTo())
+        clickOnViewWithId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)
         GoalsTestUtils.editGoal(RecordTypeGoal.Range.Daily, RecordTypeGoal.Type.Duration(1))
         daysResIdList.forEach { checkTypeDay(stringResId = it, colorResId = R.color.colorActive) }
     }
@@ -184,8 +185,8 @@ class GoalsDaysOfWeek : BaseUiTest() {
 
         fun openGoals() {
             tryAction { longClickOnView(withText(name)) }
-            onView(withText(R.string.change_record_type_goal_time_hint)).perform(nestedScrollTo())
-            clickOnViewWithText(R.string.change_record_type_goal_time_hint)
+            onView(withId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)).perform(nestedScrollTo())
+            clickOnViewWithId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)
         }
 
         testUtils.addActivity(name = name, goals = listOf(goal))

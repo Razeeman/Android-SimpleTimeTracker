@@ -1,5 +1,7 @@
 package com.example.util.simpletimetracker.feature_statistics_detail.interactor
 
+import android.icu.util.Calendar
+import com.example.util.simpletimetracker.core.extension.setToStartOfDay
 import com.example.util.simpletimetracker.core.extension.shift
 import com.example.util.simpletimetracker.core.extension.shiftTimeStamp
 import com.example.util.simpletimetracker.core.mapper.TimeMapper
@@ -15,7 +17,6 @@ import com.example.util.simpletimetracker.feature_statistics_detail.mapper.Stati
 import com.example.util.simpletimetracker.feature_statistics_detail.model.SplitChartGrouping
 import com.example.util.simpletimetracker.feature_statistics_detail.viewData.StatisticsDetailChartViewData
 import kotlinx.coroutines.CoroutineScope
-import java.util.Calendar
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import kotlin.math.abs
@@ -63,6 +64,9 @@ class StatisticsDetailSplitChartInteractor @Inject constructor(
 
             SplitChartGrouping.DAILY ->
                 mapper.mapToDailyChartViewData(data, firstDayOfWeek)
+
+            SplitChartGrouping.MONTHLY ->
+                mapper.mapToMonthlyChartViewData(data)
         }
     }
 
@@ -156,7 +160,7 @@ class StatisticsDetailSplitChartInteractor @Inject constructor(
         splitChartGrouping: SplitChartGrouping,
         startOfDayShift: Long,
     ): Map<Int, Float> {
-        val calendar = Calendar.getInstance()
+        val calendar = timeMapper.newCalendar()
         val dataDurations: MutableMap<Int, Long> = mutableMapOf()
         val dataTimesTracked: MutableMap<Int, Long> = mutableMapOf()
 
@@ -221,13 +225,18 @@ class StatisticsDetailSplitChartInteractor @Inject constructor(
                     shift(-startOfDayShift)
                     get(Calendar.DAY_OF_WEEK)
                 }
+
+                SplitChartGrouping.MONTHLY -> {
+                    shift(-startOfDayShift)
+                    get(Calendar.MONTH)
+                }
             }
         }
     }
 
     // TODO splitting all records hourly probably is super expensive memory wise, find a better way?
     /**
-     * If a record is on several days or hours - split into several records each within separate range.
+     * If a record is on several months, days or hours - split into several records each within separate range.
      */
     private tailrec fun CoroutineScope.splitIntoRecords(
         calendar: Calendar,
@@ -248,6 +257,16 @@ class StatisticsDetailSplitChartInteractor @Inject constructor(
                 calendar = calendar,
             )
 
+            SplitChartGrouping.MONTHLY -> {
+                calendar.timeInMillis = record.timeStarted
+                calendar.shift(-startOfDayShift)
+                val year = calendar.get(Calendar.YEAR)
+                val month = calendar.get(Calendar.MONTH)
+                calendar.timeInMillis = record.timeEnded
+                calendar.shift(-startOfDayShift)
+                year == calendar.get(Calendar.YEAR) && month == calendar.get(Calendar.MONTH)
+            }
+
             SplitChartGrouping.DAILY -> timeMapper.sameDay(
                 date1 = calendar.shiftTimeStamp(record.timeStarted, -startOfDayShift),
                 date2 = calendar.shiftTimeStamp(record.timeEnded, -startOfDayShift),
@@ -257,6 +276,7 @@ class StatisticsDetailSplitChartInteractor @Inject constructor(
         val rangeStep = when (splitChartGrouping) {
             SplitChartGrouping.HOURLY -> Calendar.HOUR_OF_DAY
             SplitChartGrouping.DAILY -> Calendar.DATE
+            SplitChartGrouping.MONTHLY -> Calendar.MONTH
         }
 
         if (rangeCheck) {
@@ -265,14 +285,34 @@ class StatisticsDetailSplitChartInteractor @Inject constructor(
 
         val adjustedCalendar = calendar.apply {
             timeInMillis = record.timeStarted
-            if (splitChartGrouping == SplitChartGrouping.DAILY) shift(-startOfDayShift)
-            if (splitChartGrouping == SplitChartGrouping.DAILY) set(Calendar.HOUR_OF_DAY, 0)
+            if (splitChartGrouping != SplitChartGrouping.HOURLY) {
+                shift(-startOfDayShift)
+                set(Calendar.HOUR_OF_DAY, 0)
+            }
+            if (splitChartGrouping == SplitChartGrouping.MONTHLY) {
+                set(Calendar.DAY_OF_MONTH, 1)
+            }
             set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
             if (splitChartGrouping == SplitChartGrouping.DAILY) shift(startOfDayShift)
         }
-        val rangeEnd = adjustedCalendar.apply { add(rangeStep, 1) }.timeInMillis
+        val rangeEnd = adjustedCalendar.apply {
+            add(rangeStep, 1)
+            if (splitChartGrouping == SplitChartGrouping.MONTHLY) {
+                setToStartOfDay()
+                shift(startOfDayShift)
+            }
+        }.timeInMillis
+
+        // A shifted boundary can fail to advance around a DST transition.
+        if (rangeEnd <= record.timeStarted) {
+            return splitRecords.also { it.add(record) }
+        }
+
+        if (splitChartGrouping == SplitChartGrouping.MONTHLY && rangeEnd >= record.timeEnded) {
+            return splitRecords.also { it.add(record) }
+        }
 
         val firstRecord = record.copy(
             timeStarted = record.timeStarted,

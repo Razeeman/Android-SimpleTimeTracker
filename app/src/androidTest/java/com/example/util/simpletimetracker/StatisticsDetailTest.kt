@@ -1,7 +1,20 @@
 package com.example.util.simpletimetracker
 
+import android.text.Spanned
+import android.text.style.ImageSpan
+import android.view.InputDevice
+import android.view.MotionEvent
+import android.view.View
+import android.view.View.MeasureSpec
+import android.widget.TextView
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
+import androidx.test.espresso.action.GeneralClickAction
+import androidx.test.espresso.action.GeneralLocation
+import androidx.test.espresso.action.Press
+import androidx.test.espresso.action.Tap
+import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.matcher.RootMatchers.isPlatformPopup
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.ViewMatchers.hasSibling
 import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
@@ -11,15 +24,19 @@ import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.util.simpletimetracker.core.extension.setToStartOfDay
 import com.example.util.simpletimetracker.core.mapper.ColorMapper
+import com.example.util.simpletimetracker.domain.base.DurationFormat
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
+import com.example.util.simpletimetracker.feature_views.ColorUtils
 import com.example.util.simpletimetracker.utils.BaseUiTest
 import com.example.util.simpletimetracker.utils.NavUtils
 import com.example.util.simpletimetracker.utils.checkViewDoesNotExist
 import com.example.util.simpletimetracker.utils.checkViewIsDisplayed
+import com.example.util.simpletimetracker.utils.checkViewIsNotDisplayed
 import com.example.util.simpletimetracker.utils.clickOnCurrentDate
 import com.example.util.simpletimetracker.utils.clickOnCurrentSelectedDate
 import com.example.util.simpletimetracker.utils.clickOnNextDate
+import com.example.util.simpletimetracker.utils.clickOnPrevDate
 import com.example.util.simpletimetracker.utils.clickOnView
 import com.example.util.simpletimetracker.utils.clickOnViewWithText
 import com.example.util.simpletimetracker.utils.dateSelectorMatcher
@@ -28,9 +45,12 @@ import com.example.util.simpletimetracker.utils.tryAction
 import com.example.util.simpletimetracker.utils.withCardColor
 import com.example.util.simpletimetracker.utils.withPluralText
 import com.example.util.simpletimetracker.utils.withTag
+import com.google.android.material.progressindicator.LinearProgressIndicator
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.runBlocking
 import org.hamcrest.CoreMatchers.allOf
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.Calendar
@@ -45,6 +65,52 @@ import com.example.util.simpletimetracker.feature_views.R as viewsR
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 class StatisticsDetailTest : BaseUiTest() {
+
+    @Test
+    fun sectionsWithComparison() {
+        val activity = "Activity"
+        val comparison = "Comparison activity"
+        val hour = TimeUnit.HOURS.toMillis(1)
+        val start = Calendar.getInstance().apply {
+            setToStartOfDay()
+            add(Calendar.DATE, -1)
+            add(Calendar.HOUR_OF_DAY, 12)
+        }.timeInMillis
+
+        testUtils.addActivity(
+            name = activity,
+            goals = listOf(GoalsTestUtils.getDailyDurationGoal(TimeUnit.HOURS.toSeconds(2))),
+        )
+        testUtils.addActivity(comparison)
+        testUtils.addRecord(activity, timeStarted = start, timeEnded = start + 2 * hour)
+        testUtils.addRecord(comparison, timeStarted = start + hour, timeEnded = start + 3 * hour)
+        testUtils.addRecord(comparison, timeStarted = start + 3 * hour, timeEnded = start + 4 * hour)
+
+        NavUtils.openStatisticsScreen()
+        clickOnCurrentDate()
+        clickOnViewWithText(coreR.string.range_overall)
+        tryAction { clickOnView(allOf(withText(activity), isCompletelyDisplayed())) }
+        clickOnCurrentDate()
+        clickOnViewWithText(coreR.string.range_overall)
+
+        NavUtils.openOptionsList()
+        clickOnViewWithText(coreR.string.types_compare_hint)
+        clickOnViewWithText(coreR.string.activity_hint)
+        clickOnView(allOf(isDescendantOfA(withId(baseR.id.viewRecordTypeItem)), withText(comparison)))
+        pressBack()
+
+        checkStatDetailSections(
+            coreR.string.statistics_detail_section_overview,
+            coreR.string.statistics_detail_section_records,
+            coreR.string.statistics_detail_section_consistency,
+            coreR.string.statistics_detail_section_time_patterns,
+            coreR.string.statistics_detail_section_related_activities,
+            coreR.string.statistics_detail_section_goals,
+            coreR.string.statistics_detail_section_breakdown,
+        )
+        tryAction { scrollStatDetailRecyclerToTag(StatisticsDetailBlock.ChartDataComparison) }
+        checkViewIsDisplayed(withTag(StatisticsDetailBlock.ChartDataComparison))
+    }
 
     @Test
     fun statisticsDetailKeepsPreviousRangeByDefault() {
@@ -195,9 +261,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewDoesNotExist(
             allOf(withTag(StatisticsDetailBlock.ChartLength), isCompletelyDisplayed()),
         )
-        checkViewDoesNotExist(
-            allOf(withTag(StatisticsDetailBlock.RangeAverages), isCompletelyDisplayed()),
-        )
+        checkNoStatisticsValueRows(StatisticsDetailBlock.RangeAverages, StatisticsDetailBlock.RangeAveragesNonEmpty)
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
         checkCard(coreR.string.statistics_detail_total_duration, "1$hourString 0$minuteString")
         checkRecordsCard(1)
@@ -264,6 +328,7 @@ class StatisticsDetailTest : BaseUiTest() {
             rangeId = coreR.string.statistics_detail_chart_weekly,
             average = "3$hourString 0$minuteString",
             averageNonEmpty = "3$hourString 0$minuteString",
+            showNonEmpty = true,
         )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
         checkCard(coreR.string.statistics_detail_total_duration, "6$hourString 0$minuteString")
@@ -307,6 +372,7 @@ class StatisticsDetailTest : BaseUiTest() {
             rangeId = coreR.string.statistics_detail_chart_monthly,
             average = "5$hourString 0$minuteString",
             averageNonEmpty = "5$hourString 0$minuteString",
+            showNonEmpty = true,
         )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
         checkCard(coreR.string.statistics_detail_total_duration, "10$hourString 0$minuteString")
@@ -356,6 +422,7 @@ class StatisticsDetailTest : BaseUiTest() {
             rangeId = coreR.string.statistics_detail_chart_yearly,
             average = "7$hourString 30$minuteString",
             averageNonEmpty = "7$hourString 30$minuteString",
+            showNonEmpty = true,
         )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
         checkCard(coreR.string.statistics_detail_total_duration, "15$hourString 0$minuteString")
@@ -504,9 +571,6 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
         )
-        checkViewIsDisplayed(
-            allOf(withId(statisticsDetailR.id.tvStatisticsDetailSplitHint), isCompletelyDisplayed()),
-        )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChartGrouping)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_hourly)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_daily)
@@ -516,6 +580,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -585,18 +650,14 @@ class StatisticsDetailTest : BaseUiTest() {
         )
 
         // Bar chart
-        checkViewDoesNotExist(
-            allOf(withTag(StatisticsDetailBlock.ChartData), isCompletelyDisplayed()),
-        )
+        checkViewDoesNotExist(withTag(StatisticsDetailBlock.ChartData))
         checkViewDoesNotExist(
             allOf(withTag(StatisticsDetailBlock.ChartGrouping), isCompletelyDisplayed()),
         )
         checkViewDoesNotExist(
             allOf(withTag(StatisticsDetailBlock.ChartLength), isCompletelyDisplayed()),
         )
-        checkViewDoesNotExist(
-            allOf(withTag(StatisticsDetailBlock.RangeAverages), isCompletelyDisplayed()),
-        )
+        checkNoStatisticsValueRows(StatisticsDetailBlock.RangeAverages, StatisticsDetailBlock.RangeAveragesNonEmpty)
 
         // Cards
         checkCards()
@@ -605,9 +666,6 @@ class StatisticsDetailTest : BaseUiTest() {
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChart)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
-        )
-        checkViewIsDisplayed(
-            allOf(withId(statisticsDetailR.id.tvStatisticsDetailSplitHint), isCompletelyDisplayed()),
         )
         checkViewDoesNotExist(
             allOf(withTag(StatisticsDetailBlock.SplitChartGrouping), isCompletelyDisplayed()),
@@ -618,6 +676,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -639,17 +698,240 @@ class StatisticsDetailTest : BaseUiTest() {
         // Next day
         clickOnNextDate()
         checkEmptyStatistics()
+        checkStatDetailSections(
+            coreR.string.statistics_detail_section_overview,
+            coreR.string.statistics_detail_section_records,
+            coreR.string.statistics_detail_section_consistency,
+            coreR.string.statistics_detail_section_time_patterns,
+        )
+    }
+
+    @Test
+    fun rangeAveragesWithComparison() {
+        val activity = "Activity"
+        val comparison = "Comparison activity"
+        val hour = TimeUnit.HOURS.toMillis(1)
+        val secondDay = Calendar.getInstance().apply {
+            clear()
+            set(2021, Calendar.JULY, 14, 12, 0)
+        }
+        val firstDay = (secondDay.clone() as Calendar).apply { add(Calendar.DATE, -1) }
+        val previousDay = (firstDay.clone() as Calendar).apply { add(Calendar.DATE, -1) }
+
+        testUtils.addActivity(activity)
+        testUtils.addActivity(comparison)
+        listOf(previousDay, firstDay, secondDay).forEach { day ->
+            testUtils.addRecord(activity, timeStarted = day.timeInMillis, timeEnded = day.timeInMillis + hour)
+        }
+        val comparisonStart = secondDay.timeInMillis
+        val comparisonEnd = comparisonStart + TimeUnit.MINUTES.toMillis(45)
+        testUtils.addRecord(comparison, timeStarted = comparisonStart, timeEnded = comparisonEnd)
+        testUtils.addRecord(
+            comparison,
+            timeStarted = comparisonStart + TimeUnit.MINUTES.toMillis(15),
+            timeEnded = comparisonStart + TimeUnit.MINUTES.toMillis(30),
+        )
+
+        NavUtils.openStatisticsScreen()
+        clickOnCurrentDate()
+        clickOnViewWithText(coreR.string.range_overall)
+        tryAction { clickOnView(allOf(withText(activity), isCompletelyDisplayed())) }
+        clickOnCurrentSelectedDate()
+        clickOnViewWithText(coreR.string.range_custom)
+        NavUtils.setCustomRange(
+            yearStarted = firstDay.get(Calendar.YEAR),
+            monthStarted = firstDay.get(Calendar.MONTH),
+            dayStarted = firstDay.get(Calendar.DAY_OF_MONTH),
+            yearEnded = secondDay.get(Calendar.YEAR),
+            monthEnded = secondDay.get(Calendar.MONTH),
+            dayEnded = secondDay.get(Calendar.DAY_OF_MONTH),
+        )
+
+        val dailyLabel = getString(
+            coreR.string.statistics_detail_range_averages_title,
+            getString(coreR.string.statistics_detail_chart_daily),
+        )
+        val primaryAverage = "1$hourString 0$minuteString"
+        val nonEmptyLabel = getString(coreR.string.statistics_detail_range_averages_non_empty)
+        checkStatisticsValueRow(
+            block = StatisticsDetailBlock.RangeAverages,
+            label = dailyLabel,
+            value = primaryAverage,
+            change = "+100%",
+        )
+        checkStatisticsValueRow(
+            block = StatisticsDetailBlock.RangeAveragesNonEmpty,
+            label = nonEmptyLabel,
+            value = primaryAverage,
+            change = "+0%",
+        )
+
+        NavUtils.openOptionsList()
+        clickOnViewWithText(coreR.string.types_compare_hint)
+        clickOnViewWithText(coreR.string.activity_hint)
+        clickOnView(allOf(isDescendantOfA(withId(baseR.id.viewRecordTypeItem)), withText(comparison)))
+        pressBack()
+
+        checkStatisticsValueRow(
+            block = StatisticsDetailBlock.RangeAverages,
+            label = dailyLabel,
+            value = primaryAverage,
+            change = "+100%",
+            comparisonBelow = "(30$minuteString)",
+        )
+        checkStatisticsValueRow(
+            block = StatisticsDetailBlock.RangeAveragesNonEmpty,
+            label = nonEmptyLabel,
+            value = primaryAverage,
+            change = "+0%",
+            comparisonBelow = "($primaryAverage)",
+        )
+
+        checkRecordCard(
+            label = coreR.string.statistics_detail_first_record,
+            value = firstDay.timeInMillis.formatDateTimeYear(),
+            comparison = "(${comparisonStart.formatDateTimeYear()})",
+            clickable = true,
+        )
+        val lastEnd = secondDay.timeInMillis + hour
+        checkRecordCard(
+            label = coreR.string.statistics_detail_last_record,
+            value = lastEnd.formatDateTimeYear(),
+            comparison = "(${comparisonEnd.formatDateTimeYear()})",
+            clickable = true,
+        )
+    }
+
+    @Test
+    fun valueRowWrapsAtNarrowWidths() {
+        activityScenarioRule.scenario.onActivity { activity ->
+            val row = activity.layoutInflater.inflate(statisticsDetailR.layout.statistics_detail_value_row_item, null)
+            val label = row.findViewById<TextView>(statisticsDetailR.id.tvValueRowLabel)
+            val value = row.findViewById<TextView>(statisticsDetailR.id.tvValueRowValue)
+            val change = row.findViewById<TextView>(statisticsDetailR.id.tvValueRowChange)
+            val comparison = row.findViewById<TextView>(statisticsDetailR.id.tvValueRowComparisonBelow)
+
+            label.text = "Average for period: daily"
+            label.textSize = 28f
+            value.text = "12345678h 59m 59s"
+            value.textSize = 28f
+            change.text = "+100%"
+            change.textSize = 24f
+            comparison.text = "(12345678h 59m 59s)"
+            comparison.textSize = 24f
+            comparison.visibility = View.VISIBLE
+
+            val width = (200 * activity.resources.displayMetrics.density).toInt()
+            fun layoutRow() {
+                row.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.UNSPECIFIED)
+                row.layout(0, 0, width, row.measuredHeight)
+            }
+            layoutRow()
+
+            assertTrue(value.lineCount > 1)
+            assertTrue(comparison.lineCount > 1)
+            assertTrue(comparison.top >= maxOf(label.bottom, value.bottom, change.bottom))
+            listOf(label, value, change, comparison).forEach { textView ->
+                assertTrue(textView.width > 0)
+                val layout = textView.layout
+                assertEquals(textView.text.length, layout.getLineEnd(layout.lineCount - 1))
+                assertTrue((0 until layout.lineCount).all { layout.getEllipsisCount(it) == 0 })
+            }
+
+            val longValueWidth = value.width
+            val initialLabelWidth = label.width
+            value.text = "1h"
+            layoutRow()
+
+            assertEquals(1, value.lineCount)
+            assertTrue(value.width < longValueWidth)
+            assertTrue(label.width > initialLabelWidth)
+        }
+    }
+
+    @Test
+    fun recordDatePopups() {
+        val firstActivity = "First activity"
+        val lastActivity = "Last activity"
+        val firstStart = Calendar.getInstance().apply {
+            clear()
+            set(2021, Calendar.JULY, 14, 12, 0)
+        }.timeInMillis
+        val span = TimeUnit.HOURS.toMillis(25) + TimeUnit.SECONDS.toMillis(42)
+        val lastStart = firstStart + TimeUnit.DAYS.toMillis(1)
+        val lastEnd = firstStart + span
+        runBlocking {
+            prefsInteractor.setUseMilitaryTimeFormat(false)
+            prefsInteractor.setDurationFormat(DurationFormat.HOURS)
+            prefsInteractor.setShowSeconds(true)
+        }
+        testUtils.addActivity(firstActivity)
+        testUtils.addActivity(lastActivity)
+        testUtils.addRecord(
+            typeName = firstActivity,
+            timeStarted = firstStart,
+            timeEnded = firstStart + TimeUnit.HOURS.toMillis(2),
+        )
+        testUtils.addRecord(lastActivity, timeStarted = lastStart, timeEnded = lastEnd)
+        testUtils.addRecord(
+            firstActivity,
+            timeStarted = lastStart + TimeUnit.MINUTES.toMillis(15),
+            timeEnded = lastStart + TimeUnit.MINUTES.toMillis(30),
+        )
+
+        val beforeDetail = System.currentTimeMillis()
+        NavUtils.openStatisticsScreen()
+        clickOnCurrentDate()
+        clickOnViewWithText(coreR.string.range_overall)
+        tryAction { clickOnView(allOf(withText(R.string.statistics_total_tracked), isCompletelyDisplayed())) }
+
+        checkRecordCard(
+            label = coreR.string.statistics_detail_first_record,
+            value = timeMapper.formatDateTimeYear(firstStart, useMilitaryTime = false),
+            clickable = true,
+        )
+        checkRecordCard(
+            label = coreR.string.statistics_detail_last_record,
+            value = timeMapper.formatDateTimeYear(lastEnd, useMilitaryTime = false),
+            clickable = true,
+        )
+        val spanLabel = getString(coreR.string.statistics_detail_record_span)
+        val spanValue = "1$dayString 1$hourString 0$minuteString 42$secondString"
+
+        fun checkPopup(cardLabel: Int, timestamp: Long, activity: String) {
+            val label = getString(coreR.string.statistics_detail_time_since)
+            val earliest = TimeUnit.MILLISECONDS.toSeconds(beforeDetail - timestamp)
+            checkRecordPopup(cardLabel) { message ->
+                val latest = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis() - timestamp)
+                assertTrue(
+                    message,
+                    (earliest..latest).any { seconds ->
+                        val interval = TimeUnit.SECONDS.toMillis(seconds)
+                        val days = timeMapper.formatInterval(interval, true, DurationFormat.DAYS)
+                        message == "$activity\n\n$label - $days\n$spanLabel - $spanValue"
+                    },
+                )
+            }
+        }
+
+        checkPopup(coreR.string.statistics_detail_first_record, firstStart, firstActivity)
+        checkPopup(coreR.string.statistics_detail_last_record, lastEnd, lastActivity)
     }
 
     @Test
     fun statisticsDetailWeek() {
         val name = "TypeName"
+        val comparison = "Comparison activity"
         val tag = "TagName"
         val color = firstColor
         val icon = firstIcon
 
         // Add activity
         testUtils.addActivity(name = name, color = color, icon = icon)
+        testUtils.addActivity(
+            name = comparison,
+            goals = listOf(GoalsTestUtils.getDailyDurationGoal(TimeUnit.HOURS.toSeconds(2))),
+        )
         testUtils.addRecordTag(tag, name)
 
         // Add records
@@ -691,10 +973,7 @@ class StatisticsDetailTest : BaseUiTest() {
         )
 
         // Bar chart
-        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.ChartData)
-        checkViewIsDisplayed(
-            allOf(withTag(StatisticsDetailBlock.ChartData), isCompletelyDisplayed()),
-        )
+        checkOverviewChart(StatisticsDetailBlock.ChartData, isEmpty = false)
         checkViewDoesNotExist(
             allOf(withTag(StatisticsDetailBlock.ChartGrouping), isCompletelyDisplayed()),
         )
@@ -722,9 +1001,6 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
         )
-        checkViewIsDisplayed(
-            allOf(withId(statisticsDetailR.id.tvStatisticsDetailSplitHint), isCompletelyDisplayed()),
-        )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChartGrouping)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_hourly)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_daily)
@@ -734,6 +1010,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -749,7 +1026,19 @@ class StatisticsDetailTest : BaseUiTest() {
 
         // Next week
         clickOnNextDate()
+        checkOverviewChart(StatisticsDetailBlock.ChartData, isEmpty = true)
         checkEmptyStatistics()
+        clickOnCurrentDate()
+        checkOverviewChart(StatisticsDetailBlock.ChartData, isEmpty = false)
+
+        NavUtils.openOptionsList()
+        clickOnViewWithText(coreR.string.types_compare_hint)
+        clickOnViewWithText(coreR.string.activity_hint)
+        clickOnView(allOf(isDescendantOfA(withId(baseR.id.viewRecordTypeItem)), withText(comparison)))
+        pressBack()
+
+        checkOverviewChart(StatisticsDetailBlock.ChartData, isEmpty = false)
+        checkOverviewChart(StatisticsDetailBlock.ChartDataComparison, isEmpty = true)
     }
 
     @Test
@@ -857,7 +1146,7 @@ class StatisticsDetailTest : BaseUiTest() {
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
         )
         checkViewIsDisplayed(
-            allOf(withTag(StatisticsDetailBlock.SplitHint), isCompletelyDisplayed()),
+            allOf(withText(R.string.statistics_detail_section_time_patterns), isCompletelyDisplayed()),
         )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChartGrouping)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_hourly)
@@ -868,6 +1157,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -991,9 +1281,6 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
         )
-        checkViewIsDisplayed(
-            allOf(withId(statisticsDetailR.id.tvStatisticsDetailSplitHint), isCompletelyDisplayed()),
-        )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChartGrouping)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_hourly)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_daily)
@@ -1003,6 +1290,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -1092,9 +1380,6 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.SplitChart), isCompletelyDisplayed()),
         )
-        checkViewIsDisplayed(
-            allOf(withId(statisticsDetailR.id.tvStatisticsDetailSplitHint), isCompletelyDisplayed()),
-        )
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SplitChartGrouping)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_hourly)
         clickOnSplitChartGrouping(coreR.string.statistics_detail_chart_daily)
@@ -1104,6 +1389,7 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DurationSplitHint)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DurationSplitHint), isCompletelyDisplayed()),
         )
@@ -1162,9 +1448,13 @@ class StatisticsDetailTest : BaseUiTest() {
     @Test
     fun streaks() {
         val name = "name"
+        val activityColor = coreR.color.palette_red
 
         // Add activity
-        testUtils.addActivity(name)
+        testUtils.addActivity(name, color = activityColor)
+        val expectedColor = getColor(activityColor).let { color ->
+            if (runBlocking { prefsInteractor.getDarkMode() }) ColorUtils.darkenColorByFactor(color) else color
+        }
 
         // Add records
         val difference = TimeUnit.HOURS.toMillis(1)
@@ -1198,13 +1488,45 @@ class StatisticsDetailTest : BaseUiTest() {
 
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Series)
         checkCard(coreR.string.statistics_detail_streaks_longest, "5")
-        checkCard(coreR.string.statistics_detail_streaks_current, "3")
+        onView(
+            allOf(
+                withId(statisticsDetailR.id.tvStatisticsDetailCardValue),
+                hasSibling(withText(coreR.string.statistics_detail_streaks_current)),
+                isCompletelyDisplayed(),
+            ),
+        ).check { view, exception ->
+            if (exception != null) throw exception
+            val text = (view as TextView).text as Spanned
+            val icons = text.getSpans(0, text.length, ImageSpan::class.java)
+            assertEquals(1, icons.size)
+            val icon = icons[0]
+            val iconStart = text.getSpanStart(icon)
+            assertEquals("3", text.subSequence(0, iconStart).trim().toString())
+            assertEquals(text.length, text.getSpanEnd(icon))
+        }
+
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SeriesCompletion)
+        checkViewIsDisplayed(
+            allOf(
+                withTag(StatisticsDetailBlock.SeriesCompletion),
+                hasDescendant(withText(coreR.string.statistics_detail_streaks_days_tracked)),
+                hasDescendant(withText("8 / 9 · 88%")),
+            ),
+        )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SeriesCompletionProgress)
+        onView(withId(statisticsDetailR.id.progressStatisticsDetail)).check { view, exception ->
+            if (exception != null) throw exception
+            val progressBar = view as LinearProgressIndicator
+            assertEquals(889, progressBar.progress)
+            assertEquals(1, progressBar.indicatorColor.size)
+            assertEquals(expectedColor, progressBar.indicatorColor[0])
+        }
 
         // Streak type
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.SeriesType)
         clickOnView(
             allOf(
-                withText(coreR.string.statistics_detail_streaks_longest),
+                withText(coreR.string.statistics_detail_streaks_history_longest),
                 isDescendantOfA(withTag(StatisticsDetailBlock.SeriesType)),
             ),
         )
@@ -1400,6 +1722,13 @@ class StatisticsDetailTest : BaseUiTest() {
         val category2 = "category2"
         val uncategorized = getString(coreR.string.uncategorized_time_name)
         val untagged = getString(coreR.string.change_record_untagged)
+        val hour = TimeUnit.HOURS.toMillis(1)
+        val today = Calendar.getInstance().apply {
+            setToStartOfDay()
+            add(Calendar.HOUR_OF_DAY, 12)
+        }
+        val todayStart = today.timeInMillis
+        val yesterdayStart = today.apply { add(Calendar.DATE, -1) }.timeInMillis
 
         // Add data
         testUtils.addCategory(category1, color = color1)
@@ -1410,12 +1739,9 @@ class StatisticsDetailTest : BaseUiTest() {
         testUtils.addActivity(name2, color = color3, categories = listOf(category2))
         testUtils.addActivity(name3, color = color3)
 
-        testUtils.addRecord(name1, tagNames = listOf(tag1))
-        testUtils.addRecord(name1, tagNames = listOf(tag1))
-        testUtils.addRecord(name1, tagNames = listOf(tag1))
-        testUtils.addRecord(name2, tagNames = listOf(tag2))
-        testUtils.addRecord(name2, tagNames = listOf(tag2))
-        testUtils.addRecord(name3)
+        testUtils.addRecord(name1, todayStart, todayStart + 3 * hour, tagNames = listOf(tag1))
+        testUtils.addRecord(name2, todayStart + 3 * hour, todayStart + 5 * hour, tagNames = listOf(tag2))
+        testUtils.addRecord(name3, yesterdayStart, yesterdayStart + hour)
 
         // Open stats
         NavUtils.openStatisticsScreen()
@@ -1430,16 +1756,34 @@ class StatisticsDetailTest : BaseUiTest() {
         checkTagItem(color3, name2, "2$hourString 0$minuteString", "33%")
         checkTagItem(color3, name3, "1$hourString 0$minuteString", "17%")
 
+        clickBreakdownRow(name1)
+        checkPieSelection(name1, "50%", "3$hourString 0$minuteString")
+        tapFirstPieSlice()
+        checkPieSelectionCleared()
+        tapFirstPieSlice()
+        checkPieSelection(name1, "50%", "3$hourString 0$minuteString")
+        checkTagItem(color3, name1, "3$hourString 0$minuteString", "50%")
+        checkViewIsDisplayed(
+            allOf(
+                withId(baseR.id.viewStatisticsSelectableItemCheck),
+                hasSibling(allOf(withId(baseR.id.viewStatisticsItem), hasDescendant(withText(name1)))),
+            ),
+        )
+
         // Category split
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionMode)
         clickOnView(withText(R.string.category_hint))
+        checkPieSelectionCleared()
         checkTagItem(color1, category1, "3$hourString 0$minuteString", "50%")
         checkTagItem(color1, category2, "2$hourString 0$minuteString", "33%")
         checkTagItem(viewsR.color.colorUntracked, uncategorized, "1$hourString 0$minuteString", "17%")
+        clickBreakdownRow(category1)
+        checkPieSelection(category1, "50%", "3$hourString 0$minuteString")
 
         // Tag split
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionMode)
         clickOnView(withText(R.string.record_tag_hint_short))
+        checkPieSelectionCleared()
         checkTagItem(color2, tag1, "3$hourString 0$minuteString", "50%")
         checkTagItem(color2, tag2, "2$hourString 0$minuteString", "33%")
         checkTagItem(viewsR.color.colorUntracked, untagged, "1$hourString 0$minuteString", "17%")
@@ -1451,10 +1795,53 @@ class StatisticsDetailTest : BaseUiTest() {
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DataDistributionPieChart), isCompletelyDisplayed()),
         )
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionGraph)
         clickOnView(withText(R.string.statistics_detail_data_split_bar_chart))
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionBarChart)
         checkViewIsDisplayed(
             allOf(withTag(StatisticsDetailBlock.DataDistributionBarChart), isCompletelyDisplayed()),
+        )
+
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionGraph)
+        clickOnView(withText(R.string.statistics_detail_data_split_pie_chart))
+        clickOnCurrentDate()
+        clickOnViewWithText(coreR.string.range_day)
+        clickBreakdownRow(tag1)
+        checkPieSelection(tag1, "60%", "3$hourString 0$minuteString")
+        clickOnPrevDate()
+        checkTagItem(viewsR.color.colorUntracked, untagged, "1$hourString 0$minuteString", "100%")
+        checkPieSelectionCleared()
+    }
+
+    private fun clickBreakdownRow(name: String) = tryAction {
+        val row = allOf(withId(baseR.id.viewStatisticsItem), hasDescendant(withText(name)))
+        scrollStatDetailRecycler(hasDescendant(row))
+        clickOnStatDetailRecycler(row)
+    }
+
+    private fun checkPieSelection(name: String, percentage: String, duration: String) = tryAction {
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionPieChart)
+        checkViewIsDisplayed(allOf(withId(statisticsDetailR.id.tvPieSelectionName), withText(name)))
+        checkViewIsDisplayed(allOf(withId(statisticsDetailR.id.tvPieSelectionPercent), withText(percentage)))
+        checkViewIsDisplayed(allOf(withId(statisticsDetailR.id.tvPieSelectionDuration), withText(duration)))
+    }
+
+    private fun checkPieSelectionCleared() = tryAction {
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.DataDistributionPieChart)
+        checkViewIsNotDisplayed(withId(statisticsDetailR.id.layoutPieSelection))
+    }
+
+    private fun tapFirstPieSlice() {
+        onView(withId(statisticsDetailR.id.chartStatisticsDetailPie)).perform(
+            GeneralClickAction(
+                Tap.SINGLE,
+                { view ->
+                    GeneralLocation.CENTER_RIGHT.calculateCoordinates(view).apply { this[0] -= view.width * 0.07f }
+                },
+                Press.FINGER,
+                InputDevice.SOURCE_UNKNOWN,
+                MotionEvent.BUTTON_PRIMARY,
+            ),
         )
     }
 
@@ -1468,6 +1855,23 @@ class StatisticsDetailTest : BaseUiTest() {
                 isCompletelyDisplayed(),
             ),
         )
+    }
+
+    private fun checkOverviewChart(block: StatisticsDetailBlock, isEmpty: Boolean) = tryAction {
+        scrollStatDetailRecyclerToTag(block)
+        val inChart = isDescendantOfA(allOf(withTag(block), isCompletelyDisplayed()))
+        val chart = allOf(inChart, withId(statisticsDetailR.id.chartStatisticsDetailBar))
+        val emptyLabel = allOf(
+            inChart,
+            withId(statisticsDetailR.id.tvStatisticsDetailBarChartEmpty),
+            withText(coreR.string.no_data),
+        )
+        checkViewIsDisplayed(chart)
+        if (isEmpty) {
+            checkViewIsDisplayed(emptyLabel)
+        } else {
+            checkViewIsNotDisplayed(emptyLabel)
+        }
     }
 
     private fun clickOnChartGrouping(withTextId: Int) {
@@ -1510,9 +1914,8 @@ class StatisticsDetailTest : BaseUiTest() {
         checkCard(coreR.string.statistics_detail_average_record, "1$hourString 30$minuteString")
         checkCard(coreR.string.statistics_detail_longest_record, "2$hourString 0$minuteString")
 
-        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Dates)
-        checkViewIsDisplayed(withText(coreR.string.statistics_detail_first_record))
-        checkViewIsDisplayed(withText(coreR.string.statistics_detail_last_record))
+        checkRecordCard(coreR.string.statistics_detail_first_record, value = null, clickable = true)
+        checkRecordCard(coreR.string.statistics_detail_last_record, value = null, clickable = true)
     }
 
     private fun BaseUiTest.checkRangeAverages(
@@ -1520,13 +1923,15 @@ class StatisticsDetailTest : BaseUiTest() {
         average: String = "",
         checkAverage: Boolean = true,
         averageNonEmpty: String,
+        showNonEmpty: Boolean = !checkAverage || average != averageNonEmpty,
     ) {
         checkRangeAverages(
             block = StatisticsDetailBlock.RangeAverages,
+            nonEmptyBlock = StatisticsDetailBlock.RangeAveragesNonEmpty,
             rangeId = rangeId,
-            average = average,
-            checkAverage = checkAverage,
+            average = average.takeIf { checkAverage },
             averageNonEmpty = averageNonEmpty,
+            showNonEmpty = showNonEmpty,
         )
     }
 
@@ -1549,16 +1954,57 @@ class StatisticsDetailTest : BaseUiTest() {
             ),
         )
 
-        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Dates)
-        checkCard(coreR.string.statistics_detail_first_record, "-")
-        checkCard(coreR.string.statistics_detail_last_record, "-")
+        checkRecordCard(coreR.string.statistics_detail_first_record, value = "-", clickable = false)
+        checkRecordCard(coreR.string.statistics_detail_last_record, value = "-", clickable = false)
 
-        checkViewDoesNotExist(withText(R.string.statistics_detail_data_split_hint))
+        checkViewDoesNotExist(withText(R.string.statistics_detail_section_breakdown))
+    }
+
+    private fun checkRecordCard(
+        label: Int,
+        value: String?,
+        comparison: String? = null,
+        clickable: Boolean,
+    ) = tryAction {
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Dates)
+        onView(allOf(recordCardMatcher(label), isCompletelyDisplayed())).check { card, exception ->
+            if (exception != null) throw exception
+            val primary = card.findViewById<TextView>(statisticsDetailR.id.tvStatisticsDetailCardValue)
+            val secondary = card.findViewById<TextView>(statisticsDetailR.id.tvStatisticsDetailCardSecondValue)
+            assertTrue(primary.text.isNotBlank())
+            value?.let { assertEquals(it, primary.text.toString()) }
+            assertEquals(comparison, secondary.text.toString().takeIf { secondary.visibility == View.VISIBLE })
+            assertEquals(clickable, card.isClickable)
+        }
+    }
+
+    private fun recordCardMatcher(label: Int) = allOf(
+        isDescendantOfA(withTag(StatisticsDetailBlock.Dates)),
+        withId(statisticsDetailR.id.containerStatisticsDetailCard),
+        hasDescendant(withText(label)),
+    )
+
+    private fun checkRecordPopup(label: Int, checkMessage: (String) -> Unit) {
+        scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Dates)
+        val popup = onView(withId(R.id.tvPopupText)).inRoot(isPlatformPopup())
+        tryAction {
+            clickOnStatDetailRecycler(recordCardMatcher(label))
+            popup.check { view, exception ->
+                if (exception != null) throw exception
+                checkMessage((view as TextView).text.toString())
+            }
+        }
+        popup.perform(click())
     }
 
     private fun checkAllRecords(count: Int, viewCount: Int) {
         scrollStatDetailRecyclerToTag(StatisticsDetailBlock.Total)
-        clickOnStatDetailRecycler(withPluralText(R.plurals.statistics_detail_times_tracked, count))
+        clickOnStatDetailRecycler(
+            allOf(
+                isDescendantOfA(withTag(StatisticsDetailBlock.Total)),
+                withPluralText(R.plurals.statistics_detail_times_tracked, count),
+            ),
+        )
         tryAction {
             onView(withId(recordsAllR.id.rvRecordsAllList))
                 .check(recyclerItemCount(viewCount))

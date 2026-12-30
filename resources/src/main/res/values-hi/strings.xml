@@ -282,6 +282,7 @@
     <string name="types_compare_hint">तुलना</string>
     <string name="types_filter_show_all">सब दिखाएं</string>
     <string name="types_filter_hide_all">सभी को छिपाएं</string>
+    <string name="all_records_filtered_out">फ़िल्टर ने सभी रिकॉर्ड छिपा दिए हैं</string>
     <string name="show">दिखाएं</string>
     <string name="hide">छुपाएं</string>
     <string name="chart_filter_type_hint">फ़िल्टर प्रकार</string>
@@ -556,6 +557,16 @@ csv फ़ाइल में कॉमा से अलग किए गए य
     <string name="partial_restore_filter_hint">चुनें कि फ़ाइल से कौन सा डेटा आयात किया जाएगा।</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">अवलोकन</string>
+    <string name="statistics_detail_section_records">अभिलेख</string>
+    <string name="statistics_detail_section_consistency">नियमितता</string>
+    <string name="statistics_detail_section_time_patterns">समय के पैटर्न</string>
+    <string name="statistics_detail_section_related_activities">संबंधित गतिविधियाँ</string>
+    <string name="statistics_detail_section_goals">लक्ष्य</string>
+    <string name="statistics_detail_section_breakdown">वितरण</string>
+    <string name="statistics_detail_reorder_sections">अनुभागों का क्रम बदलें</string>
+    <string name="statistics_detail_section_order_default">डिफ़ॉल्ट</string>
+
     <string name="statistics_detail_chart_hourly">प्रति घंटा</string>
     <string name="statistics_detail_chart_daily">प्रतिदिन</string>
     <string name="statistics_detail_chart_weekly">साप्ताहिक</string>
@@ -574,32 +585,28 @@ csv फ़ाइल में कॉमा से अलग किए गए य
 
     <string name="statistics_detail_total_duration">कुल</string>
     <string name="statistics_detail_total_without_overlaps">ओवरलैप के बिना</string>
-    <string name="statistics_detail_record_length">अभिलेख लंबाई</string>
     <string name="statistics_detail_shortest_record">कम से कम</string>
     <string name="statistics_detail_average_record">औसत</string>
     <string name="statistics_detail_longest_record">सबसे लंबे समय तक</string>
-    <string name="statistics_detail_record_time">रिकॉर्ड समय</string>
     <string name="statistics_detail_first_record">प्रथम</string>
     <string name="statistics_detail_last_record">अंतिम</string>
     <string name="statistics_detail_record_span">अवधि</string>
     <string name="statistics_detail_time_since">बीता समय</string>
-    <string name="statistics_detail_streaks">श्रृंखला</string>
-    <string name="statistics_detail_streaks_longest">सबसे लंबे समय तक</string>
-    <string name="statistics_detail_streaks_current">मौजूदा</string>
-    <string name="statistics_detail_streaks_completion">समापन दर</string>
-    <string name="statistics_detail_streaks_completion_percentage">प्रतिशत</string>
-    <string name="statistics_detail_streaks_completion_count">गिनती करना</string>
+    <string name="statistics_detail_activity_calendar">गतिविधि कैलेंडर</string>
+    <string name="statistics_detail_streaks_history">श्रृंखलाओं का इतिहास</string>
+    <string name="statistics_detail_streaks_longest">सबसे लंबी श्रृंखला</string>
+    <string name="statistics_detail_streaks_current">मौजूदा श्रृंखला</string>
+    <string name="statistics_detail_streaks_days_tracked">ट्रैक किए गए दिन</string>
+    <string name="statistics_detail_streaks_history_longest">सबसे लंबे समय तक</string>
     <string name="statistics_detail_streaks_latest">नवीनतम</string>
     <string name="statistics_detail_streaks_any">कोई भी अवधि</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">वितरण</string>
     <string name="statistics_detail_data_split_pie_chart">घेरा</string>
     <string name="statistics_detail_data_split_bar_chart">कॉलम</string>
-    <string name="statistics_detail_day_split_hint">दैनिक वितरण</string>
     <string name="statistics_detail_duration_split_hint">अभिलेख अवधि वितरण</string>
     <string name="statistics_detail_next_activities_hint">शीर्ष अगली गतिविधियाँ</string>
     <string name="statistics_detail_multitasking_activities_hint">शीर्ष मल्टीटास्कड</string>
-    <string name="statistics_detail_goals_hint">लक्ष्य की अधिकता या कमी</string>
+    <string name="statistics_detail_goals_hint">लक्ष्य से अंतर</string>
     <string name="statistics_detail_goals_excess">अधिकता</string>
     <string name="statistics_detail_goals_deficit">घाटा</string>
     <string name="statistics_detail_goals_balance">शेष</string>

@@ -23,25 +23,30 @@ import com.example.util.simpletimetracker.core.viewData.RangeSelectionOptionsLis
 import com.example.util.simpletimetracker.domain.extension.orFalse
 import com.example.util.simpletimetracker.domain.extension.orZero
 import com.example.util.simpletimetracker.domain.record.model.Range
+import com.example.util.simpletimetracker.domain.statistics.model.StatisticsDetailSection
 import com.example.util.simpletimetracker.domain.statistics.model.StatisticsDetailTagValueSettings
 import com.example.util.simpletimetracker.feature_base_adapter.BaseRecyclerAdapter
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.createButtonsRowAdapterDelegate
-import com.example.util.simpletimetracker.feature_base_adapter.hint.createHintAdapterDelegate
+import com.example.util.simpletimetracker.feature_base_adapter.divider.createDividerAdapterDelegate
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.StatisticsSelectableViewData
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.createStatisticsAdapterDelegate
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.createStatisticsSelectableAdapterDelegate
 import com.example.util.simpletimetracker.feature_date_selection.api.viewDelegate.DateSelectorViewDelegateProvider
 import com.example.util.simpletimetracker.feature_statistics_detail.R
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHeaderViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailBarChartAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailButtonAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailCardAdapterDelegate
-import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailCardDoubleAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailDayCalendarAdapterDelegate
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailExpandButtonAdapterDelegate
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailHeaderAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailHintAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailNextActivitiesAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailPieChartAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailPreviewsAdapterDelegate
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailProgressBarAdapterDelegate
+import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailValueRowAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailSeriesCalendarAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.createStatisticsDetailSeriesChartAdapterDelegate
 import com.example.util.simpletimetracker.feature_statistics_detail.api.StatisticsDetailOptionsListItem
@@ -94,6 +99,8 @@ class StatisticsDetailFragment :
 
     private val contentAdapter: BaseRecyclerAdapter by lazy {
         BaseRecyclerAdapter(
+            createStatisticsDetailHeaderAdapterDelegate(),
+            createDividerAdapterDelegate(),
             createStatisticsDetailPreviewsAdapterDelegate(
                 onClick = viewModel::onPreviewItemClick,
                 onLongClick = viewModel::onPreviewItemLongClick,
@@ -114,17 +121,19 @@ class StatisticsDetailFragment :
             createStatisticsDetailCardAdapterDelegate(
                 onClick = throttle(viewModel::onCardClick),
             ),
-            createStatisticsDetailCardDoubleAdapterDelegate(
-                onFirstClick = throttle(viewModel::onCardClick),
-                onSecondClick = throttle(viewModel::onCardClick),
+            createStatisticsDetailValueRowAdapterDelegate(
+                onClick = throttle(viewModel::onCardClick),
             ),
             createStatisticsDetailSeriesChartAdapterDelegate(),
+            createStatisticsDetailExpandButtonAdapterDelegate(
+                onClick = viewModel::onButtonClick,
+            ),
             createStatisticsDetailSeriesCalendarAdapterDelegate(
                 onClick = throttle(viewModel::onStreaksCalendarClick),
             ),
+            createStatisticsDetailProgressBarAdapterDelegate(),
             createStatisticsDetailHintAdapterDelegate(),
             createStatisticsDetailNextActivitiesAdapterDelegate(),
-            createHintAdapterDelegate(),
             createStatisticsAdapterDelegate(
                 onItemClick = null,
             ),
@@ -179,7 +188,7 @@ class StatisticsDetailFragment :
     override fun initViewModel(): Unit = with(viewModel) {
         initialize(params)
         scrollToTop.observe { scrollToTop() } // TODO expand appbar on short list.
-        content.observe(contentAdapter::replace)
+        content.observe(::setContent)
         previewViewData.observe(::setPreviewViewData)
         dateSelectorViewDelegate.initViewModel()
     }
@@ -271,6 +280,27 @@ class StatisticsDetailFragment :
                 appBarStatisticsDetail.setExpanded(true)
                 scrollToPosition(0)
             }
+        }
+    }
+
+    private fun setContent(items: List<ViewHolderType>) = with(binding) {
+        fun List<ViewHolderType>.firstSection(): StatisticsDetailSection? {
+            return firstNotNullOfOrNull { (it as? StatisticsDetailHeaderViewData)?.section }
+        }
+
+        val defaultSection = StatisticsDetailSection.defaultOrder.first()
+        val previousSection = contentAdapter.currentList.firstSection() ?: defaultSection
+        val firstSection = items.firstSection()
+        val resetScroll = firstSection != null && firstSection != previousSection
+
+        // The first visible section can change when its data loads or when the reorder dialog
+        // closes. Reset after the list commits so RecyclerView does not anchor to the old section.
+        contentAdapter.submitList(items) {
+            if (!resetScroll) return@submitList
+            appBarStatisticsDetail.setExpanded(true, false)
+            rvStatisticsDetailContent.stopScroll()
+            (rvStatisticsDetailContent.layoutManager as? LinearLayoutManager)
+                ?.scrollToPositionWithOffset(0, 0)
         }
     }
 

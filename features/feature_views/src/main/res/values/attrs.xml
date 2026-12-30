@@ -2,6 +2,7 @@
 <resources>
     <attr name="appCurrentTheme" format="reference" />
     <attr name="appContrastColor" format="reference" />
+    <attr name="appContrastColorAlpha10" format="reference" />
     <attr name="appTextPrimaryColor" format="reference" />
     <attr name="appLightTextColor" format="reference" />
     <attr name="appBackgroundColor" format="reference" />

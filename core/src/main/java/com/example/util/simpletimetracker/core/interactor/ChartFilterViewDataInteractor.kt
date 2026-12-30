@@ -24,10 +24,10 @@ class ChartFilterViewDataInteractor @Inject constructor(
         types: List<RecordType>,
         typeIdsFiltered: List<Long>,
         isArchivedShown: Boolean,
+        showUntracked: Boolean,
     ): List<ViewHolderType> {
         val numberOfCards = prefsInteractor.getNumberOfCards()
         val isDarkTheme = prefsInteractor.getDarkMode()
-        val showUntracked = prefsInteractor.getShowUntrackedInStatistics()
         val showArchived = types.any { it.hidden }
         val untrackedItem = if (showUntracked) {
             chartFilterViewDataMapper.mapToUntrackedItem(
@@ -71,9 +71,9 @@ class ChartFilterViewDataInteractor @Inject constructor(
     suspend fun loadCategoriesViewData(
         categories: List<Category>,
         categoryIdsFiltered: List<Long>,
+        showUntracked: Boolean,
     ): List<ViewHolderType> {
         val isDarkTheme = prefsInteractor.getDarkMode()
-        val showUntracked = prefsInteractor.getShowUntrackedInStatistics()
         val untrackedItem = if (showUntracked) {
             categoryViewDataMapper.mapToCategoryUntrackedItem(
                 isFiltered = UNTRACKED_ITEM_ID in categoryIdsFiltered,
@@ -106,10 +106,10 @@ class ChartFilterViewDataInteractor @Inject constructor(
         types: List<RecordType>,
         recordTagsFiltered: List<Long>,
         isArchivedShown: Boolean,
+        showUntracked: Boolean,
     ): List<ViewHolderType> {
         val typesMap = types.associateBy(RecordType::id)
         val isDarkTheme = prefsInteractor.getDarkMode()
-        val showUntracked = prefsInteractor.getShowUntrackedInStatistics()
         val showArchived = tags.any { it.archived }
         val untrackedItem = if (showUntracked) {
             categoryViewDataMapper.mapToTagUntrackedItem(

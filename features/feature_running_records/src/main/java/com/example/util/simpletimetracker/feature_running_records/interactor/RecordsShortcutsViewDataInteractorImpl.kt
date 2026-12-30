@@ -32,6 +32,7 @@ class RecordsShortcutsViewDataInteractorImpl @Inject constructor(
         runningRecords: List<RunningRecord>,
         searchText: String,
         isDarkTheme: Boolean,
+        openSpinnerOnLongClick: Boolean,
     ): List<RecordShortcutViewData> {
         val shortcuts = recordShortcutInteractor.getAll()
 
@@ -58,7 +59,7 @@ class RecordsShortcutsViewDataInteractorImpl @Inject constructor(
                     isSettingShortcutEnabledInteractor.execute(target)
                 }
             }
-            val spinnerData = mapSpinnerData(shortcut)
+            val spinnerData = mapSpinnerData(shortcut, openSpinnerOnLongClick)
             recordShortcutViewDataMapper.map(
                 shortcut = shortcut,
                 typesMap = recordTypesMap,
@@ -76,6 +77,7 @@ class RecordsShortcutsViewDataInteractorImpl @Inject constructor(
 
     private suspend fun mapSpinnerData(
         shortcut: RecordShortcut,
+        openOnLongClick: Boolean,
     ): RecordShortcutViewData.SpinnerData? {
         return when (val target = shortcut.target) {
             is RecordShortcut.Target.Record -> null
@@ -89,6 +91,7 @@ class RecordsShortcutsViewDataInteractorImpl @Inject constructor(
                         selectedPosition = data.selectedPosition,
                         processSameItemSelected = false,
                         isButtonVisible = data.isManualConfigButtonVisible,
+                        openOnLongClick = openOnLongClick,
                     )
                 }
                 else -> null

@@ -282,6 +282,7 @@ Les <b>Étiquettes</b> permettent d\'ajouter plus de détails sur un enregistrem
     <string name="types_compare_hint">Comparer</string>
     <string name="types_filter_show_all">Afficher tout</string>
     <string name="types_filter_hide_all">Masquer tout</string>
+    <string name="all_records_filtered_out">Tous les enregistrements sont masqués par le filtre</string>
     <string name="show">Afficher</string>
     <string name="hide">Masquer</string>
     <string name="chart_filter_type_hint">Type de filtre</string>
@@ -556,6 +557,16 @@ Exemple :<br/>
     <string name="partial_restore_filter_hint">Sélectionnez les données qui seront importées du fichier.</string>
 
     <!--  Statistics detail  -->
+    <string name="statistics_detail_section_overview">Vue d’ensemble</string>
+    <string name="statistics_detail_section_records">Enregistrements</string>
+    <string name="statistics_detail_section_consistency">Régularité</string>
+    <string name="statistics_detail_section_time_patterns">Tendances temporelles</string>
+    <string name="statistics_detail_section_related_activities">Activités liées</string>
+    <string name="statistics_detail_section_goals">Objectifs</string>
+    <string name="statistics_detail_section_breakdown">Répartition</string>
+    <string name="statistics_detail_reorder_sections">Réorganiser les sections</string>
+    <string name="statistics_detail_section_order_default">Par défaut</string>
+
     <string name="statistics_detail_chart_hourly">par heure</string>
     <string name="statistics_detail_chart_daily">par jour</string>
     <string name="statistics_detail_chart_weekly">par semaine</string>
@@ -574,32 +585,28 @@ Exemple :<br/>
 
     <string name="statistics_detail_total_duration">Total</string>
     <string name="statistics_detail_total_without_overlaps">Sans chevauchements</string>
-    <string name="statistics_detail_record_length">Durée des enregistrements</string>
     <string name="statistics_detail_shortest_record">Le plus court</string>
     <string name="statistics_detail_average_record">En moyenne</string>
     <string name="statistics_detail_longest_record">Le plus long</string>
-    <string name="statistics_detail_record_time">Étendue des enregistrements</string>
     <string name="statistics_detail_first_record">Premier</string>
     <string name="statistics_detail_last_record">Dernier</string>
     <string name="statistics_detail_record_span">Période</string>
     <string name="statistics_detail_time_since">Il y a</string>
-    <string name="statistics_detail_streaks">Séries</string>
-    <string name="statistics_detail_streaks_longest">La plus longue</string>
-    <string name="statistics_detail_streaks_current">Séries en cours</string>
-    <string name="statistics_detail_streaks_completion">Avancement</string>
-    <string name="statistics_detail_streaks_completion_percentage">Pourcentage</string>
-    <string name="statistics_detail_streaks_completion_count">Nombre</string>
+    <string name="statistics_detail_activity_calendar">Calendrier d\'activité</string>
+    <string name="statistics_detail_streaks_history">Historique des séries</string>
+    <string name="statistics_detail_streaks_longest">Série la plus longue</string>
+    <string name="statistics_detail_streaks_current">Série en cours</string>
+    <string name="statistics_detail_streaks_days_tracked">Jours suivis</string>
+    <string name="statistics_detail_streaks_history_longest">La plus longue</string>
     <string name="statistics_detail_streaks_latest">Dernière</string>
     <string name="statistics_detail_streaks_any">Toute durée</string>
     <string name="statistics_detail_streaks_goal">@string/change_record_type_goal_time_hint</string>
-    <string name="statistics_detail_data_split_hint">Répartition</string>
     <string name="statistics_detail_data_split_pie_chart">Secteurs</string>
     <string name="statistics_detail_data_split_bar_chart">Colonnes</string>
-    <string name="statistics_detail_day_split_hint">Répartition des enregistrements</string>
     <string name="statistics_detail_duration_split_hint">Répartition des enregistrements par durée</string>
     <string name="statistics_detail_next_activities_hint">Activités suivantes</string>
     <string name="statistics_detail_multitasking_activities_hint">Classement multi-tâches</string>
-    <string name="statistics_detail_goals_hint">Avance ou retard par rapport à l\'objectif</string>
+    <string name="statistics_detail_goals_hint">Écart par rapport à l\'objectif</string>
     <string name="statistics_detail_goals_excess">Avance</string>
     <string name="statistics_detail_goals_deficit">Retard</string>
     <string name="statistics_detail_goals_balance">Solde</string>

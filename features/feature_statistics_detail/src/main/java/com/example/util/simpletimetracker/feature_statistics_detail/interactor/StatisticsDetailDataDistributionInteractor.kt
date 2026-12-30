@@ -28,7 +28,6 @@ import com.example.util.simpletimetracker.feature_statistics_detail.R
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBarChartViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailBlock
 import com.example.util.simpletimetracker.feature_base_adapter.buttonsRow.ButtonsRowItemViewData
-import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailHintViewData
 import com.example.util.simpletimetracker.feature_statistics_detail.adapter.StatisticsDetailPieChartViewData
 import com.example.util.simpletimetracker.feature_views.barChart.BarChartView
 import com.example.util.simpletimetracker.feature_statistics_detail.mapper.StatisticsDetailViewDataMapper
@@ -129,16 +128,6 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
             mode = mode,
             allRecords = records,
         )
-        val chart = mapChart(
-            graph = graph,
-            filterType = filterType,
-            selectedItemId = selectedItemId,
-            statistics = statistics,
-            data = dataHolders,
-            typesMap = typesMap,
-            isDarkTheme = isDarkTheme,
-            animate = animate,
-        )
         val items = mapItemsList(
             statistics = statistics,
             data = dataHolders,
@@ -148,8 +137,18 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
             durationFormat = durationFormat,
             showSeconds = showSeconds,
         )
+        val chart = mapChart(
+            graph = graph,
+            filterType = filterType,
+            selectedItemId = selectedItemId,
+            statistics = statistics,
+            data = dataHolders,
+            items = items,
+            typesMap = typesMap,
+            isDarkTheme = isDarkTheme,
+            animate = animate,
+        )
 
-        result += mapHint()
         result += chart
         result += mapModeControl(mode)
         result += mapGraphControl(graph)
@@ -197,7 +196,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
         isDarkTheme: Boolean,
         durationFormat: DurationFormat,
         showSeconds: Boolean,
-    ): List<ViewHolderType> {
+    ): List<StatisticsSelectableViewData> {
         return statisticsViewDataMapper.mapItemsList(
             shift = shift,
             statistics = statistics,
@@ -223,6 +222,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
         selectedItemId: Long?,
         statistics: List<Statistics>,
         data: Map<Long, StatisticsDataHolder>,
+        items: List<StatisticsSelectableViewData>,
         typesMap: Map<Long, RecordType>,
         isDarkTheme: Boolean,
         animate: Boolean,
@@ -240,11 +240,21 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
                     val selectedPiePosition = chartData
                         .indexOfFirst { it.id == selectedItemId }
                         .takeUnless { it == -1 }
+                    val selectedRow = selectedPiePosition?.let { position ->
+                        items.firstOrNull { it.data.id == chartData[position].id }?.data
+                    }
                     StatisticsDetailPieChartViewData(
                         block = StatisticsDetailBlock.DataDistributionPieChart,
                         data = chartData,
                         selectedPiePosition = selectedPiePosition,
                         animate = OneShotValue(animate),
+                        selection = selectedRow?.let { row ->
+                            StatisticsDetailPieChartViewData.Selection(
+                                name = row.name,
+                                percent = row.percent,
+                                duration = row.duration,
+                            )
+                        },
                     )
                 }
             }
@@ -252,6 +262,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
                 mapBarChartData(
                     statistics = statistics,
                     data = data,
+                    titlesById = items.associate { it.data.id to it.data.name },
                     selectedItemId = selectedItemId,
                     isDarkTheme = isDarkTheme,
                     animate = animate,
@@ -260,6 +271,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
                         block = StatisticsDetailBlock.DataDistributionBarChart,
                         singleColor = null, // Replaced later.
                         marginTopDp = 0,
+                        showEmptyState = false,
                         data = chartData,
                     )
                 }
@@ -270,6 +282,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
     private fun mapBarChartData(
         statistics: List<Statistics>,
         data: Map<Long, StatisticsDataHolder>,
+        titlesById: Map<Long, String>,
         selectedItemId: Long?,
         isDarkTheme: Boolean,
         animate: Boolean,
@@ -300,6 +313,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
                     id = statistic.id,
                     value = value,
                     legend = chart.legend,
+                    selectedBarTitle = titlesById[statistic.id],
                 )
             },
             legendSuffix = legendSuffix,
@@ -309,7 +323,7 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
             selectedBarPosition = selectedBarPosition,
             goalValues = emptyList(),
             yAxisZoomed = false,
-            useSingleColor = true,
+            useSingleColor = false,
             drawRoundCaps = true,
             animate = OneShotValue(animate),
         )
@@ -355,13 +369,6 @@ class StatisticsDetailDataDistributionInteractor @Inject constructor(
                 null
             }
         }
-    }
-
-    private fun mapHint(): ViewHolderType {
-        return StatisticsDetailHintViewData(
-            block = StatisticsDetailBlock.DataDistributionHint,
-            text = resourceRepo.getString(R.string.statistics_detail_data_split_hint),
-        )
     }
 
     private fun mapModeControl(

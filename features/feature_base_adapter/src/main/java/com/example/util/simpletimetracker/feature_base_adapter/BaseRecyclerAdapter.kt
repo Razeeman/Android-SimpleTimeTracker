@@ -33,6 +33,9 @@ class BaseRecyclerAdapter(
     override fun getItemViewType(position: Int): Int =
         delegates.indexOfFirst { it.isForValidType(currentList[position]) }
 
+    override fun getItemId(position: Int): Long =
+        if (hasStableIds()) currentList[position].getUniqueId() else super.getItemId(position)
+
     fun getItemByPosition(position: Int): ViewHolderType? =
         currentList.getOrNull(position)
 

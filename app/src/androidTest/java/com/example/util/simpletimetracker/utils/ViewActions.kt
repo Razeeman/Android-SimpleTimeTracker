@@ -182,7 +182,7 @@ fun drag(
     private fun getCoordinatesProvider(): CoordinatesProvider {
         return CoordinatesProvider { view ->
             val location = IntArray(2)
-            view.getLocationInWindow(location)
+            view.getLocationOnScreen(location)
             val x = location[0] + (view.measuredWidth / 2).toFloat()
             val y = location[1] + (view.measuredHeight / 2).toFloat()
             floatArrayOf(x, y)

@@ -22,6 +22,7 @@ import com.example.util.simpletimetracker.utils.clickOnViewWithId
 import com.example.util.simpletimetracker.utils.clickOnViewWithText
 import com.example.util.simpletimetracker.utils.collapseToolbar
 import com.example.util.simpletimetracker.utils.longClickOnView
+import com.example.util.simpletimetracker.utils.nestedScrollTo
 import com.example.util.simpletimetracker.utils.scrollRecyclerToView
 import com.example.util.simpletimetracker.utils.tryAction
 import com.example.util.simpletimetracker.utils.typeTextIntoView
@@ -195,11 +196,7 @@ class ChangeRecordTypeTest : BaseUiTest() {
         checkViewIsDisplayed(allOf(withId(changeRecordTypeR.id.previewChangeRecordType), matcher))
 
     private fun openGoals() {
-        clickOnView(
-            allOf(
-                withId(changeRecordTypeR.id.tvChangeRecordTypeGoalHint),
-                withText(coreR.string.change_record_type_goal_time_hint),
-            ),
-        )
+        onView(withId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)).perform(nestedScrollTo())
+        clickOnViewWithId(changeRecordTypeR.id.fieldChangeRecordTypeGoalTime)
     }
 }

@@ -98,6 +98,7 @@ enum class SettingsBlock {
     AdditionalAutomatedTracking,
     AdditionalSendEvents,
     AdditionalReceiveQueries,
+    AdditionalAutomatedTrackingHelp,
     AdditionalDataEdit,
     AdditionalComplexRules,
     AdditionalActivitySuggestions,
@@ -166,6 +167,7 @@ enum class SettingsBlock {
     CustomizeOptionsMenuDetailedStatisticsSelectDate,
     CustomizeOptionsMenuDetailedStatisticsSelectRange,
     CustomizeOptionsMenuDetailedStatisticsBackToToday,
+    CustomizeOptionsMenuDetailedStatisticsReorderSections,
 
     StatisticsTagValuesChartValueMode,
     StatisticsTagValuesMultiplyDuration,

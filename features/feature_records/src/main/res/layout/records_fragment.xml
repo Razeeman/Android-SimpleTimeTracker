@@ -13,13 +13,35 @@
         tools:itemCount="15"
         tools:listitem="@layout/item_record_layout" />
 
-    <include
-        android:id="@+id/viewRecordsCalendar"
-        layout="@layout/records_calendar_item"
+    <FrameLayout
+        android:id="@+id/recordsCalendarContainer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <include
+            android:id="@+id/viewRecordsCalendar"
+            layout="@layout/records_calendar_item"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvRecordsCalendarAllFiltered"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="16dp"
+            android:background="?appBackgroundColor"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:text="@string/all_records_filtered_out"
+            android:textColor="?appTextPrimaryColor"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+    </FrameLayout>
 
     <include
         android:id="@+id/loaderRecordsCalendar"
@@ -43,7 +65,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="gone"
-        app:constraint_referenced_ids="viewRecordsCalendar, loaderRecordsCalendar"
+        app:constraint_referenced_ids="recordsCalendarContainer, loaderRecordsCalendar"
         tools:visibility="visible" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

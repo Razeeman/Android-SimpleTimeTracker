@@ -863,6 +863,7 @@ class RecordsCalendarView @JvmOverloads constructor(
                         end = end,
                         isSelected = it == 0,
                         data = RecordsCalendarViewData.Point.Data.RecordData(record),
+                        activityRank = it,
                     )
                 }.let {
                     val points = RecordsCalendarViewData.Points(
@@ -901,6 +902,7 @@ class RecordsCalendarView @JvmOverloads constructor(
                 start = it.point.start,
                 end = it.point.end,
                 point = it,
+                activityRank = it.point.activityRank,
             )
         }.let(
             CalendarIntersectionCalculator::execute,
