@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:parentTag="android.widget.RelativeLayout">
 
+    <!--  TODO GOAL remove outer Relative  -->
     <!-- Optimized measurement can position the bottom barriers before wrapped labels reach their final height. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -58,7 +59,7 @@
             app:layout_constraintStart_toEndOf="@id/tvStatisticsGoalItemName"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_goneMarginEnd="4dp"
-            tools:text="Goal reached" />
+            tools:text="@string/goal_card_reached" />
 
         <com.example.util.simpletimetracker.feature_views.GoalCheckmarkView
             android:id="@+id/ivStatisticsGoalItemCheck"
@@ -116,8 +117,8 @@
             android:id="@+id/progressStatisticsGoalItem"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
             android:layout_marginTop="8dp"
+            android:layout_marginEnd="4dp"
             android:importantForAccessibility="no"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

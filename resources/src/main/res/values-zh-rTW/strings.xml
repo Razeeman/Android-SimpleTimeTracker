@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">隱藏已完成的目標</string>
     <string name="goal_add_hint">編輯活動或類別以分配目標</string>
     <string name="goal_estimate_not_reached">無法達成</string>
+    <string name="goal_card_reached">已達到</string>
     <string name="goal_card_at_limit">已達上限</string>
     <string name="goal_card_estimate">於 %1$s</string>
 
@@ -745,6 +746,7 @@ csv 檔案必須包含以逗號分隔的這些欄位：<br/>
     <string name="reminders_schedule_weekly">每週</string>
     <string name="reminders_schedule_one_time">僅一次</string>
     <string name="reminders_schedule_monthly">每月</string>
+    <string name="reminders_schedule_yearly">每年</string>
     <string name="reminders_schedule_hourly">每小時</string>
     <string name="reminders_schedule_record_started">計時器啟動時</string>
     <string name="reminders_schedule_record_stopped">計時器停止時</string>

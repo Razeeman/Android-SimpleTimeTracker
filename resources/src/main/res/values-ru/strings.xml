@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Скрыть завершённые цели</string>
     <string name="goal_add_hint">Отредактируйте активность или категорию, чтобы назначить цель</string>
     <string name="goal_estimate_not_reached">Не будет достигнуто</string>
+    <string name="goal_card_reached">Достигнуто</string>
     <string name="goal_card_at_limit">Лимит достигнут</string>
     <string name="goal_card_estimate">в %1$s</string>
 
@@ -745,6 +746,7 @@ CSV-файл должен содержать следующие столбцы, 
     <string name="reminders_schedule_weekly">Еженедельно</string>
     <string name="reminders_schedule_one_time">Один раз</string>
     <string name="reminders_schedule_monthly">Ежемесячно</string>
+    <string name="reminders_schedule_yearly">Ежегодно</string>
     <string name="reminders_schedule_hourly">Каждый час</string>
     <string name="reminders_schedule_record_started">При запуске таймера</string>
     <string name="reminders_schedule_record_stopped">При остановке таймера</string>

@@ -40,7 +40,9 @@
     <dimen name="widget_universal_corner_radius">16dp</dimen>
 
     <dimen name="widget_statistics_refresh_button_size">20dp</dimen>
+    <dimen name="widget_refresh_touch_size">28dp</dimen>
 
+    <dimen name="widget_goals_side_margin">6dp</dimen>
     <dimen name="widget_grid_controls_button_size">32dp</dimen>
     <dimen name="widget_grid_controls_image_size">24dp</dimen>
 

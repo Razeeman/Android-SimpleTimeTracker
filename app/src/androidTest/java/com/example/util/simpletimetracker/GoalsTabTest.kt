@@ -1,5 +1,6 @@
 package com.example.util.simpletimetracker
 
+import android.content.Intent
 import android.view.View
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.closeSoftKeyboard
@@ -16,6 +17,7 @@ import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withSubstring
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import com.example.util.simpletimetracker.GoalsTestUtils.addOverallRecords
 import com.example.util.simpletimetracker.GoalsTestUtils.addRecords
 import com.example.util.simpletimetracker.GoalsTestUtils.addYearlyRecords
@@ -35,6 +37,8 @@ import com.example.util.simpletimetracker.GoalsTestUtils.getWeeklyCountGoal
 import com.example.util.simpletimetracker.GoalsTestUtils.getWeeklyDurationGoal
 import com.example.util.simpletimetracker.GoalsTestUtils.getYearlyCountGoal
 import com.example.util.simpletimetracker.GoalsTestUtils.getYearlyDurationGoal
+import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_GOALS
+import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_KEY
 import com.example.util.simpletimetracker.domain.daysOfWeek.model.DayOfWeek
 import com.example.util.simpletimetracker.domain.recordType.extension.value
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
@@ -94,6 +98,38 @@ class GoalsTabTest : BaseUiTest() {
     override fun after() {
         if (::goalsScenario.isInitialized) goalsScenario.close()
         super.after()
+    }
+
+    @Test
+    fun widgetShortcutOpensTodayOnColdAndWarmLaunch() {
+        val name = "Today"
+
+        // Add data
+        testUtils.addActivity(name, goals = listOf(getDailyCountGoal(2)))
+        val shortcut = Intent(
+            InstrumentationRegistry.getInstrumentation().targetContext,
+            MainActivity::class.java,
+        ).putExtra(SHORTCUT_NAVIGATION_KEY, SHORTCUT_NAVIGATION_GOALS)
+        goalsScenario.close()
+        goalsScenario = ActivityScenario.launch(shortcut)
+
+        // Check opened screen on cold start.
+        val card = allOf(
+            withId(baseR.id.viewStatisticsGoalItem),
+            hasDescendant(withText(name)),
+        )
+        tryAction { checkViewIsDisplayed(card) }
+        clickOnCurrentDate(-1)
+
+        // Check opened screen on hot start.
+        NavUtils.openRunningRecordsScreen()
+        goalsScenario.onActivity { it.startActivity(shortcut) }
+        tryAction { checkViewIsDisplayed(card) }
+        val today = timeMapper.toDayDateTitle(
+            daysFromToday = 0,
+            startOfDayShift = runBlocking { prefsInteractor.getStartOfDayShift() },
+        )
+        tryAction { checkViewIsDisplayed(allOf(withId(baseR.id.tvHintItemText), withText(today))) }
     }
 
     @Test

@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">完了した目標を非表示</string>
     <string name="goal_add_hint">アクティビティまたはカテゴリを編集して目標を割り当てます</string>
     <string name="goal_estimate_not_reached">達成できません</string>
+    <string name="goal_card_reached">到達</string>
     <string name="goal_card_at_limit">上限に到達</string>
     <string name="goal_card_estimate">%1$sに</string>
 
@@ -745,6 +746,7 @@ CSV ファイルには、カンマで区切られた次の列が含まれてい�
     <string name="reminders_schedule_weekly">毎週</string>
     <string name="reminders_schedule_one_time">1回のみ</string>
     <string name="reminders_schedule_monthly">毎月</string>
+    <string name="reminders_schedule_yearly">毎年</string>
     <string name="reminders_schedule_hourly">1時間ごと</string>
     <string name="reminders_schedule_record_started">タイマー開始時</string>
     <string name="reminders_schedule_record_stopped">タイマー停止時</string>

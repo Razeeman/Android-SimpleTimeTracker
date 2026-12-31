@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Skjul opnåede mål</string>
     <string name="goal_add_hint">Rediger en aktivitet eller kategori for at tildele den et mål</string>
     <string name="goal_estimate_not_reached">Vil ikke blive nået</string>
+    <string name="goal_card_reached">Nået</string>
     <string name="goal_card_at_limit">Grænsen er nået</string>
     <string name="goal_card_estimate">kl. %1$s</string>
 
@@ -745,6 +746,7 @@ Eksempel:<br/>
     <string name="reminders_schedule_weekly">Ugentligt</string>
     <string name="reminders_schedule_one_time">Én gang</string>
     <string name="reminders_schedule_monthly">Månedligt</string>
+    <string name="reminders_schedule_yearly">Årligt</string>
     <string name="reminders_schedule_hourly">Hver time</string>
     <string name="reminders_schedule_record_started">Når timeren starter</string>
     <string name="reminders_schedule_record_stopped">Når timeren stopper</string>

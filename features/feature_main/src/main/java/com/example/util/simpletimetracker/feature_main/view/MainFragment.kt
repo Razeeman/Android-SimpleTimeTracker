@@ -21,6 +21,7 @@ import com.example.util.simpletimetracker.core.extension.changeDragSensitivity
 import com.example.util.simpletimetracker.core.extension.findRecycler
 import com.example.util.simpletimetracker.core.sharedViewModel.MainTabsViewModel
 import com.example.util.simpletimetracker.core.utils.InsetConfiguration
+import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_GOALS
 import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_KEY
 import com.example.util.simpletimetracker.core.view.SafeFragmentStateAdapter
 import com.example.util.simpletimetracker.domain.extension.orZero
@@ -63,14 +64,12 @@ class MainFragment : BaseFragment<Binding>() {
     private val selectedColorFilter by lazy { getColorFilter(R.attr.appTabSelectedColor) }
     private val unselectedColorFilter by lazy { getColorFilter(R.attr.appTabUnselectedColor) }
     private var backPressedCallback: OnBackPressedCallback? = null
-    private var shortcutNavigationHandled = false
     private val mainPagePosition by lazy {
         mainTabsProvider.mainTab.let(mainTabsProvider::mapTabToPosition)
     }
 
     override fun initUi() {
         setupPager()
-        checkForShortcutNavigation()
         widgetInteractor.initializeCachedViews()
     }
 
@@ -169,16 +168,14 @@ class MainFragment : BaseFragment<Binding>() {
         binding.mainPager.setCurrentItem(mainPagePosition, true)
     }
 
-    private fun checkForShortcutNavigation() = with(binding) {
-        if (shortcutNavigationHandled) return@with
-
-        activity?.intent?.extras
-            ?.getString(SHORTCUT_NAVIGATION_KEY)
-            ?.let(mainTabsProvider::mapNavigationToPosition)
-            ?.let {
-                mainPager.setCurrentItem(it, true)
-                shortcutNavigationHandled = true
-            }
+    override fun onResume() {
+        super.onResume()
+        val intent = activity?.intent ?: return
+        val shortcut = intent.getStringExtra(SHORTCUT_NAVIGATION_KEY) ?: return
+        val position = mainTabsProvider.mapNavigationToPosition(shortcut) ?: return
+        intent.removeExtra(SHORTCUT_NAVIGATION_KEY)
+        if (shortcut == SHORTCUT_NAVIGATION_GOALS) mainTabsViewModel.goToToday()
+        binding.mainPager.setCurrentItem(position, false)
     }
 
     private fun getColorFilter(@AttrRes attrRes: Int): ColorFilter? {

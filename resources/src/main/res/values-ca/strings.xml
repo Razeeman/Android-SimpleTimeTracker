@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Amaga els objectius completats</string>
     <string name="goal_add_hint">Edita l\'activitat o la categoria per assignar-hi un objectiu</string>
     <string name="goal_estimate_not_reached">No s\'assolirà</string>
+    <string name="goal_card_reached">Assolit</string>
     <string name="goal_card_at_limit">Límit assolit</string>
     <string name="goal_card_estimate">a les %1$s</string>
 
@@ -745,6 +746,7 @@ Exemple:<br/>
     <string name="reminders_schedule_weekly">Setmanalment</string>
     <string name="reminders_schedule_one_time">Una vegada</string>
     <string name="reminders_schedule_monthly">Mensualment</string>
+    <string name="reminders_schedule_yearly">Anual</string>
     <string name="reminders_schedule_hourly">Cada hora</string>
     <string name="reminders_schedule_record_started">Quan s\'inicia el temporitzador</string>
     <string name="reminders_schedule_record_stopped">Quan s\'atura el temporitzador</string>

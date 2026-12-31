@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">隐藏已完成的目标</string>
     <string name="goal_add_hint">编辑活动或类别以分配目标</string>
     <string name="goal_estimate_not_reached">无法达成</string>
+    <string name="goal_card_reached">已达到</string>
     <string name="goal_card_at_limit">已达到上限</string>
     <string name="goal_card_estimate">于 %1$s</string>
 
@@ -745,6 +746,7 @@ csv 文件必须包含以逗号分隔的这些列：<br/>
     <string name="reminders_schedule_weekly">每周</string>
     <string name="reminders_schedule_one_time">仅一次</string>
     <string name="reminders_schedule_monthly">每月</string>
+    <string name="reminders_schedule_yearly">每年</string>
     <string name="reminders_schedule_hourly">每小时</string>
     <string name="reminders_schedule_record_started">计时器启动时</string>
     <string name="reminders_schedule_record_stopped">计时器停止时</string>

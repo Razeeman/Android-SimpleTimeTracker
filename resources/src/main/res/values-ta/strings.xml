@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">முடிக்கப்பட்ட இலக்குகளை மறை</string>
     <string name="goal_add_hint">செயல்பாடு அல்லது வகைக்கு இலக்கை ஒதுக்க அதைத் திருத்தவும்</string>
     <string name="goal_estimate_not_reached">எட்டப்படாது</string>
+    <string name="goal_card_reached">எட்டப்பட்டது</string>
     <string name="goal_card_at_limit">வரம்பை எட்டியது</string>
     <string name="goal_card_estimate">%1$s மணிக்கு</string>
 
@@ -745,6 +746,7 @@
     <string name="reminders_schedule_weekly">வாரந்தோறும்</string>
     <string name="reminders_schedule_one_time">ஒரு முறை</string>
     <string name="reminders_schedule_monthly">மாதந்தோறும்</string>
+    <string name="reminders_schedule_yearly">ஆண்டுதோறும்</string>
     <string name="reminders_schedule_hourly">ஒவ்வொரு மணிநேரமும்</string>
     <string name="reminders_schedule_record_started">டைமர் தொடங்கும்போது</string>
     <string name="reminders_schedule_record_stopped">டைமர் நிறுத்தப்படும்போது</string>

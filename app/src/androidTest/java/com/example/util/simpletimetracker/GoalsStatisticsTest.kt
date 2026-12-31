@@ -129,7 +129,7 @@ class GoalsStatisticsTest : BaseUiTest() {
         scrollTo(goalTimeFinished)
         checkStatisticsGoal(goalTimeFinished, "10$minuteString", "$goal · 10$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
-        val reached = getString(coreR.string.notification_goal_time_description)
+        val reached = getString(coreR.string.goal_card_reached)
         checkStatisticsStatus(goalTimeFinished, reached, CheckState.GOAL_REACHED)
 
         // Goal count not finished
@@ -166,7 +166,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         scrollTo(overLimit)
         checkStatisticsPercent(overLimit, "200%")
-        val reached = getString(coreR.string.notification_limit_time_description)
+        val reached = getString(coreR.string.goal_card_reached)
         checkStatisticsStatus(overLimit, reached, CheckState.LIMIT_REACHED)
     }
 

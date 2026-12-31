@@ -946,6 +946,18 @@ class PrefsInteractor @Inject constructor(
         prefsRepo.removeGridWidget(widgetId)
     }
 
+    suspend fun getGoalsWidgetPage(widgetId: Int): Int = withContext(Dispatchers.IO) {
+        prefsRepo.getGoalsWidgetPage(widgetId)
+    }
+
+    suspend fun setGoalsWidgetPage(widgetId: Int, page: Int) = withContext(Dispatchers.IO) {
+        prefsRepo.setGoalsWidgetPage(widgetId, page)
+    }
+
+    suspend fun removeGoalsWidgetPage(widgetId: Int) = withContext(Dispatchers.IO) {
+        prefsRepo.removeGoalsWidgetPage(widgetId)
+    }
+
     suspend fun setCardOrderManual(cardsOrder: Map<Long, Long>) = withContext(Dispatchers.IO) {
         prefsRepo.cardOrderManual = mapOrderManual(cardsOrder)
     }

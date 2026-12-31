@@ -289,7 +289,7 @@ class GoalViewDataMapper @Inject constructor(
 
         val difference = goalValue - current
         val remaining = when {
-            isReached -> mapReachedDescription(goalSubtype)
+            isReached -> resourceRepo.getString(R.string.goal_card_reached)
             difference == 0L -> resourceRepo.getString(R.string.goal_card_at_limit)
             else -> formatValue(difference, showSeconds || difference < 60_000L)
         }

@@ -6,4 +6,5 @@ enum class WidgetType {
     GRID,
     STATISTICS_CHART,
     QUICK_SETTINGS,
+    GOALS,
 }

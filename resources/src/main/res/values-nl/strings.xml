@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Voltooide doelen verbergen</string>
     <string name="goal_add_hint">Bewerk activiteit of categorie om een doel toe te wijzen</string>
     <string name="goal_estimate_not_reached">Zal niet worden bereikt</string>
+    <string name="goal_card_reached">Bereikt</string>
     <string name="goal_card_at_limit">Limiet bereikt</string>
     <string name="goal_card_estimate">om %1$s</string>
 
@@ -745,6 +746,7 @@ Voorbeeld:<br/>
     <string name="reminders_schedule_weekly">Wekelijks</string>
     <string name="reminders_schedule_one_time">Eenmalig</string>
     <string name="reminders_schedule_monthly">Maandelijks</string>
+    <string name="reminders_schedule_yearly">Jaarlijks</string>
     <string name="reminders_schedule_hourly">Elk uur</string>
     <string name="reminders_schedule_record_started">Wanneer de timer start</string>
     <string name="reminders_schedule_record_stopped">Wanneer de timer stopt</string>

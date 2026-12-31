@@ -1,5 +1,6 @@
 package com.example.util.simpletimetracker.feature_dialogs.cardOrder.viewModel
 
+import com.example.util.simpletimetracker.domain.notifications.interactor.UpdateExternalViewsInteractor
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -28,6 +29,7 @@ class CardOrderViewModel @Inject constructor(
     private val recordTypeInteractor: RecordTypeInteractor,
     private val categoryInteractor: CategoryInteractor,
     private val recordTagInteractor: RecordTagInteractor,
+    private val externalViewsInteractor: UpdateExternalViewsInteractor,
     private val prefsInteractor: PrefsInteractor,
     private val recordTypeViewDataMapper: RecordTypeViewDataMapper,
     private val categoryViewDataMapper: CategoryViewDataMapper,
@@ -85,6 +87,8 @@ class CardOrderViewModel @Inject constructor(
             ?.mapIndexed { index, id -> id to index.toLong() }
             ?.toMap()
             ?.let { setter(it) }
+
+        externalViewsInteractor.updateGoalsWidgets()
     }
 
     private suspend fun loadViewData(): List<ViewHolderType> {

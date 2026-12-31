@@ -26,7 +26,7 @@ class StatisticsGoalView @JvmOverloads constructor(
     defStyleAttr,
 ) {
 
-    private val binding = StatisticsGoalViewLayoutBinding.inflate(layoutInflater, this)
+    internal val binding = StatisticsGoalViewLayoutBinding.inflate(layoutInflater, this)
 
     var itemName: String = ""
         set(value) {

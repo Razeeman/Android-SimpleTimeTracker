@@ -1,5 +1,6 @@
 package com.example.util.simpletimetracker.ui
 
+import android.content.Intent
 import android.view.LayoutInflater
 import androidx.activity.viewModels
 import com.example.util.simpletimetracker.core.base.BaseActivity
@@ -26,6 +27,11 @@ class MainActivity : BaseActivity<Binding>() {
     lateinit var router: Router
 
     private val viewModel: MainActivityViewModel by viewModels()
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+    }
 
     override fun onResume() {
         super.onResume()

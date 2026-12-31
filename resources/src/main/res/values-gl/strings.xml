@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Agochar os obxectivos completados</string>
     <string name="goal_add_hint">Edita a actividade ou categoría para asignarlle un obxectivo</string>
     <string name="goal_estimate_not_reached">Non se acadará</string>
+    <string name="goal_card_reached">Acadado</string>
     <string name="goal_card_at_limit">Límite acadado</string>
     <string name="goal_card_estimate">ás %1$s</string>
 
@@ -745,6 +746,7 @@ Exemplo:<br/>
     <string name="reminders_schedule_weekly">Semanalmente</string>
     <string name="reminders_schedule_one_time">Unha vez</string>
     <string name="reminders_schedule_monthly">Mensualmente</string>
+    <string name="reminders_schedule_yearly">Anual</string>
     <string name="reminders_schedule_hourly">Cada hora</string>
     <string name="reminders_schedule_record_started">Cando se inicia o temporizador</string>
     <string name="reminders_schedule_record_stopped">Cando se detén o temporizador</string>

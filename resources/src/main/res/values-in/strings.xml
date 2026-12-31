@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Sembunyikan target yang selesai</string>
     <string name="goal_add_hint">Edit aktivitas atau kategori untuk menetapkan tujuan</string>
     <string name="goal_estimate_not_reached">Tidak akan tercapai</string>
+    <string name="goal_card_reached">Tercapai</string>
     <string name="goal_card_at_limit">Batas tercapai</string>
     <string name="goal_card_estimate">pukul %1$s</string>
 
@@ -745,6 +746,7 @@ Contoh:<br/>
     <string name="reminders_schedule_weekly">Mingguan</string>
     <string name="reminders_schedule_one_time">Sekali</string>
     <string name="reminders_schedule_monthly">Bulanan</string>
+    <string name="reminders_schedule_yearly">Tahunan</string>
     <string name="reminders_schedule_hourly">Setiap jam</string>
     <string name="reminders_schedule_record_started">Saat pengatur waktu dimulai</string>
     <string name="reminders_schedule_record_stopped">Saat pengatur waktu berhenti</string>

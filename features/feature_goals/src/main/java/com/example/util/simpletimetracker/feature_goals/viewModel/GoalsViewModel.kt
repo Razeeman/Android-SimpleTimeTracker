@@ -1,5 +1,6 @@
 package com.example.util.simpletimetracker.feature_goals.viewModel
 
+import com.example.util.simpletimetracker.domain.notifications.interactor.UpdateExternalViewsInteractor
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -41,14 +42,13 @@ class GoalsViewModel @Inject constructor(
     private val goalsViewDataInteractor: GoalsViewDataInteractor,
     private val statisticsDetailNavigationInteractor: StatisticsDetailNavigationInteractor,
     private val router: Router,
+    private val externalViewsInteractor: UpdateExternalViewsInteractor,
     private val prefsInteractor: PrefsInteractor,
     private val timeMapper: TimeMapper,
     private val recordTypeGoalInteractor: RecordTypeGoalInteractor,
     private val goalsOptionsListMapper: GoalsOptionsListMapper,
     val dateSelectorViewModelDelegate: DateSelectorViewModelDelegate,
 ) : ViewModel() {
-
-    private var currentShift: Int = 0
 
     init {
         dateSelectorViewModelDelegate.attach(getDateSelectorDelegateParent())
@@ -64,6 +64,8 @@ class GoalsViewModel @Inject constructor(
     private val rangeJobs = mutableMapOf<RecordTypeGoal.Range, Job>()
     private val rangeResults = mutableMapOf<RecordTypeGoal.Range, RangeViewData>()
     private var lastRenderedDateItem: InfiniteRecyclerAdapter.Data? = null
+    private var currentShift: Int = 0
+    private var lastTodayRequest = 0L
 
     // Incremented when range jobs are cancelled so stale updates cannot start jobs or publish results.
     private var rangeJobsGeneration: Long = 0
@@ -93,6 +95,13 @@ class GoalsViewModel @Inject constructor(
     fun onHidden() {
         isVisible = false
         stopUpdate()
+    }
+
+    fun onGoToToday(request: Long) {
+        if (lastTodayRequest == request) return
+        lastTodayRequest = request
+        updatePosition(0)
+        resetScreen.set(Unit)
     }
 
     fun onTabReselected(tab: NavigationTab?) {
@@ -128,6 +137,7 @@ class GoalsViewModel @Inject constructor(
             is GoalsOptionsListItem.HideFinished -> {
                 val newValue = !prefsInteractor.getHideFinishedGoals()
                 prefsInteractor.setHideFinishedGoals(newValue)
+                externalViewsInteractor.updateGoalsWidgets()
                 cancelRangeJobs()
                 updateStatistics()
             }

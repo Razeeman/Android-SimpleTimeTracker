@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import com.example.util.simpletimetracker.core.model.NavigationTab
 import com.example.util.simpletimetracker.core.model.NavigationTabProvider
 import com.example.util.simpletimetracker.core.repo.ResourceRepo
+import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_GOALS
 import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_RECORDS
 import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_SETTINGS
 import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_STATISTICS
@@ -73,6 +74,7 @@ class MainTabsProvider @Inject constructor(
     private fun mapNavigationToTab(value: String): NavigationTab? {
         return when (value) {
             SHORTCUT_NAVIGATION_RECORDS -> NavigationTab.Records
+            SHORTCUT_NAVIGATION_GOALS -> NavigationTab.Goals.takeIf { it in tabsList } ?: NavigationTab.Statistics
             SHORTCUT_NAVIGATION_STATISTICS -> NavigationTab.Statistics
             SHORTCUT_NAVIGATION_SETTINGS -> NavigationTab.Settings
             else -> null

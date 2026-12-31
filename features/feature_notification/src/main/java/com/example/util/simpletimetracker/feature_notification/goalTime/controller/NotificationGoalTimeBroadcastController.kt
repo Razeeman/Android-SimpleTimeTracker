@@ -21,7 +21,7 @@ class NotificationGoalTimeBroadcastController @Inject constructor(
         notificationGoalTimeInteractor.show(goal)
         (goal.idData as? RecordTypeGoal.IdData.Type)?.let {
             externalViewsInteractor.onGoalTimeReached(it.value)
-        }
+        } ?: externalViewsInteractor.updateGoalsWidgets()
     }
 
     suspend fun onRangeEndReminder() {
@@ -31,6 +31,7 @@ class NotificationGoalTimeBroadcastController @Inject constructor(
 
     suspend fun onBootCompleted() {
         reschedule()
+        externalViewsInteractor.updateGoalsWidgets()
     }
 
     suspend fun onExactAlarmPermissionStateChanged() {
@@ -39,6 +40,7 @@ class NotificationGoalTimeBroadcastController @Inject constructor(
 
     suspend fun onPackageReplaced() {
         reschedule()
+        externalViewsInteractor.updateGoalsWidgets()
     }
 
     private suspend fun reschedule() {

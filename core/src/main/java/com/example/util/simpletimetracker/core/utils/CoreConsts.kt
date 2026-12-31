@@ -3,6 +3,7 @@ package com.example.util.simpletimetracker.core.utils
 // Same values written in manifest.
 const val SHORTCUT_NAVIGATION_KEY = "shortcutNavigationTab"
 const val SHORTCUT_NAVIGATION_RECORDS = "recordsTab"
+const val SHORTCUT_NAVIGATION_GOALS = "goalsTab"
 const val SHORTCUT_NAVIGATION_STATISTICS = "statisticsTab"
 const val SHORTCUT_NAVIGATION_SETTINGS = "settingsTab"
 

@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Ocultar metas concluídas</string>
     <string name="goal_add_hint">Edite a atividade ou categoria para atribuir uma meta</string>
     <string name="goal_estimate_not_reached">Não será atingida</string>
+    <string name="goal_card_reached">Atingido</string>
     <string name="goal_card_at_limit">Limite atingido</string>
     <string name="goal_card_estimate">às %1$s</string>
 
@@ -745,6 +746,7 @@ Exemplo:<br/>
     <string name="reminders_schedule_weekly">Semanalmente</string>
     <string name="reminders_schedule_one_time">Uma vez</string>
     <string name="reminders_schedule_monthly">Mensalmente</string>
+    <string name="reminders_schedule_yearly">Anual</string>
     <string name="reminders_schedule_hourly">A cada hora</string>
     <string name="reminders_schedule_record_started">Quando o cronômetro inicia</string>
     <string name="reminders_schedule_record_stopped">Quando o cronômetro para</string>

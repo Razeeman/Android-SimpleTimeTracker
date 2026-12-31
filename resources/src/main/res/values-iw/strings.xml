@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">הסתר יעדים שהושלמו</string>
     <string name="goal_add_hint">ערוך פעילות או קטגוריה כדי להקצות לה מטרה</string>
     <string name="goal_estimate_not_reached">לא יושג</string>
+    <string name="goal_card_reached">הושג</string>
     <string name="goal_card_at_limit">הגבול הושג</string>
     <string name="goal_card_estimate">ב־%1$s</string>
 
@@ -745,6 +746,7 @@
     <string name="reminders_schedule_weekly">שבועי</string>
     <string name="reminders_schedule_one_time">פעם אחת</string>
     <string name="reminders_schedule_monthly">חודשי</string>
+    <string name="reminders_schedule_yearly">שנתי</string>
     <string name="reminders_schedule_hourly">מדי שעה</string>
     <string name="reminders_schedule_record_started">כשהטיימר מתחיל</string>
     <string name="reminders_schedule_record_stopped">כשהטיימר נעצר</string>

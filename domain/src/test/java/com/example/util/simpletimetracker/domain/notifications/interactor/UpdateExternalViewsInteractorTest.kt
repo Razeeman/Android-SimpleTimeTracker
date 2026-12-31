@@ -65,10 +65,18 @@ class UpdateExternalViewsInteractorTest {
     }
 
     @Test
+    fun periodEndRefreshesGoalsWidgets(): Unit = runBlocking {
+        subject.onGoalRangeEnd()
+
+        verify(widgetInteractor).updateWidgets(WidgetType.GOALS)
+    }
+
+    @Test
     fun savingTagRefreshesStatisticsWidgets(): Unit = runBlocking {
         subject.onTagAddOrChange(tagId = 1L, removedGoalIds = emptyList())
 
         verify(widgetInteractor).updateWidgets(WidgetType.STATISTICS_CHART)
+        verify(widgetInteractor).updateWidgets(WidgetType.GOALS)
     }
 
     @Test
@@ -76,6 +84,7 @@ class UpdateExternalViewsInteractorTest {
         subject.onTagRemove(tagId = 1L, fromArchive = false, removedGoalIds = emptyList())
 
         verify(widgetInteractor).updateWidgets(WidgetType.STATISTICS_CHART)
+        verify(widgetInteractor).updateWidgets(WidgetType.GOALS)
     }
 
     @Test
@@ -83,5 +92,6 @@ class UpdateExternalViewsInteractorTest {
         subject.onTagRemove(tagId = 1L, fromArchive = true, removedGoalIds = emptyList())
 
         verify(widgetInteractor).updateWidgets(WidgetType.STATISTICS_CHART)
+        verify(widgetInteractor).updateWidgets(WidgetType.GOALS)
     }
 }

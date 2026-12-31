@@ -11,6 +11,13 @@
     <string name="image_tag" translatable="false">[IMAGE]</string>
     <string name="separator_template" translatable="false">%s %s</string>
 
+    <string name="widget_goals_page_count" translatable="false">%1$d/%2$d</string>
+    <string name="widget_goals_preview_date" translatable="false">Tue, Dec 29</string>
+    <string name="widget_goals_preview_daily" translatable="false">Daily · Goal · 15m</string>
+    <string name="widget_goals_preview_weekly" translatable="false">Weekly · Goal · 2h</string>
+    <string name="widget_goals_preview_daily_remaining" translatable="false">05:00</string>
+    <string name="widget_goals_preview_weekly_remaining" translatable="false">45:00</string>
+
     <string name="color_red" translatable="false">R</string>
     <string name="color_green" translatable="false">G</string>
     <string name="color_blue" translatable="false">B</string>

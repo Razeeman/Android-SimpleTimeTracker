@@ -1,5 +1,7 @@
 package com.example.util.simpletimetracker.feature_goals.interactor
 
+import com.example.util.simpletimetracker.feature_base_adapter.statisticsGoal.StatisticsGoalViewData
+import com.example.util.simpletimetracker.domain.statistics.model.Statistics
 import android.text.SpannableStringBuilder
 import com.example.util.simpletimetracker.core.interactor.GetGoalCompletionEstimateInteractor
 import com.example.util.simpletimetracker.core.interactor.FilterGoalsByDayOfWeekInteractor
@@ -8,7 +10,7 @@ import com.example.util.simpletimetracker.core.mapper.GoalViewDataMapper
 import com.example.util.simpletimetracker.core.mapper.RangeViewDataMapper
 import com.example.util.simpletimetracker.core.mapper.TimeMapper
 import com.example.util.simpletimetracker.core.repo.ResourceRepo
-import com.example.util.simpletimetracker.domain.base.DurationFormat
+import com.example.util.simpletimetracker.domain.extension.orZero
 import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
 import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTypeGoalInteractor
 import com.example.util.simpletimetracker.domain.recordType.interactor.FilterActiveGoalsInteractor
@@ -18,7 +20,6 @@ import com.example.util.simpletimetracker.domain.record.model.Range
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
 import com.example.util.simpletimetracker.domain.recordType.model.RecordType
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
-import com.example.util.simpletimetracker.domain.daysOfWeek.model.DayOfWeek
 import com.example.util.simpletimetracker.domain.recordType.extension.toRangeLength
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.hint.HintViewData
@@ -31,6 +32,8 @@ import com.example.util.simpletimetracker.feature_views.GoalCheckmarkView
 import com.example.util.simpletimetracker.feature_views.extension.setForegroundSpan
 import com.example.util.simpletimetracker.feature_views.extension.toSpannableString
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import kotlin.collections.emptyList
@@ -99,13 +102,49 @@ class GoalsViewDataInteractor @Inject constructor(
             hasHiddenFinishedGoals = false,
         )
         val rangeLength = goalRange.toRangeLength() ?: return@withContext empty
-        val goalsForRange = setup.goals.filter { it.range == goalRange }
-        if (goalsForRange.isEmpty()) return@withContext empty
-
         val shiftForRange = getRangeShift(
             dayShift = dayShift,
             goalRange = goalRange,
         )
+        val data = loadRange(
+            goalRange = goalRange,
+            rangeLength = rangeLength,
+            shiftForRange = shiftForRange,
+            setup = setup,
+            sortForWidget = false,
+        )
+        val cards = data.items.sortedBy { it.card.goal.percent }.map { it.card }
+        val items = if (cards.isEmpty()) {
+            emptyList()
+        } else {
+            val title = rangeViewDataMapper.mapToShareTitle(
+                rangeLength = rangeLength,
+                position = shiftForRange,
+                startOfDayShift = setup.startOfDayShift,
+                firstDayOfWeek = setup.firstDayOfWeek,
+            )
+            listOf(HintViewData(title)) + cards
+        }
+        RangeViewData(
+            items = items,
+            hasHiddenFinishedGoals = data.hasHiddenFinishedGoals,
+        )
+    }
+
+    private suspend fun loadRange(
+        goalRange: RecordTypeGoal.Range,
+        rangeLength: RangeLength,
+        shiftForRange: Int,
+        setup: GoalsSetupData,
+        sortForWidget: Boolean,
+    ): RangeResult {
+        val goalsForRange = setup.goals.filter { it.range == goalRange }
+        if (goalsForRange.isEmpty()) {
+            return RangeResult(
+                items = emptyList(),
+                hasHiddenFinishedGoals = false,
+            )
+        }
         val range = timeMapper.getRangeStartAndEnd(
             rangeLength = rangeLength,
             shift = shiftForRange,
@@ -117,19 +156,12 @@ class GoalsViewDataInteractor @Inject constructor(
             range = range,
             startOfDayShift = setup.startOfDayShift,
         )
-        getViewDataForRange(
+        return getViewDataForRange(
             goals = goals,
-            types = setup.types,
             rangeLength = rangeLength,
             range = range,
-            shift = shiftForRange,
-            firstDayOfWeek = setup.firstDayOfWeek,
-            startOfDayShift = setup.startOfDayShift,
-            isDarkTheme = setup.isDarkTheme,
-            durationFormat = setup.durationFormat,
-            showSeconds = setup.showSeconds,
-            useMilitaryTime = setup.useMilitaryTime,
-            hideFinishedGoals = setup.hideFinishedGoals,
+            setup = setup,
+            sortForWidget = sortForWidget,
         )
     }
 
@@ -149,22 +181,55 @@ class GoalsViewDataInteractor @Inject constructor(
         }
     }
 
+    suspend fun getWidgetData(): WidgetData = withContext(Dispatchers.Default) {
+        val setup = getSetupData()
+        val ranges = listOf(
+            RecordTypeGoal.Range.Daily,
+            RecordTypeGoal.Range.Weekly,
+            RecordTypeGoal.Range.Monthly,
+            RecordTypeGoal.Range.Yearly,
+            RecordTypeGoal.Range.Overall,
+        ).mapNotNull { range ->
+            val rangeLength = range.toRangeLength() ?: return@mapNotNull null
+            async {
+                loadRange(
+                    goalRange = range,
+                    rangeLength = rangeLength,
+                    shiftForRange = 0,
+                    setup = setup,
+                    sortForWidget = true,
+                )
+            }
+        }.awaitAll()
+        val message = if (ranges.any { it.hasHiddenFinishedGoals }) {
+            resourceRepo.getString(R.string.all_goals_finished)
+        } else {
+            resourceRepo.getString(R.string.no_goals_exist) +
+                "\n" +
+                resourceRepo.getString(R.string.goal_add_hint)
+        }
+        val date = timeMapper.formatDayDate(
+            timeMapper.toDayDateTimestamp(
+                daysFromToday = 0,
+                startOfDayShift = setup.startOfDayShift,
+            ),
+        )
+
+        WidgetData(
+            items = ranges.flatMap { it.items },
+            emptyMessage = message,
+            date = date,
+        )
+    }
+
     private suspend fun getViewDataForRange(
         goals: List<RecordTypeGoal>,
-        types: Map<Long, RecordType>,
         rangeLength: RangeLength,
         range: Range,
-        shift: Int,
-        firstDayOfWeek: DayOfWeek,
-        startOfDayShift: Long,
-        isDarkTheme: Boolean,
-        durationFormat: DurationFormat,
-        showSeconds: Boolean,
-        useMilitaryTime: Boolean,
-        hideFinishedGoals: Boolean,
-    ): RangeViewData {
-        val result = mutableListOf<ViewHolderType>()
-
+        setup: GoalsSetupData,
+        sortForWidget: Boolean,
+    ): RangeResult {
+        val goalsById = goals.associateBy { it.id }
         val allItems = listOf(
             ChartFilterType.ACTIVITY,
             ChartFilterType.CATEGORY,
@@ -191,46 +256,55 @@ class GoalsViewDataInteractor @Inject constructor(
                 rangeLength = rangeLength,
                 range = range,
             )
-            goalViewDataMapper.mapStatisticsList(
+            val holders = statisticsMediator.getDataHolders(
+                filterType = filterType,
+                types = setup.types,
+            )
+            val cards = goalViewDataMapper.mapStatisticsList(
                 goals = goals,
                 filterType = filterType,
                 filteredIds = emptyList(),
                 rangeLength = rangeLength,
                 statistics = statistics,
-                data = statisticsMediator.getDataHolders(
-                    filterType = filterType,
-                    types = types,
-                ),
-                isDarkTheme = isDarkTheme,
-                durationFormat = durationFormat,
-                showSeconds = showSeconds,
+                data = holders,
+                isDarkTheme = setup.isDarkTheme,
+                durationFormat = setup.durationFormat,
+                showSeconds = setup.showSeconds,
                 estimates = estimates,
-                useMilitaryTime = useMilitaryTime,
+                useMilitaryTime = setup.useMilitaryTime,
             )
-        }.sortedBy { it.goal.percent }
-
-        val items = if (hideFinishedGoals) {
+            val totals = statistics.associateBy(Statistics::id)
+            val mapped = cards.mapNotNull { card ->
+                val goal = goalsById[card.id] ?: return@mapNotNull null
+                val total = totals[goal.idData.value]?.data
+                WidgetData.Item(
+                    card = card,
+                    goal = goal,
+                    tracked = if (goal.type is RecordTypeGoal.Type.Count) {
+                        total?.count.orZero()
+                    } else {
+                        total?.duration.orZero()
+                    },
+                    runningCount = total?.runningCount.orZero(),
+                    estimate = estimates[goal.id],
+                )
+            }
+            if (!sortForWidget) {
+                mapped
+            } else {
+                val byOwner = mapped.groupBy { it.goal.idData.value }
+                holders.keys.flatMap { id -> byOwner[id].orEmpty().sortedBy { it.goal.id } }
+            }
+        }
+        val items = if (setup.hideFinishedGoals) {
             allItems.filterNot {
-                it.goal.goalState == GoalCheckmarkView.CheckState.GOAL_REACHED
+                it.card.goal.goalState == GoalCheckmarkView.CheckState.GOAL_REACHED
             }
         } else {
             allItems
         }
-
-        if (items.isNotEmpty()) {
-            val title = rangeViewDataMapper.mapToShareTitle(
-                rangeLength = rangeLength,
-                position = shift,
-                startOfDayShift = startOfDayShift,
-                firstDayOfWeek = firstDayOfWeek,
-            )
-            HintViewData(title).let(result::add)
-
-            result.addAll(items)
-        }
-
-        return RangeViewData(
-            items = result,
+        return RangeResult(
+            items = items,
             hasHiddenFinishedGoals = items.size < allItems.size,
         )
     }
@@ -260,4 +334,24 @@ class GoalsViewDataInteractor @Inject constructor(
             closeIconVisible = false,
         ).let(::listOf)
     }
+
+    data class WidgetData(
+        val items: List<Item>,
+        val emptyMessage: String,
+        val date: String,
+    ) {
+
+        data class Item(
+            val card: StatisticsGoalViewData,
+            val goal: RecordTypeGoal,
+            val tracked: Long,
+            val runningCount: Long,
+            val estimate: GetGoalCompletionEstimateInteractor.Estimate?,
+        )
+    }
+
+    private data class RangeResult(
+        val items: List<WidgetData.Item>,
+        val hasHiddenFinishedGoals: Boolean,
+    )
 }

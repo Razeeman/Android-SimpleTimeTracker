@@ -363,7 +363,11 @@ class NotificationGoalTimeInteractorImpl @Inject constructor(
 
         val durationMillisUntilGoalValue = (goalValue - current) / count
         return when (subtype) {
-            is RecordTypeGoal.Subtype.Goal -> durationMillisUntilGoalValue
+            is RecordTypeGoal.Subtype.Goal -> {
+                // Round up so the widget refresh doesn't run before the goal is reached.
+                val roundUp = if ((goalValue - current) % count == 0L) 0 else 1
+                durationMillisUntilGoalValue + roundUp
+            }
             is RecordTypeGoal.Subtype.Limit -> durationMillisUntilGoalValue + 1
         }
     }

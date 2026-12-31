@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Fihla imigomo eqediwe</string>
     <string name="goal_add_hint">Hlela umsebenzi noma isigaba ukuze unikeze inhloso</string>
     <string name="goal_estimate_not_reached">Ngeke ufinyelelwe</string>
+    <string name="goal_card_reached">Kufinyelelwe</string>
     <string name="goal_card_at_limit">Umkhawulo ufinyelelwe</string>
     <string name="goal_card_estimate">ngo-%1$s</string>
 
@@ -745,6 +746,7 @@ Isibonelo:<br/>
     <string name="reminders_schedule_weekly">Masonto onke</string>
     <string name="reminders_schedule_one_time">Kanye</string>
     <string name="reminders_schedule_monthly">Nyanga zonke</string>
+    <string name="reminders_schedule_yearly">Minyaka yonke</string>
     <string name="reminders_schedule_hourly">Njalo ngehora</string>
     <string name="reminders_schedule_record_started">Lapho isibali sikhathi siqala</string>
     <string name="reminders_schedule_record_stopped">Lapho isibali sikhathi sima</string>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layoutDirection="locale"
+    android:id="@+id/goalCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:id="@+id/goalImage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <FrameLayout
+        android:id="@+id/goalTrackedLabel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="yes"
+        android:visibility="gone">
+
+        <Chronometer
+            android:id="@+id/goalTracked"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="top|start"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:textColor="@color/textLight"
+            android:importantForAccessibility="yes" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/goalCountdownLabel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="yes"
+        android:visibility="gone">
+
+        <Chronometer
+            android:id="@+id/goalCountdown"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="top|start"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:textColor="@color/textLight"
+            android:textStyle="bold"
+            android:importantForAccessibility="yes" />
+    </FrameLayout>
+</FrameLayout>

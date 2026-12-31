@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">مخفی کردن اهداف تکمیل‌شده</string>
     <string name="goal_add_hint">فعالیت یا دسته‌بندی را ویرایش کنید تا هدفی به آن اختصاص دهید</string>
     <string name="goal_estimate_not_reached">محقق نخواهد شد</string>
+    <string name="goal_card_reached">رسیده</string>
     <string name="goal_card_at_limit">به حد مجاز رسیده</string>
     <string name="goal_card_estimate">در %1$s</string>
 
@@ -745,6 +746,7 @@
     <string name="reminders_schedule_weekly">هفتگی</string>
     <string name="reminders_schedule_one_time">یک‌بار</string>
     <string name="reminders_schedule_monthly">ماهانه</string>
+    <string name="reminders_schedule_yearly">سالانه</string>
     <string name="reminders_schedule_hourly">ساعتی</string>
     <string name="reminders_schedule_record_started">هنگام شروع تایمر</string>
     <string name="reminders_schedule_record_stopped">هنگام توقف تایمر</string>

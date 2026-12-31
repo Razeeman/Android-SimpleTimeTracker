@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Ukryj ukończone cele</string>
     <string name="goal_add_hint">Edytuj aktywność lub kategorię, aby przypisać cel</string>
     <string name="goal_estimate_not_reached">Nie zostanie osiągnięty</string>
+    <string name="goal_card_reached">Osiągnięto</string>
     <string name="goal_card_at_limit">Osiągnięto limit</string>
     <string name="goal_card_estimate">o %1$s</string>
 
@@ -745,6 +746,7 @@ Przykład:<br/>
     <string name="reminders_schedule_weekly">Co tydzień</string>
     <string name="reminders_schedule_one_time">Jednorazowo</string>
     <string name="reminders_schedule_monthly">Co miesiąc</string>
+    <string name="reminders_schedule_yearly">Rocznie</string>
     <string name="reminders_schedule_hourly">Co godzinę</string>
     <string name="reminders_schedule_record_started">Gdy timer się uruchamia</string>
     <string name="reminders_schedule_record_stopped">Gdy timer się zatrzymuje</string>

@@ -716,6 +716,24 @@ class PrefsRepoImpl @Inject constructor(
         }
     }
 
+    override fun getGoalsWidgetPage(widgetId: Int): Int {
+        val key = KEY_GOALS_WIDGET_PAGE + widgetId
+        logPrefsDataAccess("getGoalsWidgetPage $key")
+        return prefs.getInt(key, 0)
+    }
+
+    override fun setGoalsWidgetPage(widgetId: Int, page: Int) {
+        val key = KEY_GOALS_WIDGET_PAGE + widgetId
+        logPrefsDataAccess("setGoalsWidgetPage $key")
+        prefs.edit { putInt(key, page) }
+    }
+
+    override fun removeGoalsWidgetPage(widgetId: Int) {
+        val key = KEY_GOALS_WIDGET_PAGE + widgetId
+        logPrefsDataAccess("removeGoalsWidgetPage $key")
+        prefs.edit { remove(key) }
+    }
+
     override fun clear() {
         prefs.edit { clear() }
     }
@@ -907,6 +925,7 @@ class PrefsRepoImpl @Inject constructor(
         private const val KEY_STATISTICS_WIDGET_FILTERING_TYPE = "statistics_widget_filtering_type_"
         private const val KEY_QUICK_SETTINGS_WIDGET_TYPE = "quick_settings_widget_type_"
         private const val KEY_GRID_WIDGET_PAGE = "grid_widget_page_"
+        private const val KEY_GOALS_WIDGET_PAGE = "goals_widget_page_"
         private const val KEY_GRID_WIDGET_FILTERED_TYPES = "grid_widget_filtered_types_"
         private const val KEY_GRID_WIDGET_FILTERING_TYPE = "grid_widget_filtering_type_"
 

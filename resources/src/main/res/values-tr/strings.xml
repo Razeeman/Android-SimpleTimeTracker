@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Tamamlanan hedefleri gizle</string>
     <string name="goal_add_hint">Hedef atamak için etkinliği veya kategoriyi düzenleyin</string>
     <string name="goal_estimate_not_reached">Ulaşılamayacak</string>
+    <string name="goal_card_reached">Ulaşıldı</string>
     <string name="goal_card_at_limit">Sınıra ulaşıldı</string>
     <string name="goal_card_estimate">saat %1$s</string>
 
@@ -745,6 +746,7 @@ CSV dosyası virgülle ayrılmış şu sütunları içermelidir:<br/>
     <string name="reminders_schedule_weekly">Haftalık</string>
     <string name="reminders_schedule_one_time">Bir kez</string>
     <string name="reminders_schedule_monthly">Aylık</string>
+    <string name="reminders_schedule_yearly">Yıllık</string>
     <string name="reminders_schedule_hourly">Saatlik</string>
     <string name="reminders_schedule_record_started">Zamanlayıcı başladığında</string>
     <string name="reminders_schedule_record_stopped">Zamanlayıcı durduğunda</string>

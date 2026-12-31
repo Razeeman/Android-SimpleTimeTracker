@@ -112,6 +112,18 @@
                 android:resource="@xml/widget_quick_settings_info" />
         </receiver>
 
+        <receiver
+            android:name=".goals.WidgetGoalsProvider"
+            android:exported="false"
+            android:label="@string/statistics_detail_section_goals">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_goals_info" />
+        </receiver>
+
     </application>
 
 </manifest>

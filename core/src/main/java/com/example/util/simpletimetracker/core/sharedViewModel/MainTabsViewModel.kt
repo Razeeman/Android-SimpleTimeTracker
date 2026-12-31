@@ -7,6 +7,7 @@ import com.example.util.simpletimetracker.core.base.BaseViewModel
 import com.example.util.simpletimetracker.core.extension.lazySuspend
 import com.example.util.simpletimetracker.core.extension.set
 import com.example.util.simpletimetracker.core.model.NavigationTab
+import com.example.util.simpletimetracker.domain.extension.orZero
 import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
 import com.example.util.simpletimetracker.domain.record.interactor.RecordsContainerMultiselectInteractor
 import kotlinx.coroutines.launch
@@ -20,6 +21,7 @@ class MainTabsViewModel @Inject constructor(
     val tabReselected: LiveData<NavigationTab?> = MutableLiveData()
     val isScrolling: LiveData<Boolean> = MutableLiveData(false)
     val isNavBatAtTheBottom: LiveData<Boolean> by lazySuspend { loadIsNavBatAtTheBottom() }
+    val goToToday: LiveData<Long> = MutableLiveData()
 
     fun onTabReselected(tab: NavigationTab) {
         tabReselected.set(tab)
@@ -37,6 +39,10 @@ class MainTabsViewModel @Inject constructor(
 
     fun onScrollStateChanged(isScrolling: Boolean) {
         this.isScrolling.set(isScrolling)
+    }
+
+    fun goToToday() {
+        goToToday.set(goToToday.value.orZero() + 1)
     }
 
     private suspend fun loadIsNavBatAtTheBottom(): Boolean {

@@ -1,6 +1,7 @@
 package com.example.util.simpletimetracker.core.repo
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.drawable.Drawable
 import android.util.TypedValue
 import androidx.annotation.ArrayRes
@@ -66,5 +67,9 @@ class ResourceRepo @Inject constructor(
 
     fun getStringArray(@ArrayRes arrayResId: Int): List<String> {
         return context.resources.getStringArray(arrayResId).toList()
+    }
+
+    fun isLandscape(): Boolean {
+        return context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
     }
 }

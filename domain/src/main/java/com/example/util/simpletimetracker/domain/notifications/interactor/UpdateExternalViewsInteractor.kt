@@ -40,6 +40,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         val runningRecordIds = runningRecordInteractor.getAll().map(RunningRecord::id)
 
         runUpdates(
+            Update.WidgetGoals,
             Update.GoalCancelByIds(removedGoalIds),
             Update.GoalCancelByOwners(
                 listOf(RecordTypeGoal.IdData.Type(typeId)) +
@@ -61,6 +62,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         val owner = RecordTypeGoal.IdData.Type(typeId)
         val shouldCancelGoals = !filterActiveGoalsInteractor.isActive(owner)
         runUpdates(
+            Update.WidgetGoals,
             Update.GoalCancelByOwners(listOf(owner)).takeIf { shouldCancelGoals },
             Update.GoalRangeEndReschedule.takeIf { shouldCancelGoals },
             Update.NotificationTypes,
@@ -80,6 +82,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
             .flatMap { recordTypeCategoryInteractor.getTypes(it) }
 
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationTypes,
             Update.NotificationWithControls,
             // Category goals will be rescheduled after this.
@@ -97,6 +100,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
 
     suspend fun onDefaultTypesAdd() {
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationTypes,
             Update.NotificationWithControls,
             Update.WidgetGrid,
@@ -109,6 +113,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         removedGoalIds: List<Long>,
     ) {
         runUpdates(
+            Update.WidgetGoals,
             Update.GoalCancelByIds(removedGoalIds),
             Update.GoalCancelByOwners(listOf(RecordTypeGoal.IdData.Category(categoryId))),
             Update.WidgetStatistics,
@@ -121,6 +126,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         removedGoalIds: List<Long>,
     ) {
         runUpdates(
+            Update.WidgetGoals,
             Update.GoalCancelByIds(removedGoalIds),
             Update.GoalCancelByOwners(listOf(RecordTypeGoal.IdData.Category(categoryId))),
             Update.GoalReschedule(typeIds), // Goals changed, or activities assigned changed.
@@ -142,6 +148,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         val fullTagIds = runningRecordTagIds + tagIds
 
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationTypeHide(typeId),
             Update.NotificationWithControls.takeIf { updateNotificationSwitch },
             Update.InactivityReminderReschedule,
@@ -170,6 +177,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         lifecycleEvent: RecordTimerEvent?,
     ) {
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationType(listOf(typeId)),
             Update.NotificationWithControls.takeIf { updateNotificationSwitch },
             Update.InactivityReminderCancel,
@@ -196,6 +204,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         tagIds: List<Long>,
     ) {
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationType(typeIds),
             Update.NotificationWithControls,
             Update.GoalReschedule(typeIds),
@@ -217,6 +226,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
     ) {
         val refreshRunningViews = isInstantRecord || getRetroactiveTrackingMode()
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationType(typeIds),
             Update.NotificationWithControls.takeIf { updateNotificationSwitch },
             Update.GoalReschedule(typeIds),
@@ -235,6 +245,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         tagIds: List<Long>,
     ) {
         runUpdates(
+            Update.WidgetGoals,
             Update.GoalReschedule(typeIds),
             Update.GoalTagReschedule(tagIds).takeIf { tagIds.isNotEmpty() },
         )
@@ -269,6 +280,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         oldTypeIds: Set<Long>,
     ) {
         runUpdates(
+            Update.WidgetGoals,
             Update.GoalReschedule(oldTypeIds.toList()),
         )
     }
@@ -279,6 +291,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         removedGoalIds: List<Long>,
     ) {
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationTypes.takeIf { !fromArchive },
             Update.NotificationWithControls.takeIf { !fromArchive },
             Update.GoalCancelByIds(removedGoalIds),
@@ -293,6 +306,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         removedGoalIds: List<Long>,
     ) {
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationTypes,
             Update.NotificationWithControls,
             Update.GoalCancelByIds(removedGoalIds),
@@ -307,6 +321,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         val owner = RecordTypeGoal.IdData.Tag(tagId)
         val shouldCancelGoals = !filterActiveGoalsInteractor.isActive(owner)
         runUpdates(
+            Update.WidgetGoals,
             Update.GoalCancelByOwners(listOf(owner)).takeIf { shouldCancelGoals },
             Update.GoalRangeEndReschedule.takeIf { shouldCancelGoals },
             Update.NotificationTypes,
@@ -323,10 +338,15 @@ class UpdateExternalViewsInteractor @Inject constructor(
         )
     }
 
+    fun updateGoalsWidgets() {
+        widgetInteractor.updateWidgets(WidgetType.GOALS)
+    }
+
     suspend fun onGoalTimeReached(
         typeId: Long,
     ) {
         runUpdates(
+            Update.WidgetGoals,
             Update.WidgetSingleType(listOf(typeId)),
             Update.NotificationType(listOf(typeId)),
             Update.NotificationWithControls,
@@ -336,6 +356,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
 
     suspend fun onGoalRangeEnd() {
         runUpdates(
+            Update.WidgetGoals,
             Update.WidgetSingleTypes,
             Update.NotificationTypes,
             Update.NotificationWithControls,
@@ -354,6 +375,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
 
     suspend fun onStartOfDaySignChange() {
         runUpdates(
+            Update.WidgetGoals,
             Update.WidgetStatistics,
             Update.WidgetSingleTypes,
             Update.NotificationTypes,
@@ -366,6 +388,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
 
     suspend fun onStartOfDayChange() {
         runUpdates(
+            Update.WidgetGoals,
             Update.WidgetStatistics,
             Update.WidgetSingleTypes,
             Update.NotificationTypes,
@@ -378,6 +401,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
 
     suspend fun onCalendarChange() {
         runUpdates(
+            Update.WidgetGoals,
             Update.WidgetStatistics,
             Update.WidgetSingleTypes,
             Update.NotificationTypes,
@@ -396,6 +420,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
 
     suspend fun onDurationFormatChange() {
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationTypes,
             Update.WidgetStatistics,
         )
@@ -403,6 +428,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
 
     suspend fun onShowSecondsChange() {
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationTypes,
             Update.WidgetStatistics,
         )
@@ -410,6 +436,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
 
     suspend fun onFirstDayOfWeekChange() {
         runUpdates(
+            Update.WidgetGoals,
             Update.WidgetStatistics,
             Update.GoalReschedule(),
             Update.GoalTagReschedule(),
@@ -470,6 +497,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
     // Update all widgets.
     suspend fun onWidgetsTransparencyChange() {
         runUpdates(
+            Update.WidgetGoals,
             Update.WidgetSingleTypes,
             Update.WidgetUniversal,
             Update.WidgetGrid,
@@ -506,6 +534,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
     // Update everything.
     suspend fun onBackupRestore() {
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationTypes,
             Update.NotificationWithControls,
             Update.GoalReschedule(),
@@ -522,6 +551,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
 
     suspend fun onCsvImport() {
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationTypes,
             Update.NotificationWithControls,
             Update.GoalReschedule(),
@@ -534,6 +564,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
 
     suspend fun onRestoreFromArchive(owner: RecordTypeGoal.IdData) {
         runUpdates(
+            Update.WidgetGoals,
             Update.GoalReschedule(listOf(owner.value)).takeIf { owner is RecordTypeGoal.IdData.Type },
             Update.GoalTagReschedule(listOf(owner.value)).takeIf { owner is RecordTypeGoal.IdData.Tag },
             Update.NotificationTypes,
@@ -551,6 +582,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
     //  Persist the last observed permission state and fully recover them only when it changes.
     suspend fun onAppStart() {
         runUpdates(
+            Update.WidgetGoals,
             Update.NotificationTypes,
             Update.NotificationWithControls,
             Update.ScheduledReminderReschedule,
@@ -584,6 +616,9 @@ class UpdateExternalViewsInteractor @Inject constructor(
             }
             is Update.NotificationWithControls -> {
                 notificationActivitySwitchInteractor.updateNotification()
+            }
+            is Update.WidgetGoals -> {
+                updateGoalsWidgets()
             }
             is Update.WidgetStatistics -> {
                 widgetInteractor.updateWidgets(WidgetType.STATISTICS_CHART)
@@ -654,6 +689,7 @@ class UpdateExternalViewsInteractor @Inject constructor(
         data class NotificationType(val typeIds: List<Long>) : Update
         data class NotificationTypeHide(val typeId: Long) : Update
         data object NotificationWithControls : Update
+        data object WidgetGoals : Update
         data object WidgetStatistics : Update
         data object WidgetQuickSettings : Update
         data object WidgetUniversal : Update

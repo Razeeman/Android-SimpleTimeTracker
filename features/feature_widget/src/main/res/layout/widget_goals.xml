@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="locale">
+
+    <ImageView
+        android:id="@+id/goalsBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <TextView
+        android:id="@+id/goalsEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="@dimen/widget_refresh_touch_size"
+        android:textColor="@color/textLight"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/goalsCards"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/widget_refresh_touch_size" />
+
+    <!-- RemoteViews uses framework ImageViews, which apply android:tint. -->
+    <ImageView
+        android:id="@+id/ivRefresh"
+        android:layout_width="@dimen/widget_statistics_refresh_button_size"
+        android:layout_height="@dimen/widget_statistics_refresh_button_size"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="4dp"
+        android:alpha="0.5"
+        android:background="@drawable/bg_widget_timer"
+        android:importantForAccessibility="no"
+        android:src="@drawable/refresh"
+        android:tint="@color/white"
+        tools:ignore="UseAppTint" />
+
+    <Button
+        android:id="@+id/btnRefresh"
+        android:layout_width="@dimen/widget_refresh_touch_size"
+        android:layout_height="@dimen/widget_refresh_touch_size"
+        android:layout_alignParentEnd="true"
+        android:background="@drawable/bg_widget_button" />
+
+    <TextView
+        android:id="@+id/goalsHeader"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/widget_refresh_touch_size"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:layout_toStartOf="@id/btnRefresh"
+        android:ellipsize="start"
+        android:gravity="start|center_vertical"
+        android:singleLine="true"
+        android:textAllCaps="true"
+        android:textColor="@color/textPrimaryDark"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="@string/widget_goals_preview_date" />
+
+    <TextView
+        android:id="@+id/goalsPageCount"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/widget_grid_controls_button_size"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:gravity="center"
+        android:textColor="@color/textPrimaryDark"
+        android:textSize="14sp"
+        android:visibility="gone"
+        tools:text="1/4"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/ivGridWidgetPrev"
+        android:layout_width="@dimen/widget_grid_controls_image_size"
+        android:layout_height="@dimen/widget_grid_controls_image_size"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginHorizontal="@dimen/widget_goals_side_margin"
+        android:layout_marginBottom="4dp"
+        android:alpha="0.6"
+        android:background="@drawable/bg_widget_timer"
+        android:importantForAccessibility="no"
+        android:src="@drawable/arrow_left"
+        android:tint="@color/white"
+        android:visibility="gone"
+        tools:ignore="UseAppTint" />
+
+    <Button
+        android:id="@+id/btnGridWidgetPrev"
+        android:layout_width="@dimen/widget_grid_controls_button_size"
+        android:layout_height="@dimen/widget_grid_controls_button_size"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="2dp"
+        android:background="@drawable/bg_widget_button"
+        android:contentDescription="@string/date_picker_previous"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/ivGridWidgetNext"
+        android:layout_width="@dimen/widget_grid_controls_image_size"
+        android:layout_height="@dimen/widget_grid_controls_image_size"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginHorizontal="@dimen/widget_goals_side_margin"
+        android:layout_marginBottom="4dp"
+        android:alpha="0.6"
+        android:background="@drawable/bg_widget_timer"
+        android:importantForAccessibility="no"
+        android:src="@drawable/arrow_right"
+        android:tint="@color/white"
+        android:visibility="gone"
+        tools:ignore="UseAppTint" />
+
+    <Button
+        android:id="@+id/btnGridWidgetNext"
+        android:layout_width="@dimen/widget_grid_controls_button_size"
+        android:layout_height="@dimen/widget_grid_controls_button_size"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginEnd="2dp"
+        android:background="@drawable/bg_widget_button"
+        android:contentDescription="@string/date_picker_next"
+        android:visibility="gone" />
+</RelativeLayout>

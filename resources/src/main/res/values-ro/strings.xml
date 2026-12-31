@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Ascunde obiectivele finalizate</string>
     <string name="goal_add_hint">Editează activitatea sau categoria pentru a-i atribui un obiectiv</string>
     <string name="goal_estimate_not_reached">Nu va fi atins</string>
+    <string name="goal_card_reached">Atins</string>
     <string name="goal_card_at_limit">Limită atinsă</string>
     <string name="goal_card_estimate">la %1$s</string>
 
@@ -745,6 +746,7 @@ Examplu:<br/>
     <string name="reminders_schedule_weekly">Săptămânal</string>
     <string name="reminders_schedule_one_time">O singură dată</string>
     <string name="reminders_schedule_monthly">Lunar</string>
+    <string name="reminders_schedule_yearly">Anual</string>
     <string name="reminders_schedule_hourly">La fiecare oră</string>
     <string name="reminders_schedule_record_started">Când pornește cronometrul</string>
     <string name="reminders_schedule_record_stopped">Când se oprește cronometrul</string>

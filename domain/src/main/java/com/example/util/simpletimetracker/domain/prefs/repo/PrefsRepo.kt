@@ -263,6 +263,12 @@ interface PrefsRepo {
 
     fun removeGridWidget(widgetId: Int)
 
+    fun getGoalsWidgetPage(widgetId: Int): Int
+
+    fun setGoalsWidgetPage(widgetId: Int, page: Int)
+
+    fun removeGoalsWidgetPage(widgetId: Int)
+
     fun clear()
     fun clearDefaultTypesHidden()
     fun clearRetroactiveMultitaskingHidden()

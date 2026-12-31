@@ -337,6 +337,7 @@ class NotificationReceiver : BroadcastReceiver() {
             Intent.ACTION_DATE_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
             -> supervisorScope {
+                launch { goalTimeController.onRangeEndReminder() }
                 launch { activityController.onDateTimeChanged() }
                 launch { scheduledReminderController.onDateTimeChanged() }
                 launch { recordsUpdateInteractor.send() }

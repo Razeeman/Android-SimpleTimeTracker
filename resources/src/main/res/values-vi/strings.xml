@@ -100,6 +100,7 @@
     <string name="hide_finished_goals">Ẩn các mục tiêu đã hoàn thành</string>
     <string name="goal_add_hint">Chỉnh sửa hoạt động hoặc danh mục để gán mục tiêu</string>
     <string name="goal_estimate_not_reached">Sẽ không đạt được</string>
+    <string name="goal_card_reached">Đã đạt</string>
     <string name="goal_card_at_limit">Đã đạt giới hạn</string>
     <string name="goal_card_estimate">lúc %1$s</string>
 
@@ -745,6 +746,7 @@ Ví dụ:<br/>
     <string name="reminders_schedule_weekly">Hàng tuần</string>
     <string name="reminders_schedule_one_time">Một lần</string>
     <string name="reminders_schedule_monthly">Hàng tháng</string>
+    <string name="reminders_schedule_yearly">Hằng năm</string>
     <string name="reminders_schedule_hourly">Hàng giờ</string>
     <string name="reminders_schedule_record_started">Khi đồng hồ hẹn giờ bắt đầu</string>
     <string name="reminders_schedule_record_stopped">Khi đồng hồ hẹn giờ dừng</string>
