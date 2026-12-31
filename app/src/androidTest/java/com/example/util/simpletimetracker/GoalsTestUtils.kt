@@ -10,7 +10,6 @@ import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.matcher.RootMatchers.isPlatformPopup
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.BoundedMatcher
-import androidx.test.espresso.matcher.ViewMatchers.hasSibling
 import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
@@ -31,6 +30,7 @@ import com.example.util.simpletimetracker.utils.clickOnViewWithId
 import com.example.util.simpletimetracker.utils.scrollRecyclerToView
 import com.example.util.simpletimetracker.utils.tryAction
 import org.hamcrest.CoreMatchers.allOf
+import org.hamcrest.CoreMatchers.anyOf
 import org.hamcrest.Matcher
 import org.hamcrest.Description
 import java.util.Calendar
@@ -307,8 +307,8 @@ object GoalsTestUtils {
 
     fun checkNoStatisticsGoal(typeName: String) {
         allOf(
-            isDescendantOfA(withId(R.id.viewStatisticsGoalItem)),
-            hasSibling(withText(typeName)),
+            withId(baseR.id.viewStatisticsGoalItem),
+            hasDescendant(withText(typeName)),
             isCompletelyDisplayed(),
         ).let(::checkViewDoesNotExist)
     }
@@ -328,7 +328,8 @@ object GoalsTestUtils {
             ),
             hasDescendant(
                 allOf(
-                    withId(R.id.tvStatisticsGoalItemGoal), withText(goal),
+                    withId(R.id.tvStatisticsGoalItemGoal),
+                    anyOf(withText(goal), withSubstring("$goal · ")),
                 ),
             ),
             isCompletelyDisplayed(),
@@ -340,19 +341,39 @@ object GoalsTestUtils {
         percent: String,
     ) {
         allOf(
-            isDescendantOfA(withId(baseR.id.viewStatisticsGoalItem)),
-            hasSibling(withText(typeName)),
-            withId(R.id.tvStatisticsGoalItemPercent),
-            withText(percent),
+            getStatisticsMatcher(typeName),
+            withId(R.id.tvStatisticsGoalItemCurrent),
+            withSubstring("· $percent"),
         ).let(::checkViewIsDisplayed)
+    }
+
+    fun checkStatisticsStatus(
+        typeName: String,
+        label: String,
+        state: GoalCheckmarkView.CheckState,
+    ) {
+        allOf(
+            getStatisticsMatcher(typeName),
+            withId(R.id.tvStatisticsGoalItemRemaining),
+            withText(label),
+        ).let(::checkViewIsDisplayed)
+        allOf(
+            getStatisticsMatcher(typeName),
+            withId(R.id.ivStatisticsGoalItemCheck),
+            withGoalCheckState(state),
+        ).let {
+            if (state == GoalCheckmarkView.CheckState.GOAL_NOT_REACHED) {
+                checkViewIsNotDisplayed(it)
+            } else {
+                checkViewIsDisplayed(it)
+            }
+        }
     }
 
     fun checkStatisticsMark(typeName: String, isVisible: Boolean) {
         allOf(withId(R.id.viewStatisticsGoalItem), hasDescendant(withText(typeName)), isCompletelyDisplayed())
             .let(::checkViewIsDisplayed)
-        allOf(getStatisticsMatcher(typeName), withId(R.id.ivGoalCheckmarkItemCheckOutline))
-            .let(::checkViewIsDisplayed)
-        allOf(getStatisticsMatcher(typeName), withId(R.id.ivGoalCheckmarkItemCheck))
+        allOf(getStatisticsMatcher(typeName), withId(R.id.ivStatisticsGoalItemCheck))
             .let { if (isVisible) checkViewIsDisplayed(it) else checkViewIsNotDisplayed(it) }
     }
 

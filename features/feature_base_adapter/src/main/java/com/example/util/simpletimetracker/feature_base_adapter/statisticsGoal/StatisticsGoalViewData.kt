@@ -18,6 +18,7 @@ data class StatisticsGoalViewData(
     override fun isValidType(other: ViewHolderType): Boolean = other is StatisticsGoalViewData
 
     data class Goal(
+        val remaining: String,
         val goalCurrent: String,
         val goal: String,
         val goalPercent: String,

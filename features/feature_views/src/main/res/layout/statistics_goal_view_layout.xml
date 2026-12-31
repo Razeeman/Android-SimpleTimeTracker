@@ -2,162 +2,132 @@
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
     tools:parentTag="android.widget.RelativeLayout">
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/containerStatisticsGoalItem"
-        style="@style/RecordTypeCard"
+    <!-- Optimized measurement can position the bottom barriers before wrapped labels reach their final height. -->
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/black">
+        android:background="?selectableItemBackground"
+        android:paddingVertical="8dp"
+        app:layout_optimizationLevel="none">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
+        <androidx.cardview.widget.CardView
+            android:id="@+id/containerStatisticsGoalItemIcon"
+            style="@style/RecordTypeCard"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="?selectableItemBackground"
-            android:minHeight="40dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:cardBackgroundColor="@color/black">
 
             <com.example.util.simpletimetracker.feature_views.IconView
                 android:id="@+id/ivStatisticsGoalItemIcon"
                 android:layout_width="24dp"
-                android:layout_height="0dp"
-                android:layout_marginStart="8dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintDimensionRatio="h,1:1"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <!-- Keep goal values out of the first 42% to preserve space for the name and estimate. -->
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guidelineStatisticsGoalValues"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.42" />
-
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvStatisticsGoalItemName"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:textColor="?appLightTextColor"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toTopOf="@id/tvStatisticsGoalItemEstimate"
-                app:layout_constraintEnd_toStartOf="@id/barrierStatisticsGoalItemGoal"
-                app:layout_constraintStart_toEndOf="@id/ivStatisticsGoalItemIcon"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_chainStyle="packed"
-                tools:text="Item name" />
-
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvStatisticsGoalItemEstimate"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:textColor="?appLightTextColor"
-                android:textSize="12sp"
-                android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/barrierStatisticsGoalItemGoal"
-                app:layout_constraintStart_toEndOf="@id/ivStatisticsGoalItemIcon"
-                app:layout_constraintTop_toBottomOf="@id/tvStatisticsGoalItemName"
-                tools:text="Estimate Nov 9 18:30"
+                android:layout_height="24dp"
+                android:layout_margin="7dp"
+                android:visibility="invisible"
+                tools:itemIcon="@drawable/ic_book_24px"
                 tools:visibility="visible" />
 
-            <View
-                android:id="@+id/dividerStatisticsGoalPercent"
-                android:layout_width="2dp"
-                android:layout_height="0dp"
-                android:layout_marginEnd="8dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/tvStatisticsGoalItemPercentWidth"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:background="@color/white" />
+        </androidx.cardview.widget.CardView>
 
-            <androidx.constraintlayout.widget.Barrier
-                android:id="@+id/barrierStatisticsGoalItemGoal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:barrierDirection="start"
-                app:constraint_referenced_ids="tvStatisticsGoalItemCurrent, tvStatisticsGoalItemGoal" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvStatisticsGoalItemName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="8dp"
+            android:textColor="?appTextPrimaryColor"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/tvStatisticsGoalItemRemaining"
+            app:layout_constraintStart_toEndOf="@id/containerStatisticsGoalItemIcon"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Work" />
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvStatisticsGoalItemCurrent"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="10dp"
-                android:gravity="center"
-                app:layout_constrainedWidth="true"
-                app:layout_constraintHorizontal_bias="1"
-                app:layout_constraintStart_toStartOf="@id/guidelineStatisticsGoalValues"
-                android:textColor="?appLightTextColor"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toTopOf="@id/tvStatisticsGoalItemGoal"
-                app:layout_constraintEnd_toStartOf="@id/dividerStatisticsGoalPercent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:text="1h 30m" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvStatisticsGoalItemRemaining"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:gravity="end"
+            android:textColor="?appTextPrimaryColor"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/ivStatisticsGoalItemCheck"
+            app:layout_constraintStart_toEndOf="@id/tvStatisticsGoalItemName"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_goneMarginEnd="4dp"
+            tools:text="Goal reached" />
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvStatisticsGoalItemGoal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="10dp"
-                android:gravity="center"
-                app:layout_constrainedWidth="true"
-                app:layout_constraintHorizontal_bias="1"
-                app:layout_constraintStart_toStartOf="@id/guidelineStatisticsGoalValues"
-                android:textColor="?appLightTextColor"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/dividerStatisticsGoalPercent"
-                app:layout_constraintTop_toBottomOf="@id/tvStatisticsGoalItemCurrent"
-                tools:text="goal 8h 30m" />
+        <com.example.util.simpletimetracker.feature_views.GoalCheckmarkView
+            android:id="@+id/ivStatisticsGoalItemCheck"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="4dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/tvStatisticsGoalItemRemaining"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvStatisticsGoalItemRemaining"
+            tools:itemCheckState="goalReached"
+            tools:visibility="visible" />
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvStatisticsGoalItemPercent"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:textColor="?appLightTextColor"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="@id/tvStatisticsGoalItemPercentWidth"
-                app:layout_constraintStart_toStartOf="@id/tvStatisticsGoalItemPercentWidth"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:text="33%" />
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrierStatisticsGoalItemHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="tvStatisticsGoalItemName,tvStatisticsGoalItemRemaining" />
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvStatisticsGoalItemPercentWidth"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:text="100%"
-                android:textStyle="bold"
-                android:visibility="invisible"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="HardcodedText" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvStatisticsGoalItemGoal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="8dp"
+            android:textColor="?appTextPrimaryColor"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toStartOf="@id/tvStatisticsGoalItemCurrent"
+            app:layout_constraintStart_toEndOf="@id/containerStatisticsGoalItemIcon"
+            app:layout_constraintTop_toBottomOf="@id/barrierStatisticsGoalItemHeader"
+            tools:text="Goal · 7h · at 20:38" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvStatisticsGoalItemCurrent"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:gravity="end"
+            android:textColor="?appTextPrimaryColor"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvStatisticsGoalItemGoal"
+            app:layout_constraintTop_toBottomOf="@id/barrierStatisticsGoalItemHeader"
+            tools:text="4h 20m · 62%" />
 
-    </androidx.cardview.widget.CardView>
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrierStatisticsGoalItemValues"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="tvStatisticsGoalItemGoal,tvStatisticsGoalItemCurrent" />
 
-    <com.example.util.simpletimetracker.feature_views.GoalCheckmarkView
-        android:id="@+id/ivStatisticsGoalItemCheck"
-        android:layout_width="16dp"
-        android:layout_height="16dp"
-        android:layout_alignParentTop="true"
-        android:layout_alignParentEnd="true"
-        android:elevation="@dimen/record_type_card_elevation"
-        android:translationZ="1dp"
-        tools:itemCheckState="goalReached" />
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressStatisticsGoalItem"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:layout_marginTop="8dp"
+            android:importantForAccessibility="no"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/tvStatisticsGoalItemGoal"
+            app:layout_constraintTop_toBottomOf="@id/barrierStatisticsGoalItemValues"
+            app:trackColor="?appContrastColorAlpha10"
+            app:trackCornerRadius="4dp"
+            app:trackThickness="4dp"
+            tools:progress="62" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </merge>

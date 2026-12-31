@@ -211,7 +211,7 @@ class GoalsDaysOfWeek : BaseUiTest() {
     @Test
     fun daysAreWorking() {
         val dailyGoalHint = getString(R.string.change_record_type_daily_goal_time).lowercase()
-        val goalHint = getString(R.string.change_record_type_goal_time_hint).lowercase()
+        val goalHint = getString(R.string.change_record_type_goal_time_hint)
         val currentDay = Calendar.getInstance()
             .get(Calendar.DAY_OF_WEEK)
             .let(timeMapper::toDayOfWeek)
@@ -247,13 +247,13 @@ class GoalsDaysOfWeek : BaseUiTest() {
         NavUtils.openStatisticsScreen()
         checkNoStatisticsGoal(name1)
         scrollTo(name2)
-        checkStatisticsGoal(name2, minuteString, "$goalHint - 1$hourString 0$minuteString")
+        checkStatisticsGoal(name2, minuteString, "$goalHint · 1$hourString")
 
         clickOnPrevDate()
         scrollTo(name1)
-        checkStatisticsGoal(name1, "0$minuteString", "$goalHint - 1$hourString 0$minuteString")
+        checkStatisticsGoal(name1, "0$minuteString", "$goalHint · 1$hourString")
         scrollTo(name2)
-        checkStatisticsGoal(name2, "0$minuteString", "$goalHint - 1$hourString 0$minuteString")
+        checkStatisticsGoal(name2, "0$minuteString", "$goalHint · 1$hourString")
     }
 
     private fun checkTypeDay(

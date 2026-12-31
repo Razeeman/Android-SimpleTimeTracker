@@ -18,6 +18,7 @@ import com.example.util.simpletimetracker.domain.statistics.model.ChartFilterTyp
 import com.example.util.simpletimetracker.feature_base_adapter.BaseRecyclerAdapter
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.divider.createDividerAdapterDelegate
+import com.example.util.simpletimetracker.feature_base_adapter.header.createHeaderAdapterDelegate
 import com.example.util.simpletimetracker.feature_views.extension.getThemedAttr
 import com.example.util.simpletimetracker.feature_base_adapter.hint.createHintAdapterDelegate
 import com.example.util.simpletimetracker.feature_base_adapter.hintBig.createHintBigAdapterDelegate
@@ -154,6 +155,7 @@ class StatisticsFragment :
             createStatisticsEmptyAdapterDelegate(),
             createStatisticsGoalAdapterDelegate(viewModel::onGoalClick),
             createStatisticsTitleAdapterDelegate(),
+            createHeaderAdapterDelegate(),
             createHintAdapterDelegate(),
             createHintBigAdapterDelegate(),
             createLoaderAdapterDelegate(),

@@ -16,10 +16,10 @@ fun createStatisticsGoalAdapterDelegate(
 
         itemColor = item.color
         itemName = item.name
-        itemEstimate = item.goal.estimate
-        itemGoalCurrent = item.goal.goalCurrent
-        itemGoal = item.goal.goal
-        itemGoalPercent = item.goal.goalPercent
+        itemRemaining = item.goal.remaining
+        itemProgress = item.goal.percent.coerceIn(0L, 100L).toInt()
+        setCurrentValue(item.goal.goalCurrent, item.goal.goalPercent)
+        setGoalTarget(item.goal.goal, item.goal.estimate)
         itemGoalState = item.goal.goalState
 
         if (item.icon != null) {

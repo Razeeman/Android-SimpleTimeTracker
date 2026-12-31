@@ -93,10 +93,7 @@ class NotificationGoalParamsInteractor @Inject constructor(
 
         val subtype = goal.subtype
 
-        val goalSubtypeString = when (subtype) {
-            is RecordTypeGoal.Subtype.Goal -> R.string.notification_goal_time_description
-            is RecordTypeGoal.Subtype.Limit -> R.string.notification_limit_time_description
-        }.let(resourceRepo::getString)
+        val goalSubtypeString = goalViewDataMapper.mapReachedDescription(subtype)
 
         val description = goalSubtypeString +
             " - " +

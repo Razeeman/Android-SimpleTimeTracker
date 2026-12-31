@@ -185,7 +185,7 @@ class GoalsTabTest : BaseUiTest() {
 
     @Test
     fun noGoalsInStatistics() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val someGoals = "someGoals"
 
@@ -199,7 +199,7 @@ class GoalsTabTest : BaseUiTest() {
 
         // Goals on separate tab
         NavUtils.openGoalsScreen()
-        tryAction { checkStatisticsGoal(someGoals, "0$minuteString", "$goal - 10$minuteString") }
+        tryAction { checkStatisticsGoal(someGoals, "0$minuteString", "$goal · 10$minuteString") }
 
         // No goals in statistics
         onView(withId(mainR.id.mainTabs)).perform(selectTabAtPosition(3))
@@ -209,7 +209,7 @@ class GoalsTabTest : BaseUiTest() {
 
     @Test
     fun allGoals() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalDailyTimeNotFinished = "goalDailyTimeNotFinished"
         val goalDailyTimeFinished = "goalDailyTimeFinished"
@@ -374,116 +374,116 @@ class GoalsTabTest : BaseUiTest() {
         // Daily
         // Goal time not finished
         scrollTo(goalDailyTimeNotFinished)
-        checkStatisticsGoal(goalDailyTimeNotFinished, "10$minuteString", "$goal - 40$minuteString")
+        checkStatisticsGoal(goalDailyTimeNotFinished, "10$minuteString", "$goal · 40$minuteString")
         checkStatisticsPercent(goalDailyTimeNotFinished, "25%")
         checkStatisticsMark(goalDailyTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalDailyTimeFinished)
-        checkStatisticsGoal(goalDailyTimeFinished, "10$minuteString", "$goal - 10$minuteString")
+        checkStatisticsGoal(goalDailyTimeFinished, "10$minuteString", "$goal · 10$minuteString")
         checkStatisticsMark(goalDailyTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalDailyCountNotFinished)
-        checkStatisticsGoal(goalDailyCountNotFinished, "1 Record", "$goal - 4 Records")
+        checkStatisticsGoal(goalDailyCountNotFinished, "1 Record", "$goal · 4 Records")
         checkStatisticsPercent(goalDailyCountNotFinished, "25%")
         checkStatisticsMark(goalDailyCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalDailyCountFinished)
-        checkStatisticsGoal(goalDailyCountFinished, "3 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalDailyCountFinished, "3 Records", "$goal · 3 Records")
         checkStatisticsMark(goalDailyCountFinished, isVisible = true)
 
         // Weekly
         // Goal time not finished
         scrollTo(goalWeeklyTimeNotFinished)
-        checkStatisticsGoal(goalWeeklyTimeNotFinished, "20$minuteString", "$goal - 40$minuteString")
+        checkStatisticsGoal(goalWeeklyTimeNotFinished, "20$minuteString", "$goal · 40$minuteString")
         checkStatisticsPercent(goalWeeklyTimeNotFinished, "50%")
         checkStatisticsMark(goalWeeklyTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalWeeklyTimeFinished)
-        checkStatisticsGoal(goalWeeklyTimeFinished, "20$minuteString", "$goal - 10$minuteString")
+        checkStatisticsGoal(goalWeeklyTimeFinished, "20$minuteString", "$goal · 10$minuteString")
         checkStatisticsMark(goalWeeklyTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalWeeklyCountNotFinished)
-        checkStatisticsGoal(goalWeeklyCountNotFinished, "2 Records", "$goal - 4 Records")
+        checkStatisticsGoal(goalWeeklyCountNotFinished, "2 Records", "$goal · 4 Records")
         checkStatisticsPercent(goalWeeklyCountNotFinished, "50%")
         checkStatisticsMark(goalWeeklyCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalWeeklyCountFinished)
-        checkStatisticsGoal(goalWeeklyCountFinished, "4 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalWeeklyCountFinished, "4 Records", "$goal · 3 Records")
         checkStatisticsMark(goalWeeklyCountFinished, isVisible = true)
 
         // Monthly
         // Goal time not finished
         scrollTo(goalMonthlyTimeNotFinished)
-        checkStatisticsGoal(goalMonthlyTimeNotFinished, "30$minuteString", "$goal - 40$minuteString")
+        checkStatisticsGoal(goalMonthlyTimeNotFinished, "30$minuteString", "$goal · 40$minuteString")
         checkStatisticsPercent(goalMonthlyTimeNotFinished, "75%")
         checkStatisticsMark(goalMonthlyTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalMonthlyTimeFinished)
-        checkStatisticsGoal(goalMonthlyTimeFinished, "30$minuteString", "$goal - 10$minuteString")
+        checkStatisticsGoal(goalMonthlyTimeFinished, "30$minuteString", "$goal · 10$minuteString")
         checkStatisticsMark(goalMonthlyTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalMonthlyCountNotFinished)
-        checkStatisticsGoal(goalMonthlyCountNotFinished, "3 Records", "$goal - 4 Records")
+        checkStatisticsGoal(goalMonthlyCountNotFinished, "3 Records", "$goal · 4 Records")
         checkStatisticsPercent(goalMonthlyCountNotFinished, "75%")
         checkStatisticsMark(goalMonthlyCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalMonthlyCountFinished)
-        checkStatisticsGoal(goalMonthlyCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalMonthlyCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalMonthlyCountFinished, isVisible = true)
 
         // Yearly
         // Goal time not finished
         scrollTo(goalYearlyTimeNotFinished)
-        checkStatisticsGoal(goalYearlyTimeNotFinished, "30$minuteString", "$goal - 40$minuteString")
+        checkStatisticsGoal(goalYearlyTimeNotFinished, "30$minuteString", "$goal · 40$minuteString")
         checkStatisticsPercent(goalYearlyTimeNotFinished, "75%")
         checkStatisticsMark(goalYearlyTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalYearlyTimeFinished)
-        checkStatisticsGoal(goalYearlyTimeFinished, "30$minuteString", "$goal - 10$minuteString")
+        checkStatisticsGoal(goalYearlyTimeFinished, "30$minuteString", "$goal · 10$minuteString")
         checkStatisticsMark(goalYearlyTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalYearlyCountNotFinished)
-        checkStatisticsGoal(goalYearlyCountNotFinished, "3 Records", "$goal - 4 Records")
+        checkStatisticsGoal(goalYearlyCountNotFinished, "3 Records", "$goal · 4 Records")
         checkStatisticsPercent(goalYearlyCountNotFinished, "75%")
         checkStatisticsMark(goalYearlyCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalYearlyCountFinished)
-        checkStatisticsGoal(goalYearlyCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalYearlyCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalYearlyCountFinished, isVisible = true)
 
         // Overall
         // Goal time not finished
         scrollTo(goalOverallTimeNotFinished)
-        checkStatisticsGoal(goalOverallTimeNotFinished, "30$minuteString", "$goal - 40$minuteString")
+        checkStatisticsGoal(goalOverallTimeNotFinished, "30$minuteString", "$goal · 40$minuteString")
         checkStatisticsPercent(goalOverallTimeNotFinished, "75%")
         checkStatisticsMark(goalOverallTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalOverallTimeFinished)
-        checkStatisticsGoal(goalOverallTimeFinished, "30$minuteString", "$goal - 30$minuteString")
+        checkStatisticsGoal(goalOverallTimeFinished, "30$minuteString", "$goal · 30$minuteString")
         checkStatisticsMark(goalOverallTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalOverallCountNotFinished)
-        checkStatisticsGoal(goalOverallCountNotFinished, "3 Records", "$goal - 4 Records")
+        checkStatisticsGoal(goalOverallCountNotFinished, "3 Records", "$goal · 4 Records")
         checkStatisticsPercent(goalOverallCountNotFinished, "75%")
         checkStatisticsMark(goalOverallCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalOverallCountFinished)
-        checkStatisticsGoal(goalOverallCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalOverallCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalOverallCountFinished, isVisible = true)
     }
 
@@ -502,11 +502,11 @@ class GoalsTabTest : BaseUiTest() {
             ),
         )
 
-        val goalHint = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
-        val dailyGoalValue = "$goalHint - 10$minuteString"
-        val monthlyGoalValue = "$goalHint - 20$minuteString"
-        val yearlyGoalValue = "$goalHint - 30$minuteString"
-        val overallGoalValue = "$goalHint - 40$minuteString"
+        val goalHint = getString(coreR.string.change_record_type_goal_time_hint)
+        val dailyGoalValue = "$goalHint · 10$minuteString"
+        val monthlyGoalValue = "$goalHint · 20$minuteString"
+        val yearlyGoalValue = "$goalHint · 30$minuteString"
+        val overallGoalValue = "$goalHint · 40$minuteString"
 
         val startOfDayShift = runBlocking { prefsInteractor.getStartOfDayShift() }
         val firstDayOfWeek = runBlocking { prefsInteractor.getFirstDayOfWeek() }
@@ -534,7 +534,7 @@ class GoalsTabTest : BaseUiTest() {
             val titleMatcher = allOf(withId(baseR.id.tvHintItemText), withText(title))
             tryAction { scrollRecyclerToView(goalsR.id.rvGoalsList, titleMatcher) }
             checkViewIsDisplayed(titleMatcher)
-            scrollTo(typeName, hasDescendant(withText(goal)))
+            scrollTo(typeName, hasDescendant(withSubstring(goal)))
             checkStatisticsGoal(typeName, current, goal)
         }
 

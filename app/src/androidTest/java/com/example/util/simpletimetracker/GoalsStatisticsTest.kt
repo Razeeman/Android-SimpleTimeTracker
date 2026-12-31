@@ -14,6 +14,7 @@ import com.example.util.simpletimetracker.GoalsTestUtils.checkNoStatisticsGoal
 import com.example.util.simpletimetracker.GoalsTestUtils.checkStatisticsGoal
 import com.example.util.simpletimetracker.GoalsTestUtils.checkStatisticsMark
 import com.example.util.simpletimetracker.GoalsTestUtils.checkStatisticsPercent
+import com.example.util.simpletimetracker.GoalsTestUtils.checkStatisticsStatus
 import com.example.util.simpletimetracker.GoalsTestUtils.durationInSeconds
 import com.example.util.simpletimetracker.GoalsTestUtils.getDailyCountGoal
 import com.example.util.simpletimetracker.GoalsTestUtils.getDailyCountGoalCategory
@@ -45,6 +46,8 @@ import com.example.util.simpletimetracker.GoalsTestUtils.getYearlyCountGoalTag
 import com.example.util.simpletimetracker.GoalsTestUtils.getYearlyDurationGoal
 import com.example.util.simpletimetracker.GoalsTestUtils.getYearlyDurationGoalCategory
 import com.example.util.simpletimetracker.GoalsTestUtils.getYearlyDurationGoalTag
+import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
+import com.example.util.simpletimetracker.feature_views.GoalCheckmarkView.CheckState
 import com.example.util.simpletimetracker.utils.BaseUiTest
 import com.example.util.simpletimetracker.utils.NavUtils
 import com.example.util.simpletimetracker.utils.checkViewIsDisplayed
@@ -69,7 +72,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun dailyGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinished"
         val goalTimeFinished = "goalTimeFinished"
@@ -117,24 +120,27 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "10$minuteString", "$goal - 40$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "10$minuteString", "$goal · 40$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "25%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
+        checkStatisticsStatus(goalTimeNotFinished, "30$minuteString", CheckState.GOAL_NOT_REACHED)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "10$minuteString", "$goal - 10$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "10$minuteString", "$goal · 10$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
+        val reached = getString(coreR.string.notification_goal_time_description)
+        checkStatisticsStatus(goalTimeFinished, reached, CheckState.GOAL_REACHED)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "1 Record", "$goal - 4 Records")
+        checkStatisticsGoal(goalCountNotFinished, "1 Record", "$goal · 4 Records")
         checkStatisticsPercent(goalCountNotFinished, "25%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "3 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "3 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -143,8 +149,30 @@ class GoalsStatisticsTest : BaseUiTest() {
     }
 
     @Test
+    fun dailyLimits() {
+        val atLimit = "At daily limit"
+        val overLimit = "Over daily limit"
+        val limit = getDailyDurationGoal(durationInSeconds).copy(subtype = RecordTypeGoal.Subtype.Limit)
+        testUtils.addActivity(atLimit, goals = listOf(limit))
+        testUtils.addActivity(overLimit, goals = listOf(limit.copy(type = RecordTypeGoal.Type.Duration(300))))
+        addRecords(testUtils, atLimit)
+        addRecords(testUtils, overLimit)
+
+        NavUtils.openStatisticsScreen()
+        scrollTo(atLimit)
+        checkStatisticsPercent(atLimit, "100%")
+        val label = getString(coreR.string.goal_card_at_limit)
+        checkStatisticsStatus(atLimit, label, CheckState.LIMIT_NOT_REACHED)
+
+        scrollTo(overLimit)
+        checkStatisticsPercent(overLimit, "200%")
+        val reached = getString(coreR.string.notification_limit_time_description)
+        checkStatisticsStatus(overLimit, reached, CheckState.LIMIT_REACHED)
+    }
+
+    @Test
     fun weeklyGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinished"
         val goalTimeFinished = "goalTimeFinished"
@@ -194,24 +222,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "20$minuteString", "$goal - 40$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "20$minuteString", "$goal · 40$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "50%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "20$minuteString", "$goal - 10$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "20$minuteString", "$goal · 10$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "2 Records", "$goal - 4 Records")
+        checkStatisticsGoal(goalCountNotFinished, "2 Records", "$goal · 4 Records")
         checkStatisticsPercent(goalCountNotFinished, "50%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "4 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "4 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -221,7 +249,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun monthlyGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinished"
         val goalTimeFinished = "goalTimeFinished"
@@ -271,24 +299,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "30$minuteString", "$goal - 40$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "30$minuteString", "$goal · 40$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "75%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "30$minuteString", "$goal - 10$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "30$minuteString", "$goal · 10$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "3 Records", "$goal - 4 Records")
+        checkStatisticsGoal(goalCountNotFinished, "3 Records", "$goal · 4 Records")
         checkStatisticsPercent(goalCountNotFinished, "75%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -298,7 +326,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun yearlyGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinished"
         val goalTimeFinished = "goalTimeFinished"
@@ -348,24 +376,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "30$minuteString", "$goal - 40$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "30$minuteString", "$goal · 40$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "75%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "30$minuteString", "$goal - 10$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "30$minuteString", "$goal · 10$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "3 Records", "$goal - 4 Records")
+        checkStatisticsGoal(goalCountNotFinished, "3 Records", "$goal · 4 Records")
         checkStatisticsPercent(goalCountNotFinished, "75%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -375,7 +403,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun overallGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinished"
         val goalTimeFinished = "goalTimeFinished"
@@ -425,24 +453,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "30$minuteString", "$goal - 40$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "30$minuteString", "$goal · 40$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "75%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "30$minuteString", "$goal - 30$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "30$minuteString", "$goal · 30$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "3 Records", "$goal - 4 Records")
+        checkStatisticsGoal(goalCountNotFinished, "3 Records", "$goal · 4 Records")
         checkStatisticsPercent(goalCountNotFinished, "75%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -452,7 +480,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun dailyCategoryGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinished"
         val goalTimeFinished = "goalTimeFinished"
@@ -547,24 +575,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "20$minuteString", "$goal - 1$hourString 20$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "20$minuteString", "$goal · 1$hourString 20$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "25%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "20$minuteString", "$goal - 20$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "20$minuteString", "$goal · 20$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "2 Records", "$goal - 8 Records")
+        checkStatisticsGoal(goalCountNotFinished, "2 Records", "$goal · 8 Records")
         checkStatisticsPercent(goalCountNotFinished, "25%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "3 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "3 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -574,7 +602,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun weeklyCategoryGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinished"
         val goalTimeFinished = "goalTimeFinished"
@@ -671,24 +699,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "40$minuteString", "$goal - 1$hourString 20$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "40$minuteString", "$goal · 1$hourString 20$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "50%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "40$minuteString", "$goal - 20$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "40$minuteString", "$goal · 20$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "4 Records", "$goal - 8 Records")
+        checkStatisticsGoal(goalCountNotFinished, "4 Records", "$goal · 8 Records")
         checkStatisticsPercent(goalCountNotFinished, "50%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "4 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "4 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -698,7 +726,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun monthlyCategoryGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinished"
         val goalTimeFinished = "goalTimeFinished"
@@ -795,24 +823,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal - 1$hourString 20$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal · 1$hourString 20$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "75%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal - 20$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal · 20$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal - 8 Records")
+        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal · 8 Records")
         checkStatisticsPercent(goalCountNotFinished, "75%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -822,7 +850,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun yearlyCategoryGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinished"
         val goalTimeFinished = "goalTimeFinished"
@@ -919,24 +947,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal - 1$hourString 20$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal · 1$hourString 20$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "75%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal - 20$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal · 20$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal - 8 Records")
+        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal · 8 Records")
         checkStatisticsPercent(goalCountNotFinished, "75%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -946,7 +974,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun overallCategoryGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinished"
         val goalTimeFinished = "goalTimeFinished"
@@ -1043,24 +1071,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal - 1$hourString 20$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal · 1$hourString 20$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "75%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal - 20$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal · 20$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal - 8 Records")
+        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal · 8 Records")
         checkStatisticsPercent(goalCountNotFinished, "75%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -1070,7 +1098,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun dailyTagGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinishedTag"
         val goalTimeFinished = "goalTimeFinishedTag"
@@ -1143,24 +1171,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "20$minuteString", "$goal - 1$hourString 20$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "20$minuteString", "$goal · 1$hourString 20$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "25%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "20$minuteString", "$goal - 20$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "20$minuteString", "$goal · 20$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "2 Records", "$goal - 8 Records")
+        checkStatisticsGoal(goalCountNotFinished, "2 Records", "$goal · 8 Records")
         checkStatisticsPercent(goalCountNotFinished, "25%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "3 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "3 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -1170,7 +1198,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun weeklyTagGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinishedTag"
         val goalTimeFinished = "goalTimeFinishedTag"
@@ -1245,24 +1273,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "40$minuteString", "$goal - 1$hourString 20$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "40$minuteString", "$goal · 1$hourString 20$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "50%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "40$minuteString", "$goal - 20$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "40$minuteString", "$goal · 20$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "4 Records", "$goal - 8 Records")
+        checkStatisticsGoal(goalCountNotFinished, "4 Records", "$goal · 8 Records")
         checkStatisticsPercent(goalCountNotFinished, "50%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "4 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "4 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -1272,7 +1300,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun monthlyTagGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinishedTag"
         val goalTimeFinished = "goalTimeFinishedTag"
@@ -1347,24 +1375,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal - 1$hourString 20$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal · 1$hourString 20$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "75%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal - 20$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal · 20$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal - 8 Records")
+        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal · 8 Records")
         checkStatisticsPercent(goalCountNotFinished, "75%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -1374,7 +1402,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun yearlyTagGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinishedTag"
         val goalTimeFinished = "goalTimeFinishedTag"
@@ -1449,24 +1477,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal - 1$hourString 20$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal · 1$hourString 20$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "75%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal - 20$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal · 20$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal - 8 Records")
+        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal · 8 Records")
         checkStatisticsPercent(goalCountNotFinished, "75%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals
@@ -1476,7 +1504,7 @@ class GoalsStatisticsTest : BaseUiTest() {
 
     @Test
     fun overallTagGoal() {
-        val goal = getString(coreR.string.change_record_type_goal_time_hint).lowercase()
+        val goal = getString(coreR.string.change_record_type_goal_time_hint)
 
         val goalTimeNotFinished = "goalTimeNotFinishedTag"
         val goalTimeFinished = "goalTimeFinishedTag"
@@ -1551,24 +1579,24 @@ class GoalsStatisticsTest : BaseUiTest() {
 
         // Goal time not finished
         scrollTo(goalTimeNotFinished)
-        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal - 1$hourString 20$minuteString")
+        checkStatisticsGoal(goalTimeNotFinished, "1$hourString 0$minuteString", "$goal · 1$hourString 20$minuteString")
         checkStatisticsPercent(goalTimeNotFinished, "75%")
         checkStatisticsMark(goalTimeNotFinished, isVisible = false)
 
         // Goal time finished
         scrollTo(goalTimeFinished)
-        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal - 20$minuteString")
+        checkStatisticsGoal(goalTimeFinished, "1$hourString 0$minuteString", "$goal · 20$minuteString")
         checkStatisticsMark(goalTimeFinished, isVisible = true)
 
         // Goal count not finished
         scrollTo(goalCountNotFinished)
-        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal - 8 Records")
+        checkStatisticsGoal(goalCountNotFinished, "6 Records", "$goal · 8 Records")
         checkStatisticsPercent(goalCountNotFinished, "75%")
         checkStatisticsMark(goalCountNotFinished, isVisible = false)
 
         // Goal count finished
         scrollTo(goalCountFinished)
-        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal - 3 Records")
+        checkStatisticsGoal(goalCountFinished, "5 Records", "$goal · 3 Records")
         checkStatisticsMark(goalCountFinished, isVisible = true)
 
         // Other goals

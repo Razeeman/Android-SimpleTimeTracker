@@ -1,16 +1,20 @@
 package com.example.util.simpletimetracker.feature_views
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
 import android.util.AttributeSet
 import android.widget.RelativeLayout
-import com.example.util.simpletimetracker.feature_views.ColorUtils.normalizeLightness
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.view.isInvisible
 import com.example.util.simpletimetracker.feature_views.GoalCheckmarkView.CheckState
 import com.example.util.simpletimetracker.feature_views.databinding.StatisticsGoalViewLayoutBinding
 import com.example.util.simpletimetracker.feature_views.extension.layoutInflater
-import com.example.util.simpletimetracker.feature_views.extension.setTextOptional
+import com.example.util.simpletimetracker.feature_views.extension.setImageSpan
+import com.example.util.simpletimetracker.feature_views.extension.toSpannableString
 import com.example.util.simpletimetracker.feature_views.extension.visible
 import com.example.util.simpletimetracker.feature_views.viewData.RecordTypeIcon
+import androidx.core.content.withStyledAttributes
 
 class StatisticsGoalView @JvmOverloads constructor(
     context: Context,
@@ -33,14 +37,20 @@ class StatisticsGoalView @JvmOverloads constructor(
     var itemColor: Int = Color.BLACK
         set(value) {
             field = value
-            binding.containerStatisticsGoalItem.setCardBackgroundColor(value)
-            setDividerColor()
+            binding.containerStatisticsGoalItemIcon.setCardBackgroundColor(value)
+            binding.progressStatisticsGoalItem.setIndicatorColor(value)
         }
 
-    var itemEstimate: String? = null
+    var itemRemaining: String = ""
         set(value) {
             field = value
-            binding.tvStatisticsGoalItemEstimate.setTextOptional(value)
+            binding.tvStatisticsGoalItemRemaining.text = value
+        }
+
+    var itemProgress: Int = 0
+        set(value) {
+            field = value
+            binding.progressStatisticsGoalItem.progress = value
         }
 
     var itemIcon: RecordTypeIcon = RecordTypeIcon.Image(0)
@@ -51,36 +61,51 @@ class StatisticsGoalView @JvmOverloads constructor(
 
     var itemIconVisible: Boolean = false
         set(value) {
-            binding.ivStatisticsGoalItemIcon.visible = value
+            binding.ivStatisticsGoalItemIcon.isInvisible = !value
             field = value
-        }
-
-    var itemGoalCurrent: String = ""
-        set(value) {
-            binding.tvStatisticsGoalItemCurrent.text = value
-            field = value
-        }
-
-    var itemGoal: String = ""
-        set(value) {
-            binding.tvStatisticsGoalItemGoal.text = value
-            field = value
-        }
-
-    var itemGoalPercent: String = ""
-        set(value) {
-            field = value
-            binding.tvStatisticsGoalItemPercent.text = value
         }
 
     var itemGoalState: CheckState = CheckState.HIDDEN
         set(value) {
             field = value
-            binding.ivStatisticsGoalItemCheck.itemCheckState = value
+            with(binding.ivStatisticsGoalItemCheck) {
+                itemCheckState = value
+                visible = value != CheckState.GOAL_NOT_REACHED && value != CheckState.HIDDEN
+            }
         }
 
     init {
         initAttrs(context, attrs, defStyleAttr)
+    }
+
+    @SuppressLint("SetTextI18n")
+    fun setCurrentValue(current: String, percent: String) {
+        binding.tvStatisticsGoalItemCurrent.text = "$current · $percent"
+    }
+
+    @SuppressLint("SetTextI18n")
+    fun setGoalTarget(target: String, estimate: String?) {
+        val label = binding.tvStatisticsGoalItemGoal
+        if (estimate.isNullOrBlank()) {
+            label.text = target
+            return
+        }
+
+        val clock = AppCompatResources.getDrawable(context, R.drawable.ic_access_time_24px)?.mutate()
+        if (clock == null) {
+            label.text = "$target · $estimate"
+            return
+        }
+
+        clock.setTint(label.currentTextColor)
+        val prefix = "$target · "
+        label.text = "${prefix}\u00A0\u00A0$estimate".toSpannableString().setImageSpan(
+            start = prefix.length,
+            length = 1,
+            drawable = clock,
+            sizeDp = 14,
+            isCentered = true,
+        )
     }
 
     private fun initAttrs(
@@ -88,8 +113,13 @@ class StatisticsGoalView @JvmOverloads constructor(
         attrs: AttributeSet?,
         defStyleAttr: Int,
     ) {
-        context.obtainStyledAttributes(attrs, R.styleable.StatisticsGoalView, defStyleAttr, 0)
-            .run {
+        context
+            .withStyledAttributes(
+                attrs,
+                R.styleable.StatisticsGoalView,
+                defStyleAttr,
+                0,
+            ) {
                 if (hasValue(R.styleable.StatisticsGoalView_itemName)) {
                     itemName = getString(R.styleable.StatisticsGoalView_itemName).orEmpty()
                 }
@@ -112,16 +142,14 @@ class StatisticsGoalView @JvmOverloads constructor(
                     itemIconVisible = getBoolean(R.styleable.StatisticsGoalView_itemIconVisible, false)
                 }
 
-                if (hasValue(R.styleable.StatisticsGoalView_itemGoalCurrent)) {
-                    itemGoalCurrent = getString(R.styleable.StatisticsGoalView_itemGoalCurrent).orEmpty()
-                }
-
                 if (hasValue(R.styleable.StatisticsGoalView_itemGoal)) {
-                    itemGoal = getString(R.styleable.StatisticsGoalView_itemGoal).orEmpty()
+                    setGoalTarget(getString(R.styleable.StatisticsGoalView_itemGoal).orEmpty(), null)
                 }
 
-                if (hasValue(R.styleable.StatisticsGoalView_itemGoalPercent)) {
-                    itemGoalPercent = getString(R.styleable.StatisticsGoalView_itemGoalPercent).orEmpty()
+                if (hasValue(R.styleable.StatisticsGoalView_itemGoalCurrent)) {
+                    val current = getString(R.styleable.StatisticsGoalView_itemGoalCurrent).orEmpty()
+                    val percent = getString(R.styleable.StatisticsGoalView_itemGoalPercent).orEmpty()
+                    setCurrentValue(current, percent)
                 }
 
                 if (hasValue(R.styleable.StatisticsGoalView_itemCheckState)) {
@@ -130,13 +158,6 @@ class StatisticsGoalView @JvmOverloads constructor(
                         CheckState.HIDDEN.value,
                     ).let(CheckState.Companion::fromValue)
                 }
-
-                recycle()
             }
-    }
-
-    private fun setDividerColor() {
-        normalizeLightness(itemColor)
-            .let(binding.dividerStatisticsGoalPercent::setBackgroundColor)
     }
 }

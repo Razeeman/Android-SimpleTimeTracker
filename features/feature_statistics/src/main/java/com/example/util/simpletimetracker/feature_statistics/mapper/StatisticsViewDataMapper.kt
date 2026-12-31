@@ -4,6 +4,7 @@ import android.text.SpannableStringBuilder
 import com.example.util.simpletimetracker.core.repo.ResourceRepo
 import com.example.util.simpletimetracker.feature_base_adapter.ViewHolderType
 import com.example.util.simpletimetracker.feature_base_adapter.empty.EmptyViewData
+import com.example.util.simpletimetracker.feature_base_adapter.header.HeaderViewData
 import com.example.util.simpletimetracker.feature_base_adapter.hint.HintViewData
 import com.example.util.simpletimetracker.feature_base_adapter.hintBig.HintBigViewData
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.StatisticsViewData
@@ -73,9 +74,12 @@ class StatisticsViewDataMapper @Inject constructor(
         )
     }
 
-    fun mapToGoalHint(): ViewHolderType {
-        return HintViewData(
-            text = R.string.change_record_type_goal_time_hint.let(resourceRepo::getString),
+    fun mapToGoalsHeader(): ViewHolderType {
+        return HeaderViewData(
+            section = GoalsHeader,
+            text = resourceRepo.getString(R.string.statistics_detail_section_goals),
         )
     }
+
+    private object GoalsHeader : HeaderViewData.Section
 }

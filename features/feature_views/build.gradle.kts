@@ -15,6 +15,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":resources"))
+
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.recyclerView)
     implementation(libs.androidx.constraintLayout)

@@ -47,6 +47,13 @@ class GoalViewDataMapper @Inject constructor(
         }.let(resourceRepo::getString)
     }
 
+    fun mapReachedDescription(subtype: RecordTypeGoal.Subtype): String {
+        return when (subtype) {
+            is RecordTypeGoal.Subtype.Goal -> R.string.notification_goal_time_description
+            is RecordTypeGoal.Subtype.Limit -> R.string.notification_limit_time_description
+        }.let(resourceRepo::getString)
+    }
+
     fun mapForTimer(
         goals: List<RecordTypeGoal>,
         currentDuration: Long,
@@ -254,14 +261,6 @@ class GoalViewDataMapper @Inject constructor(
         estimate: Estimate?,
         useMilitaryTime: Boolean,
     ): StatisticsGoalViewData.Goal {
-        fun mapDuration(goalValue: Long): String {
-            return mapDuration(
-                goalValue = goalValue,
-                showSeconds = showSeconds,
-                durationFormat = durationFormat,
-            )
-        }
-
         val goalValue = goal.adjustedValue
         val current = when (goal.type) {
             is RecordTypeGoal.Type.Duration -> statistics?.data?.duration.orZero()
@@ -281,16 +280,23 @@ class GoalViewDataMapper @Inject constructor(
                 is RecordTypeGoal.Subtype.Limit -> GoalCheckmarkView.CheckState.LIMIT_NOT_REACHED
             }
         }
-        val (currentValueString, goalValueString) = when (goal.type) {
-            is RecordTypeGoal.Type.Duration -> {
-                mapDuration(current) to mapDuration(goalValue)
-            }
-            is RecordTypeGoal.Type.Count -> {
-                mapCount(current) to mapCount(goalValue)
+        fun formatValue(value: Long, showSeconds: Boolean): String {
+            return when (goal.type) {
+                is RecordTypeGoal.Type.Duration -> mapDuration(value, showSeconds, durationFormat)
+                is RecordTypeGoal.Type.Count -> mapCount(value)
             }
         }
-        val goalHint = mapSubtype(goalSubtype).lowercase()
-        val goalString = "$goalHint - $goalValueString"
+
+        val difference = goalValue - current
+        val remaining = when {
+            isReached -> mapReachedDescription(goalSubtype)
+            difference == 0L -> resourceRepo.getString(R.string.goal_card_at_limit)
+            else -> formatValue(difference, showSeconds || difference < 60_000L)
+        }
+        val target = when (val type = goal.type) {
+            is RecordTypeGoal.Type.Duration -> timeMapper.formatDuration(type.value)
+            is RecordTypeGoal.Type.Count -> mapCount(type.value)
+        }
         val goalPercent = if (goalValue == 0L) {
             0
         } else {
@@ -298,8 +304,9 @@ class GoalViewDataMapper @Inject constructor(
         }
 
         return StatisticsGoalViewData.Goal(
-            goalCurrent = currentValueString,
-            goal = goalString,
+            remaining = remaining,
+            goalCurrent = formatValue(current, showSeconds),
+            goal = "${mapSubtype(goalSubtype)} · $target",
             goalPercent = formatGoalPercent(goalPercent),
             goalState = goalState,
             percent = goalPercent,
@@ -314,20 +321,20 @@ class GoalViewDataMapper @Inject constructor(
         estimate: Estimate?,
         useMilitaryTime: Boolean,
     ): String? {
-        val value = when (estimate) {
-            null -> return null
+        return when (estimate) {
+            null -> null
             is Estimate.NotReached -> {
                 resourceRepo.getString(R.string.goal_estimate_not_reached)
             }
             is Estimate.Completion -> {
-                timeMapper.formatCompletionTime(
+                val time = timeMapper.formatCompletionTime(
                     time = estimate.timestamp,
                     currentTimestamp = estimate.currentTimestamp,
                     useMilitaryTime = useMilitaryTime,
                 )
+                resourceRepo.getString(R.string.goal_card_estimate, time)
             }
         }
-        return resourceRepo.getString(R.string.goal_estimate) + " " + value
     }
 
     private fun mapDuration(
