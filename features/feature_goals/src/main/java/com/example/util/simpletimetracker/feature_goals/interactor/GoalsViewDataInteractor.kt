@@ -123,7 +123,16 @@ class GoalsViewDataInteractor @Inject constructor(
                 startOfDayShift = setup.startOfDayShift,
                 firstDayOfWeek = setup.firstDayOfWeek,
             )
-            listOf(HintViewData(title)) + cards
+            val count = resourceRepo.getString(
+                R.string.goals_completed_count,
+                data.progress.checked,
+                data.progress.total,
+            )
+            val hint = HintViewData(
+                text = "$title · $count".uppercase(),
+                gravity = HintViewData.Gravity.START,
+            )
+            listOf(hint) + cards
         }
         RangeViewData(
             items = items,
@@ -141,8 +150,9 @@ class GoalsViewDataInteractor @Inject constructor(
         val goalsForRange = setup.goals.filter { it.range == goalRange }
         if (goalsForRange.isEmpty()) {
             return RangeResult(
+                rangeLength = rangeLength,
                 items = emptyList(),
-                dailyProgress = null,
+                progress = WidgetData.Progress(checked = 0, total = 0),
                 hasHiddenFinishedGoals = false,
             )
         }
@@ -218,7 +228,9 @@ class GoalsViewDataInteractor @Inject constructor(
 
         WidgetData(
             items = ranges.flatMap { it.items },
-            dailyProgress = ranges.firstNotNullOfOrNull { it.dailyProgress },
+            dailyProgress = ranges
+                .firstOrNull { it.rangeLength == RangeLength.Day }
+                ?.progress?.takeIf { it.total > 0 },
             emptyMessage = message,
             date = date,
         )
@@ -298,20 +310,13 @@ class GoalsViewDataInteractor @Inject constructor(
                 holders.keys.flatMap { id -> byOwner[id].orEmpty().sortedBy { it.goal.id } }
             }
         }
-        val dailyProgress = if (
-            rangeLength == RangeLength.Day &&
-            allItems.isNotEmpty()
-        ) {
-            WidgetData.DailyProgress(
-                checked = allItems.count {
-                    it.card.goal.goalState == GoalCheckmarkView.CheckState.GOAL_REACHED ||
-                        it.card.goal.goalState == GoalCheckmarkView.CheckState.LIMIT_NOT_REACHED
-                },
-                total = allItems.size,
-            )
-        } else {
-            null
-        }
+        val progress = WidgetData.Progress(
+            checked = allItems.count {
+                it.card.goal.goalState == GoalCheckmarkView.CheckState.GOAL_REACHED ||
+                    it.card.goal.goalState == GoalCheckmarkView.CheckState.LIMIT_NOT_REACHED
+            },
+            total = allItems.size,
+        )
         val items = if (setup.hideFinishedGoals) {
             allItems.filterNot {
                 it.card.goal.goalState == GoalCheckmarkView.CheckState.GOAL_REACHED
@@ -320,8 +325,9 @@ class GoalsViewDataInteractor @Inject constructor(
             allItems
         }
         return RangeResult(
+            rangeLength = rangeLength,
             items = items,
-            dailyProgress = dailyProgress,
+            progress = progress,
             hasHiddenFinishedGoals = items.size < allItems.size,
         )
     }
@@ -354,12 +360,12 @@ class GoalsViewDataInteractor @Inject constructor(
 
     data class WidgetData(
         val items: List<Item>,
-        val dailyProgress: DailyProgress?,
+        val dailyProgress: Progress?,
         val emptyMessage: String,
         val date: String,
     ) {
 
-        data class DailyProgress(
+        data class Progress(
             val checked: Int,
             val total: Int,
         )
@@ -374,8 +380,9 @@ class GoalsViewDataInteractor @Inject constructor(
     }
 
     private data class RangeResult(
+        val rangeLength: RangeLength,
         val items: List<WidgetData.Item>,
-        val dailyProgress: WidgetData.DailyProgress?,
+        val progress: WidgetData.Progress,
         val hasHiddenFinishedGoals: Boolean,
     )
 }

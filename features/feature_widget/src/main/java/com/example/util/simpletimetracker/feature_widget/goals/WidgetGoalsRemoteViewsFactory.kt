@@ -80,7 +80,7 @@ class WidgetGoalsRemoteViewsFactory @Inject constructor(
             data.date
         } else {
             val count = resourceRepo.getString(
-                R.string.widget_goals_page_count,
+                R.string.goals_completed_count,
                 dailyProgress.checked,
                 dailyProgress.total,
             )

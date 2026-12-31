@@ -56,7 +56,6 @@ class GoalsFragment :
     private val goalsAdapter: BaseRecyclerAdapter by lazy {
         BaseRecyclerAdapter(
             createLoaderAdapterDelegate(),
-            // TODO GOAL change hint to header and add completed goal count like 1/7
             createHintAdapterDelegate(),
             createHintBigAdapterDelegate(),
             createStatisticsGoalAdapterDelegate(viewModel::onGoalClick),
