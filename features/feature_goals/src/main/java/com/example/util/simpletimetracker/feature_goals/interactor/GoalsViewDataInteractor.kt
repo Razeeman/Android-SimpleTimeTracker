@@ -142,6 +142,7 @@ class GoalsViewDataInteractor @Inject constructor(
         if (goalsForRange.isEmpty()) {
             return RangeResult(
                 items = emptyList(),
+                dailyProgress = null,
                 hasHiddenFinishedGoals = false,
             )
         }
@@ -217,6 +218,7 @@ class GoalsViewDataInteractor @Inject constructor(
 
         WidgetData(
             items = ranges.flatMap { it.items },
+            dailyProgress = ranges.firstNotNullOfOrNull { it.dailyProgress },
             emptyMessage = message,
             date = date,
         )
@@ -296,6 +298,20 @@ class GoalsViewDataInteractor @Inject constructor(
                 holders.keys.flatMap { id -> byOwner[id].orEmpty().sortedBy { it.goal.id } }
             }
         }
+        val dailyProgress = if (
+            rangeLength == RangeLength.Day &&
+            allItems.isNotEmpty()
+        ) {
+            WidgetData.DailyProgress(
+                checked = allItems.count {
+                    it.card.goal.goalState == GoalCheckmarkView.CheckState.GOAL_REACHED ||
+                        it.card.goal.goalState == GoalCheckmarkView.CheckState.LIMIT_NOT_REACHED
+                },
+                total = allItems.size,
+            )
+        } else {
+            null
+        }
         val items = if (setup.hideFinishedGoals) {
             allItems.filterNot {
                 it.card.goal.goalState == GoalCheckmarkView.CheckState.GOAL_REACHED
@@ -305,6 +321,7 @@ class GoalsViewDataInteractor @Inject constructor(
         }
         return RangeResult(
             items = items,
+            dailyProgress = dailyProgress,
             hasHiddenFinishedGoals = items.size < allItems.size,
         )
     }
@@ -337,9 +354,15 @@ class GoalsViewDataInteractor @Inject constructor(
 
     data class WidgetData(
         val items: List<Item>,
+        val dailyProgress: DailyProgress?,
         val emptyMessage: String,
         val date: String,
     ) {
+
+        data class DailyProgress(
+            val checked: Int,
+            val total: Int,
+        )
 
         data class Item(
             val card: StatisticsGoalViewData,
@@ -352,6 +375,7 @@ class GoalsViewDataInteractor @Inject constructor(
 
     private data class RangeResult(
         val items: List<WidgetData.Item>,
+        val dailyProgress: WidgetData.DailyProgress?,
         val hasHiddenFinishedGoals: Boolean,
     )
 }

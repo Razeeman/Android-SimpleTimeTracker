@@ -20,7 +20,6 @@ import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_KEY
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
 import com.example.util.simpletimetracker.feature_base_adapter.statisticsGoal.bindGoal
 import com.example.util.simpletimetracker.feature_goals.interactor.GoalsViewDataInteractor.WidgetData
-import com.example.util.simpletimetracker.feature_views.GoalCheckmarkView.CheckState
 import com.example.util.simpletimetracker.feature_views.StatisticsGoalView
 import com.example.util.simpletimetracker.feature_views.WidgetGoalCard
 import com.example.util.simpletimetracker.feature_views.extension.dpToPx
@@ -76,18 +75,14 @@ class WidgetGoalsRemoteViewsFactory @Inject constructor(
             ((100 - transparency) * 2.55).roundToInt(),
         )
         views.setOnClickPendingIntent(R.id.btnRefresh, getClickIntent(id, ACTION_REFRESH))
-        val dailyGoals = data.items.filter { it.goal.range == RecordTypeGoal.Range.Daily }
-        val header = if (dailyGoals.isEmpty()) {
+        val dailyProgress = data.dailyProgress
+        val header = if (dailyProgress == null) {
             data.date
         } else {
-            val checkedCount = dailyGoals.count {
-                it.card.goal.goalState == CheckState.GOAL_REACHED ||
-                    it.card.goal.goalState == CheckState.LIMIT_NOT_REACHED
-            }
             val count = resourceRepo.getString(
                 R.string.widget_goals_page_count,
-                checkedCount,
-                dailyGoals.size,
+                dailyProgress.checked,
+                dailyProgress.total,
             )
             "${data.date} · ${rangeLabel(RecordTypeGoal.Range.Daily)} $count"
         }
