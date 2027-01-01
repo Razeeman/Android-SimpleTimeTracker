@@ -1,25 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!--  Ordered by first contribution  -->
     <string-array name="contributors">
-        <item>\@thehale Joseph Hale</item>
-        <item>\@Daksh777 Daksh P. Jain</item>
-        <item>\@Terrance</item>
-        <item>\@kantahrek</item>
         <item>\@gyrraf</item>
-        <item>\@preethamrn</item>
-        <item>\@erenmalkoc Eren Malkoç</item>
-        <item>\@Claniel</item>
-        <item>\@rec0de</item>
-        <item>\@Chris-Peralta Chris Peralta</item>
-        <item>\@adharsh Adharsh Babu</item>
-        <item>\@Space-FuCheng</item>
+        <item>\@sebastiankonieczek Sebastian Konieczek</item>
         <item>\@bahalbach Ben Halbach</item>
         <item>\@Zolax9</item>
         <item>\@Poussinou</item>
         <item>\@IlyaBizyaev Ilya Bizyaev</item>
-        <item>\@joshinils</item>
+        <item>\@preethamrn</item>
+        <item>\@rec0de</item>
         <item>\@JohnVeness John Veness</item>
+        <item>\@thehale Joseph Hale</item>
+        <item>\@kantahrek</item>
+        <item>\@Chris-Peralta Chris Peralta</item>
+        <item>\@joshinils</item>
+        <item>\@Terrance</item>
+        <item>\@Space-FuCheng</item>
+        <item>\@Daksh777 Daksh P. Jain</item>
+        <item>\@adharsh Adharsh Babu</item>
+        <item>\@erenmalkoc Eren Malkoç</item>
+        <item>\@Claniel</item>
+        <item>\@ShiroKSH Kushida</item>
     </string-array>
 
 </resources>
