@@ -177,8 +177,7 @@ class WidgetGoalsRemoteViewsFactory @Inject constructor(
         }
         val remaining = when (val estimate = item.estimate) {
             is Estimate.Completion -> timeSample(estimate.timestamp - estimate.currentTimestamp)
-            is Estimate.NotReached -> resourceRepo.getString(R.string.goal_estimate_not_reached)
-            null -> item.card.goal.remaining
+            is Estimate.NotReached, null -> item.card.goal.remaining
         }
         val target = "${rangeLabel(item.goal.range)} · ${item.card.goal.goal}"
         card.bind(
