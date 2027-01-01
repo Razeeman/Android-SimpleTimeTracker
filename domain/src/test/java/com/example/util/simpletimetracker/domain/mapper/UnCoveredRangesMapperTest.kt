@@ -145,6 +145,16 @@ class UnCoveredRangesMapperTest(
                 listOf(Range(5L, 8L)),
             ),
 
+            // Reversed segments crossing a boundary
+            arrayOf(
+                listOf(10L, 20L, listOf(Range(16L, 4L))),
+                listOf(Range(16L, 20L)),
+            ),
+            arrayOf(
+                listOf(10L, 20L, listOf(Range(26L, 14L))),
+                listOf(Range(10L, 14L)),
+            ),
+
             // Outside of range
             arrayOf(
                 listOf(10L, 20L, listOf(Range(5L, 6L))),

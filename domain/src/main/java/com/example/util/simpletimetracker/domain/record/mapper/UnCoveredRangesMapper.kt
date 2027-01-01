@@ -16,21 +16,15 @@ class UnCoveredRangesMapper @Inject constructor() {
     fun map(start: Long, end: Long, segments: List<Range>): List<Range> {
         if (start > end) return emptyList()
 
-        val n = segments.size
-
-        // Create a list to store starting and ending points
         // Segment start marked with false
         val points: MutableList<Pair<Long, Boolean>> = mutableListOf()
-        var secondIsHigher: Boolean
-        for (i in (0 until n)) {
-            // Ignore segments outside of range
-            if (segments[i].timeStarted < start && segments[i].timeEnded < start) continue
-            if (segments[i].timeStarted > end && segments[i].timeEnded > end) continue
+        for (segment in segments) {
+            val left = max(start, min(segment.timeStarted, segment.timeEnded))
+            val right = min(end, max(segment.timeStarted, segment.timeEnded))
+            if (left > right) continue
 
-            // Reverse segments if needed
-            secondIsHigher = segments[i].timeEnded > segments[i].timeStarted
-            points.add(max(start, segments[i].timeStarted) to !secondIsHigher)
-            points.add(min(end, segments[i].timeEnded) to secondIsHigher)
+            points.add(left to false)
+            points.add(right to true)
         }
 
         // Sorting all points by point value
