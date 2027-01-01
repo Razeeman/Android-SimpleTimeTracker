@@ -16,6 +16,11 @@ const val ACTION_EXTERNAL_STOP_LONGEST_ACTIVITY = "com.razeeman.util.simpletimet
 const val ACTION_EXTERNAL_RESTART_ACTIVITY = "com.razeeman.util.simpletimetracker.ACTION_RESTART_ACTIVITY"
 const val ACTION_EXTERNAL_ADD_RECORD = "com.razeeman.util.simpletimetracker.ACTION_ADD_RECORD"
 const val ACTION_EXTERNAL_CHANGE_RECORD = "com.razeeman.util.simpletimetracker.ACTION_CHANGE_RECORD"
+
+// Check for extended edits before sending them to an older comment-only receiver.
+const val ACTION_EXTERNAL_QUERY_RECORD_EDIT_SUPPORT = "com.razeeman.util.simpletimetracker.ACTION_QUERY_RECORD_EDIT_SUPPORT"
+const val ACTION_EXTERNAL_REMOVE_RECORD = "com.razeeman.util.simpletimetracker.ACTION_REMOVE_RECORD"
+
 const val ACTION_EXTERNAL_CREATE_RECORD_TAG = "com.razeeman.util.simpletimetracker.ACTION_CREATE_TAG"
 const val ACTION_EXTERNAL_AUTOMATIC_BACKUP = "com.razeeman.util.simpletimetracker.ACTION_EXTERNAL_AUTOMATIC_BACKUP"
 const val ACTION_EXTERNAL_AUTOMATIC_EXPORT = "com.razeeman.util.simpletimetracker.ACTION_EXTERNAL_AUTOMATIC_EXPORT"
@@ -33,6 +38,8 @@ val EXTERNAL_ACTIONS = setOf(
     ACTION_EXTERNAL_RESTART_ACTIVITY,
     ACTION_EXTERNAL_ADD_RECORD,
     ACTION_EXTERNAL_CHANGE_RECORD,
+    ACTION_EXTERNAL_QUERY_RECORD_EDIT_SUPPORT,
+    ACTION_EXTERNAL_REMOVE_RECORD,
     ACTION_EXTERNAL_CREATE_RECORD_TAG,
     ACTION_EXTERNAL_AUTOMATIC_BACKUP,
     ACTION_EXTERNAL_AUTOMATIC_EXPORT,
@@ -66,6 +73,8 @@ const val EXTRA_RECORD_TIME_ENDED = "extra_record_time_ended"
 const val EXTRA_RECORD_COMMENT_MODE = "extra_record_comment_mode" // set, append, prefix
 const val EXTRA_FIND_RECORD_MODE = "extra_find_record_mode" // current_or_last, current, last
 const val EXTRA_FIND_RECORD_WITH_ACTIVITY_NAME = "extra_find_record_with_activity_name"
+const val EXTRA_RECORD_ID = "extra_record_id"
+const val EXTRA_FIND_RECORD_TIME_STARTED = "extra_find_record_time_started" // acts only if it still starts then
 const val EXTRA_GOAL_TYPE = "extra_goal_type" // duration, count
 const val EXTRA_GOAL_VALUE = "extra_goal_value"
 const val EXTRA_ANSWER_TYPE = "extra_answer_type" // simple, json

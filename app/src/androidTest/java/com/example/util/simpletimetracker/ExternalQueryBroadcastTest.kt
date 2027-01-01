@@ -203,7 +203,8 @@ class ExternalQueryBroadcastTest : BaseUiTest() {
             context,
             receiver,
             IntentFilter(responseAction),
-            ContextCompat.RECEIVER_NOT_EXPORTED,
+            // Listen like an external client because the response targets no specific package.
+            ContextCompat.RECEIVER_EXPORTED,
         )
         try {
             Intent(queryAction).apply {

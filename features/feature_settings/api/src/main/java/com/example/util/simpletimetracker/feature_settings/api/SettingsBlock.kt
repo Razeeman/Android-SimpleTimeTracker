@@ -98,6 +98,7 @@ enum class SettingsBlock {
     AdditionalAutomatedTracking,
     AdditionalSendEvents,
     AdditionalReceiveQueries,
+    AdditionalAllowRecordEdits,
     AdditionalAutomatedTrackingHelp,
     AdditionalDataEdit,
     AdditionalComplexRules,
