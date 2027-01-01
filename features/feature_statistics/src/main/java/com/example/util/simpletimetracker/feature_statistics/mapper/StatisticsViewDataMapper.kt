@@ -8,6 +8,7 @@ import com.example.util.simpletimetracker.feature_base_adapter.header.HeaderView
 import com.example.util.simpletimetracker.feature_base_adapter.hint.HintViewData
 import com.example.util.simpletimetracker.feature_base_adapter.hintBig.HintBigViewData
 import com.example.util.simpletimetracker.feature_base_adapter.statistics.StatisticsViewData
+import com.example.util.simpletimetracker.feature_base_adapter.statisticsGoal.StatisticsGoalViewData
 import com.example.util.simpletimetracker.feature_statistics.R
 import com.example.util.simpletimetracker.feature_statistics.adapter.StatisticsInfoViewData
 import com.example.util.simpletimetracker.feature_views.TransitionNames
@@ -74,10 +75,20 @@ class StatisticsViewDataMapper @Inject constructor(
         )
     }
 
-    fun mapToGoalsHeader(): ViewHolderType {
+    fun mapToGoalsHeader(
+        goals: List<StatisticsGoalViewData>,
+    ): ViewHolderType {
+        val title = resourceRepo.getString(
+            R.string.statistics_detail_section_goals,
+        )
+        val count = resourceRepo.getString(
+            R.string.goals_completed_count,
+            goals.count { it.goal.goalState.isChecked },
+            goals.size,
+        )
         return HeaderViewData(
             section = GoalsHeader,
-            text = resourceRepo.getString(R.string.statistics_detail_section_goals),
+            text = "$title · $count",
         )
     }
 

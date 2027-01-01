@@ -311,10 +311,7 @@ class GoalsViewDataInteractor @Inject constructor(
             }
         }
         val progress = WidgetData.Progress(
-            checked = allItems.count {
-                it.card.goal.goalState == GoalCheckmarkView.CheckState.GOAL_REACHED ||
-                    it.card.goal.goalState == GoalCheckmarkView.CheckState.LIMIT_NOT_REACHED
-            },
+            checked = allItems.count { it.card.goal.goalState.isChecked },
             total = allItems.size,
         )
         val items = if (setup.hideFinishedGoals) {

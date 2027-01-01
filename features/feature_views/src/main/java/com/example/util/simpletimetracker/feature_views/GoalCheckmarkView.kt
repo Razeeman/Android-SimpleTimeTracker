@@ -102,6 +102,9 @@ class GoalCheckmarkView @JvmOverloads constructor(
         LIMIT_REACHED(value = 4),
         ;
 
+        val isChecked: Boolean
+            get() = this == GOAL_REACHED || this == LIMIT_NOT_REACHED
+
         companion object {
             fun fromValue(value: Int): CheckState {
                 return CheckState.entries.firstOrNull {

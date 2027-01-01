@@ -199,7 +199,7 @@ class StatisticsViewDataInteractor @Inject constructor(
             }
             if (goalsList.isNotEmpty()) {
                 DividerViewData(1).let(result::add)
-                statisticsViewDataMapper.mapToGoalsHeader().let(result::add)
+                statisticsViewDataMapper.mapToGoalsHeader(goalsList).let(result::add)
                 goalsList.let(result::addAll)
             }
         }
