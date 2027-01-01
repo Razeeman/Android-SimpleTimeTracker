@@ -78,6 +78,10 @@ class TimeMapper @Inject constructor(
         DateTimePatternGenerator.getInstance(calendarLocale())
             .getBestPattern("yMMMM")
     }
+    private val shortMonthYearPattern by lazy {
+        DateTimePatternGenerator.getInstance(calendarLocale())
+            .getBestPattern("yMMM")
+    }
     private val narrowDayOfWeekNames by lazy {
         DateFormatSymbols(calendarLocale())
             .getWeekdays(DateFormatSymbols.FORMAT, DateFormatSymbols.NARROW)
@@ -321,6 +325,10 @@ class TimeMapper @Inject constructor(
 
     fun formatMonthYear(time: Long): String {
         return formatCalendarField(time, monthYearPattern)
+    }
+
+    fun formatShortMonthYear(time: Long): String {
+        return formatCalendarField(time, shortMonthYearPattern)
     }
 
     // 12.03

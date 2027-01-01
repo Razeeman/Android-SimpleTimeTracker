@@ -26,6 +26,7 @@ import com.example.util.simpletimetracker.feature_views.extension.pxToDp
 import com.example.util.simpletimetracker.feature_views.viewData.RecordTypeIcon
 import com.example.util.simpletimetracker.feature_widget.R
 import com.example.util.simpletimetracker.feature_widget.common.WidgetViewsHolder
+import com.example.util.simpletimetracker.feature_widget.statistics.customView.WidgetStatisticsChartView
 import com.example.util.simpletimetracker.feature_widget.statistics.interactor.WidgetStatisticsViewDataInteractor
 import com.example.util.simpletimetracker.navigation.Router
 import dagger.hilt.android.AndroidEntryPoint
@@ -109,7 +110,7 @@ class WidgetStatisticsChartProvider : AppWidgetProvider() {
     private suspend fun prepareView(
         context: Context,
         appWidgetId: Int,
-    ): View {
+    ): WidgetStatisticsChartView {
         val backgroundTransparency = prefsInteractor.getWidgetBackgroundTransparencyPercent()
 
         val data = widgetStatisticsViewDataInteractor.getViewData(
@@ -125,6 +126,7 @@ class WidgetStatisticsChartProvider : AppWidgetProvider() {
 
         return widgetViewsHolder.getStatisticsView(context).apply {
             setSegments(
+                header = data.header,
                 data = chart,
                 total = totalTracked,
                 backgroundAlpha = 1f - backgroundTransparency / 100f,
@@ -149,7 +151,7 @@ class WidgetStatisticsChartProvider : AppWidgetProvider() {
     private fun measureView(
         context: Context,
         options: Bundle,
-        view: View,
+        view: WidgetStatisticsChartView,
     ) {
         val defaultWidth = context.resources.getDimensionPixelSize(R.dimen.record_type_card_width)
         val defaultHeight = context.resources.getDimensionPixelSize(R.dimen.record_type_card_height)
@@ -166,7 +168,7 @@ class WidgetStatisticsChartProvider : AppWidgetProvider() {
         val imageView = entireView.findViewById<View>(R.id.ivWidgetBackground)
         width = imageView.measuredWidth
         height = imageView.measuredHeight
-        view.measureExactly(width = width, height = height)
+        view.measureForWidget(width = width, height = height)
     }
 
     private fun getPendingSelfIntent(

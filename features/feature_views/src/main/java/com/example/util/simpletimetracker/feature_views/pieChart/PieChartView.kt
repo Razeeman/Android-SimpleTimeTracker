@@ -111,7 +111,7 @@ class PieChartView @JvmOverloads constructor(
 
         val w = width.toFloat()
         val h = height.toFloat()
-        val r = height / 2f - 12
+        val r = height / 2f - SHADOW_INSET_PX
 
         drawShadow(canvas, w, h, r)
         drawSegments(canvas, w, h, r)
@@ -715,6 +715,8 @@ class PieChartView @JvmOverloads constructor(
 
     companion object {
         var disableAnimationsForTest: Boolean = false
+
+        const val SHADOW_INSET_PX = 12
 
         private var animateParticlesStartTime: Long = -1
         private var animateParticlesFrameTime: Long = -1

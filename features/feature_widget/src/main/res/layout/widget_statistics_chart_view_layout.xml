@@ -15,12 +15,33 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvWidgetStatisticsHeader"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/widget_refresh_touch_size"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="start|center_vertical"
+            android:paddingEnd="@dimen/widget_refresh_touch_size"
+            android:maxLines="1"
+            android:textAllCaps="true"
+            android:textColor="@color/textPrimaryDark"
+            android:textStyle="bold"
+            app:autoSizeMaxTextSize="13sp"
+            app:autoSizeMinTextSize="1sp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/widget_goals_preview_date"
+            tools:ignore="RtlSymmetry" />
+
         <com.example.util.simpletimetracker.feature_views.pieChart.PieChartView
             android:id="@+id/chartWidgetStatistics"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginVertical="4dp"
+            android:layout_height="0dp"
+            android:layout_marginHorizontal="4dp"
+            android:layout_marginBottom="2dp"
             app:dividerWidth="2dp"
             app:drawIcons="true"
             app:drawParticles="false"
@@ -28,16 +49,16 @@
             app:iconPadding="4.5dp"
             app:innerRadiusRatio="0.625"
             app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintWidth_percent="0.975"
+            app:layout_constraintTop_toBottomOf="@id/tvWidgetStatisticsHeader"
             tools:segmentCount="5" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvWidgetStatisticsEmpty"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:layout_margin="4dp"
             android:gravity="center"
             android:maxLines="2"
@@ -46,7 +67,11 @@
             android:textStyle="bold"
             app:autoSizeMaxTextSize="14sp"
             app:autoSizeMinTextSize="1sp"
-            app:autoSizeTextType="uniform" />
+            app:autoSizeTextType="uniform"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvWidgetStatisticsHeader" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/containerWidgetStatisticsTotal"

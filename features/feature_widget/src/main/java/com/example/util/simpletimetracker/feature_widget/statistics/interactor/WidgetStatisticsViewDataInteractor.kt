@@ -1,16 +1,21 @@
 package com.example.util.simpletimetracker.feature_widget.statistics.interactor
 
+import com.example.util.simpletimetracker.core.extension.shiftTimeStamp
 import com.example.util.simpletimetracker.core.interactor.StatisticsChartViewDataInteractor
 import com.example.util.simpletimetracker.core.interactor.StatisticsMediator
 import com.example.util.simpletimetracker.core.mapper.TimeMapper
+import com.example.util.simpletimetracker.core.repo.ResourceRepo
 import com.example.util.simpletimetracker.domain.category.interactor.CategoryInteractor
 import com.example.util.simpletimetracker.domain.category.model.Category
 import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
+import com.example.util.simpletimetracker.domain.record.model.Range
 import com.example.util.simpletimetracker.domain.recordTag.interactor.RecordTagInteractor
 import com.example.util.simpletimetracker.domain.recordTag.model.RecordTag
 import com.example.util.simpletimetracker.domain.recordType.interactor.RecordTypeInteractor
 import com.example.util.simpletimetracker.domain.recordType.model.RecordType
+import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
 import com.example.util.simpletimetracker.feature_views.pieChart.PiePortion
+import com.example.util.simpletimetracker.feature_widget.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -24,6 +29,7 @@ class WidgetStatisticsViewDataInteractor @Inject constructor(
     private val categoryInteractor: CategoryInteractor,
     private val recordTagInteractor: RecordTagInteractor,
     private val timeMapper: TimeMapper,
+    private val resourceRepo: ResourceRepo,
 ) {
 
     suspend fun getViewData(
@@ -76,14 +82,44 @@ class WidgetStatisticsViewDataInteractor @Inject constructor(
             durationFormat = durationFormat,
             showSeconds = showSeconds,
         )
+        val header = formatHeader(
+            rangeLength = rangeLength,
+            range = range,
+            startOfDayShift = startOfDayShift,
+        )
 
         Result(
+            header = header,
             chart = chart,
             total = total,
         )
     }
 
+    private fun formatHeader(
+        rangeLength: RangeLength,
+        range: Range,
+        startOfDayShift: Long,
+    ): String {
+        val shift = if (rangeLength is RangeLength.Custom) 0L else -startOfDayShift
+        val start = range.timeStarted.shiftTimeStamp(shift)
+        return when (rangeLength) {
+            is RangeLength.All -> resourceRepo.getString(R.string.range_overall)
+            is RangeLength.Day -> timeMapper.formatDayDate(start)
+            is RangeLength.Month -> timeMapper.formatShortMonthYear(start)
+            is RangeLength.Year -> timeMapper.formatYear(start)
+            is RangeLength.Week,
+            is RangeLength.Last,
+            is RangeLength.Custom,
+            -> {
+                // The range ends at the start of the next day.
+                val end = (range.timeEnded - 1).shiftTimeStamp(shift)
+                "${timeMapper.formatDate(start)} - ${timeMapper.formatDate(end)}"
+            }
+        }
+    }
+
     data class Result(
+        val header: String,
         val chart: List<PiePortion>,
         val total: String,
     )
