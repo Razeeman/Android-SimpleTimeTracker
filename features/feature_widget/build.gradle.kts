@@ -18,8 +18,8 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":resources"))
     implementation(project(":feature_dialogs:api"))
+    implementation(project(":feature_goals:api"))
     implementation(project(":feature_views"))
-    implementation(project(":feature_goals")) // TODO remove?
     implementation(project(":feature_running_records:api"))
     implementation(project(":feature_settings:api"))
 

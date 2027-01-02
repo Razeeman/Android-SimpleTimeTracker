@@ -19,7 +19,7 @@ import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_GOALS
 import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_KEY
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
 import com.example.util.simpletimetracker.feature_base_adapter.statisticsGoal.bindGoal
-import com.example.util.simpletimetracker.feature_goals.interactor.GoalsViewDataInteractor.WidgetData
+import com.example.util.simpletimetracker.feature_goals.api.GoalsRangeInteractor.GoalItem
 import com.example.util.simpletimetracker.feature_views.StatisticsGoalView
 import com.example.util.simpletimetracker.feature_views.WidgetGoalCard
 import com.example.util.simpletimetracker.feature_views.extension.dpToPx
@@ -30,6 +30,7 @@ import com.example.util.simpletimetracker.feature_widget.goals.WidgetGoalsProvid
 import com.example.util.simpletimetracker.feature_widget.goals.WidgetGoalsProvider.Companion.ACTION_OPEN_GOALS
 import com.example.util.simpletimetracker.feature_widget.goals.WidgetGoalsProvider.Companion.ACTION_PREVIOUS_PAGE
 import com.example.util.simpletimetracker.feature_widget.goals.WidgetGoalsProvider.Companion.ACTION_REFRESH
+import com.example.util.simpletimetracker.feature_widget.goals.interactor.WidgetGoalsViewDataInteractor.WidgetGoalsData
 import com.example.util.simpletimetracker.navigation.Router
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -45,7 +46,7 @@ class WidgetGoalsRemoteViewsFactory @Inject constructor(
     fun getViews(
         id: Int,
         options: Bundle,
-        data: WidgetData,
+        data: WidgetGoalsData,
         elapsed: Long,
         transparency: Long,
         savedPage: Int,
@@ -160,7 +161,7 @@ class WidgetGoalsRemoteViewsFactory @Inject constructor(
 
     private fun renderCard(
         card: WidgetGoalCard,
-        item: WidgetData.Item,
+        item: GoalItem,
         width: Int,
         height: Int,
         elapsed: Long,

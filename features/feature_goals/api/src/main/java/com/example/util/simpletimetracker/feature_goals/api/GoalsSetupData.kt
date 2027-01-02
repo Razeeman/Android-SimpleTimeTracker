@@ -1,4 +1,4 @@
-package com.example.util.simpletimetracker.feature_goals.model
+package com.example.util.simpletimetracker.feature_goals.api
 
 import com.example.util.simpletimetracker.domain.base.DurationFormat
 import com.example.util.simpletimetracker.domain.daysOfWeek.model.DayOfWeek

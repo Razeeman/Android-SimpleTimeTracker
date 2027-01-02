@@ -11,7 +11,7 @@ import com.example.util.simpletimetracker.core.extension.allowVmViolations
 import com.example.util.simpletimetracker.core.extension.goAsync
 import com.example.util.simpletimetracker.domain.extension.orZero
 import com.example.util.simpletimetracker.domain.prefs.interactor.PrefsInteractor
-import com.example.util.simpletimetracker.feature_goals.interactor.GoalsViewDataInteractor
+import com.example.util.simpletimetracker.feature_widget.goals.interactor.WidgetGoalsViewDataInteractor
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -28,7 +28,7 @@ class WidgetGoalsProvider : AppWidgetProvider() {
     lateinit var context: Context
 
     @Inject
-    lateinit var goalsViewDataInteractor: GoalsViewDataInteractor
+    lateinit var widgetGoalsViewDataInteractor: WidgetGoalsViewDataInteractor
 
     @Inject
     lateinit var prefsInteractor: PrefsInteractor
@@ -89,7 +89,7 @@ class WidgetGoalsProvider : AppWidgetProvider() {
         }
         try {
             val elapsed = SystemClock.elapsedRealtime()
-            val data = goalsViewDataInteractor.getWidgetData()
+            val data = widgetGoalsViewDataInteractor.getGoalsData()
             val transparency = prefsInteractor.getWidgetBackgroundTransparencyPercent()
             val manager = AppWidgetManager.getInstance(context)
             requests.forEach { (id, request) ->
