@@ -3,4 +3,6 @@
     <dimen name="widget_width">@dimen/record_type_card_width</dimen>
     <dimen name="widget_height">@dimen/record_type_card_height</dimen>
     <dimen name="grid_widget_padding">2dp</dimen>
+    <dimen name="widget_single_goal_icon_size">24dp</dimen>
+    <dimen name="widget_single_goal_name_text_size">16sp</dimen>
 </resources>

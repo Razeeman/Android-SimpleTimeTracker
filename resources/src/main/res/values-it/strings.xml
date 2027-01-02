@@ -628,6 +628,9 @@ Esempio:<br/>
 
     <!--  Widget  -->
     <string name="widget_name">Attività Singola</string>
+    <string name="widget_single_goal_name">Obiettivo Singolo</string>
+    <string name="widget_single_goal_unavailable">Obiettivo non disponibile</string>
+    <string name="widget_single_goal_not_scheduled">Non programmato</string>
     <string name="widget_grid_name">Griglia</string>
     <string name="widget_universal_name">Universale</string>
     <string name="widget_statistics_chart_name">Grafico delle statistiche</string>

@@ -263,6 +263,12 @@ interface PrefsRepo {
 
     fun removeGridWidget(widgetId: Int)
 
+    fun getSingleGoalWidget(widgetId: Int): Long?
+
+    fun setSingleGoalWidget(widgetId: Int, goalId: Long)
+
+    fun removeSingleGoalWidget(widgetId: Int)
+
     fun getGoalsWidgetPage(widgetId: Int): Int
 
     fun setGoalsWidgetPage(widgetId: Int, page: Int)

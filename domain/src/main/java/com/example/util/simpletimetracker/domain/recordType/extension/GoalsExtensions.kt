@@ -5,6 +5,7 @@ import com.example.util.simpletimetracker.domain.daysOfWeek.model.DayOfWeek
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal.Range
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal.Type
+import com.example.util.simpletimetracker.domain.statistics.model.ChartFilterType
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
 
 fun Range.toRangeLength(): RangeLength? {
@@ -90,3 +91,10 @@ val Type?.adjustedValue: Long get() = when (this) {
     is Type.Count -> this.value
     else -> 0
 }
+
+val RecordTypeGoal.filterType: ChartFilterType
+    get() = when (idData) {
+        is RecordTypeGoal.IdData.Type -> ChartFilterType.ACTIVITY
+        is RecordTypeGoal.IdData.Category -> ChartFilterType.CATEGORY
+        is RecordTypeGoal.IdData.Tag -> ChartFilterType.RECORD_TAG
+    }

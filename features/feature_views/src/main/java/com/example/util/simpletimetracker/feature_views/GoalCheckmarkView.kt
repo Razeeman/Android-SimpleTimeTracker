@@ -105,6 +105,9 @@ class GoalCheckmarkView @JvmOverloads constructor(
         val isChecked: Boolean
             get() = this == GOAL_REACHED || this == LIMIT_NOT_REACHED
 
+        val showOnGoalCard: Boolean
+            get() = this != GOAL_NOT_REACHED && this != HIDDEN
+
         companion object {
             fun fromValue(value: Int): CheckState {
                 return CheckState.entries.firstOrNull {

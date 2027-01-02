@@ -129,7 +129,9 @@ class GoalsTabTest : BaseUiTest() {
             daysFromToday = 0,
             startOfDayShift = runBlocking { prefsInteractor.getStartOfDayShift() },
         )
-        tryAction { checkViewIsDisplayed(allOf(withId(baseR.id.tvHintItemText), withText(today))) }
+        val count = getString(R.string.goals_completed_count, 0, 1)
+        val header = "$today · $count".uppercase()
+        tryAction { checkViewIsDisplayed(allOf(withId(baseR.id.tvHintItemText), withText(header))) }
     }
 
     @Test

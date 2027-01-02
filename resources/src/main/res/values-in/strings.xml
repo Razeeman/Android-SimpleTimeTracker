@@ -628,6 +628,9 @@ Contoh:<br/>
 
     <!--  Widget  -->
     <string name="widget_name">Kegiatan Tunggal</string>
+    <string name="widget_single_goal_name">Tujuan Tunggal</string>
+    <string name="widget_single_goal_unavailable">Tujuan tidak tersedia</string>
+    <string name="widget_single_goal_not_scheduled">Tidak dijadwalkan</string>
     <string name="widget_grid_name">Kisi</string>
     <string name="widget_universal_name">Sedunia</string>
     <string name="widget_statistics_chart_name">Bagan Statistik</string>

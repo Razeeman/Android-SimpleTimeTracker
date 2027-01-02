@@ -19,6 +19,7 @@ import com.example.util.simpletimetracker.domain.statistics.model.Statistics
 import com.example.util.simpletimetracker.feature_base_adapter.runningRecord.GoalTimeViewData
 import com.example.util.simpletimetracker.feature_base_adapter.statisticsGoal.StatisticsGoalViewData
 import com.example.util.simpletimetracker.feature_views.GoalCheckmarkView
+import com.example.util.simpletimetracker.feature_views.viewData.RecordTypeIcon
 import javax.inject.Inject
 import kotlin.math.roundToLong
 
@@ -225,6 +226,27 @@ class GoalViewDataMapper @Inject constructor(
             .sortedBy { it.goal.percent }
     }
 
+    fun mapOwner(
+        data: StatisticsDataHolder,
+        isDarkTheme: Boolean,
+    ): Owner {
+        return Owner(
+            name = data.name,
+            color = data.color
+                .let { colorMapper.mapToColorInt(it, isDarkTheme) },
+            icon = data.icon
+                ?.let(iconMapper::mapIcon),
+        )
+    }
+
+    fun mapTarget(goal: RecordTypeGoal): String {
+        val target = when (val type = goal.type) {
+            is RecordTypeGoal.Type.Duration -> timeMapper.formatDuration(type.value)
+            is RecordTypeGoal.Type.Count -> mapCount(type.value)
+        }
+        return "${mapSubtype(goal.subtype)} · $target"
+    }
+
     private fun mapItem(
         goal: RecordTypeGoal,
         statistics: Statistics?,
@@ -235,13 +257,12 @@ class GoalViewDataMapper @Inject constructor(
         estimate: Estimate?,
         useMilitaryTime: Boolean,
     ): StatisticsGoalViewData {
+        val owner = mapOwner(dataHolder, isDarkTheme)
         return StatisticsGoalViewData(
             id = goal.id,
-            name = dataHolder.name,
-            icon = dataHolder.icon
-                ?.let(iconMapper::mapIcon),
-            color = dataHolder.color
-                .let { colorMapper.mapToColorInt(it, isDarkTheme) },
+            name = owner.name,
+            icon = owner.icon,
+            color = owner.color,
             goal = mapGoal(
                 goal = goal,
                 statistics = statistics,
@@ -293,10 +314,6 @@ class GoalViewDataMapper @Inject constructor(
             difference == 0L -> resourceRepo.getString(R.string.goal_card_at_limit)
             else -> formatValue(difference, showSeconds || difference < 60_000L)
         }
-        val target = when (val type = goal.type) {
-            is RecordTypeGoal.Type.Duration -> timeMapper.formatDuration(type.value)
-            is RecordTypeGoal.Type.Count -> mapCount(type.value)
-        }
         val goalPercent = if (goalValue == 0L) {
             0
         } else {
@@ -306,7 +323,7 @@ class GoalViewDataMapper @Inject constructor(
         return StatisticsGoalViewData.Goal(
             remaining = remaining,
             goalCurrent = formatValue(current, showSeconds),
-            goal = "${mapSubtype(goalSubtype)} · $target",
+            goal = mapTarget(goal),
             goalPercent = formatGoalPercent(goalPercent),
             goalState = goalState,
             percent = goalPercent,
@@ -328,7 +345,7 @@ class GoalViewDataMapper @Inject constructor(
             }
             is Estimate.Completion -> {
                 val time = timeMapper.formatCompletionTime(
-                    time = estimate.timestamp,
+                    time = estimate.completionTimestamp,
                     currentTimestamp = estimate.currentTimestamp,
                     useMilitaryTime = useMilitaryTime,
                 )
@@ -357,6 +374,12 @@ class GoalViewDataMapper @Inject constructor(
             quantity = goalValue.toInt(),
         )
     }
+
+    data class Owner(
+        val name: String,
+        val color: Int,
+        val icon: RecordTypeIcon?,
+    )
 
     private fun formatGoalPercent(goalPercent: Long): String {
         val text = when {

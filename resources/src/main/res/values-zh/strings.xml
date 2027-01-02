@@ -628,6 +628,9 @@ csv 文件必须包含以逗号分隔的这些列：<br/>
 
     <!--  Widget  -->
     <string name="widget_name">单个活动</string>
+    <string name="widget_single_goal_name">单个目标</string>
+    <string name="widget_single_goal_unavailable">目标不可用</string>
+    <string name="widget_single_goal_not_scheduled">未安排</string>
     <string name="widget_grid_name">网格</string>
     <string name="widget_universal_name">通用</string>
     <string name="widget_statistics_chart_name">统计图表</string>

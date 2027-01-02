@@ -628,6 +628,9 @@ csv फ़ाइल में कॉमा से अलग किए गए य
 
     <!--  Widget  -->
     <string name="widget_name">एकल गतिविधि</string>
+    <string name="widget_single_goal_name">एकल लक्ष्य</string>
+    <string name="widget_single_goal_unavailable">लक्ष्य उपलब्ध नहीं है</string>
+    <string name="widget_single_goal_not_scheduled">निर्धारित नहीं है</string>
     <string name="widget_grid_name">ग्रिड</string>
     <string name="widget_universal_name">सार्वभौमिक</string>
     <string name="widget_statistics_chart_name">सांख्यिकी चार्ट</string>

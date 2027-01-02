@@ -13,6 +13,8 @@ class WidgetInteractorImpl @Inject constructor(
 
     override fun updateSingleWidget(widgetId: Int) = widgetManager.updateSingleWidget(widgetId)
 
+    override fun updateSingleGoalWidget(widgetId: Int) = widgetManager.updateSingleGoalWidget(widgetId)
+
     override fun updateSingleWidgets(typeIds: List<Long>) = widgetManager.updateSingleWidgets(typeIds)
 
     override fun updateStatisticsWidget(widgetId: Int) = widgetManager.updateStatisticsWidget(widgetId)

@@ -628,6 +628,9 @@
 
     <!--  Widget  -->
     <string name="widget_name">فعالیت تکی</string>
+    <string name="widget_single_goal_name">یک هدف</string>
+    <string name="widget_single_goal_unavailable">هدف در دسترس نیست</string>
+    <string name="widget_single_goal_not_scheduled">برنامه‌ریزی نشده</string>
     <string name="widget_grid_name">شبکه</string>
     <string name="widget_universal_name">همه منظوره</string>
     <string name="widget_statistics_chart_name">نمودار آماری</string>

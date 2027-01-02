@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.example.util.simpletimetracker.core.extension.goAsync
+import com.example.util.simpletimetracker.domain.notifications.interactor.UpdateExternalViewsInteractor
 import com.example.util.simpletimetracker.domain.record.interactor.RecordsContainerUpdateInteractor
 import com.example.util.simpletimetracker.domain.record.interactor.RecordsUpdateInteractor
 import com.example.util.simpletimetracker.domain.record.interactor.StatisticsUpdateInteractor
@@ -91,6 +92,9 @@ class NotificationReceiver : BroadcastReceiver() {
 
     @Inject
     lateinit var statisticsUpdateInteractor: StatisticsUpdateInteractor
+
+    @Inject
+    lateinit var externalViewsInteractor: UpdateExternalViewsInteractor
 
     override fun onReceive(context: Context?, intent: Intent?) {
         val action = intent?.action ?: return
@@ -331,6 +335,7 @@ class NotificationReceiver : BroadcastReceiver() {
             Intent.ACTION_MY_PACKAGE_REPLACED -> supervisorScope {
                 launch { activityController.onPackageReplaced() }
                 launch { goalTimeController.onPackageReplaced() }
+                launch { externalViewsInteractor.updateGoalsWidgets() }
                 launch { scheduledReminderController.onPackageReplaced() }
             }
             Intent.ACTION_TIME_CHANGED,

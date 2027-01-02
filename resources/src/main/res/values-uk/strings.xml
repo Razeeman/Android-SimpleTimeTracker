@@ -628,6 +628,9 @@
 
     <!--  Widget  -->
     <string name="widget_name">Окрема активність</string>
+    <string name="widget_single_goal_name">Окрема ціль</string>
+    <string name="widget_single_goal_unavailable">Ціль недоступна</string>
+    <string name="widget_single_goal_not_scheduled">Не запланована</string>
     <string name="widget_grid_name">Сітка</string>
     <string name="widget_universal_name">Універсальний</string>
     <string name="widget_statistics_chart_name">Статистичний графік</string>

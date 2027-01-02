@@ -86,14 +86,24 @@ class GetGoalCompletionEstimateInteractor @Inject constructor(
         val completion = now + delay
 
         return if (!range.isUndefined && completion >= range.timeEnded) {
-            Estimate.NotReached
+            Estimate.NotReached(remainingMillis = delay)
         } else {
-            Estimate.Completion(timestamp = completion, currentTimestamp = now)
+            Estimate.Completion(completionTimestamp = completion, currentTimestamp = now)
         }
     }
 
     sealed interface Estimate {
-        data class Completion(val timestamp: Long, val currentTimestamp: Long) : Estimate
-        data object NotReached : Estimate
+        val remainingMillis: Long
+
+        data class Completion(
+            val completionTimestamp: Long,
+            val currentTimestamp: Long,
+        ) : Estimate {
+            override val remainingMillis: Long get() = completionTimestamp - currentTimestamp
+        }
+
+        data class NotReached(
+            override val remainingMillis: Long,
+        ) : Estimate
     }
 }

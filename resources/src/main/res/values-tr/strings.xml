@@ -628,6 +628,9 @@ CSV dosyası virgülle ayrılmış şu sütunları içermelidir:<br/>
 
     <!--  Widget  -->
     <string name="widget_name">Tek Aktivite</string>
+    <string name="widget_single_goal_name">Tek Hedef</string>
+    <string name="widget_single_goal_unavailable">Hedef kullanılamıyor</string>
+    <string name="widget_single_goal_not_scheduled">Planlanmamış</string>
     <string name="widget_grid_name">Izgara</string>
     <string name="widget_universal_name">Evrensel</string>
     <string name="widget_statistics_chart_name">İstatistik Grafiği</string>

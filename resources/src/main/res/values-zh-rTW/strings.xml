@@ -628,6 +628,9 @@ csv 檔案必須包含以逗號分隔的這些欄位：<br/>
 
     <!--  Widget  -->
     <string name="widget_name">單一活動</string>
+    <string name="widget_single_goal_name">單一目標</string>
+    <string name="widget_single_goal_unavailable">目標無法使用</string>
+    <string name="widget_single_goal_not_scheduled">未排程</string>
     <string name="widget_grid_name">網格</string>
     <string name="widget_universal_name">萬用</string>
     <string name="widget_statistics_chart_name">統計圖表</string>

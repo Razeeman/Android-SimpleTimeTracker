@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/singleGoalCard"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="locale"
+    tools:layout_height="100dp"
+    tools:layout_width="140dp">
+
+    <ImageView
+        android:id="@id/goalsBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_widget_goals"
+        tools:src="@drawable/bg_widget_goals_preview" />
+
+    <LinearLayout
+        android:id="@+id/singleGoalContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        tools:paddingEnd="12dp"
+        tools:paddingStart="12dp">
+
+        <LinearLayout
+            android:id="@+id/singleGoalOwner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/singleGoalIcon"
+                android:layout_width="@dimen/widget_single_goal_icon_size"
+                android:layout_height="@dimen/widget_single_goal_icon_size"
+                android:layout_marginEnd="6dp"
+                android:importantForAccessibility="no"
+                tools:background="@drawable/bg_widget_timer"
+                tools:backgroundTint="@color/palette_blue"
+                tools:padding="4dp"
+                tools:src="@drawable/ic_book_24px" />
+
+            <TextView
+                android:id="@+id/singleGoalName"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/widget_single_goal_icon_size"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="start|center_vertical"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="@color/textLightDark"
+                android:textSize="@dimen/widget_single_goal_name_text_size"
+                android:textStyle="bold"
+                tools:text="@string/widget_single_goal_preview_owner" />
+
+            <ImageView
+                android:id="@+id/singleGoalCheck"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="6dp"
+                android:importantForAccessibility="no"
+                android:visibility="gone"
+                tools:src="@drawable/ic_check_circle_outline"
+                tools:visibility="visible" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/singleGoalValue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="start"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/textLightDark"
+            android:textStyle="bold"
+            tools:text="@string/widget_single_goal_preview_value"
+            tools:textSize="24sp" />
+
+        <Chronometer
+            android:id="@+id/singleGoalTimer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="start"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/singleGoalTarget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="start"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/widget_universal_empty_color"
+            tools:text="@string/widget_single_goal_preview_target"
+            tools:textSize="12sp" />
+
+    </LinearLayout>
+
+</FrameLayout>

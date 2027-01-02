@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="12dp">
+
+    <com.example.util.simpletimetracker.feature_views.IconView
+        android:id="@+id/ownerIcon"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_widget_timer"
+        android:importantForAccessibility="no"
+        android:padding="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/ownerName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:textColor="?appTextPrimaryColor"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/target"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/ownerIcon"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="@string/widget_single_goal_preview_owner" />
+
+    <TextView
+        android:id="@+id/target"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="?appTextHintColor"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toTopOf="@id/schedule"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/ownerName"
+        app:layout_constraintTop_toBottomOf="@id/ownerName"
+        tools:text="@string/widget_single_goal_preview_target" />
+
+    <TextView
+        android:id="@+id/schedule"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="?appTextHintColor"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/ownerName"
+        app:layout_constraintTop_toBottomOf="@id/target"
+        tools:text="Mon–Fri" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -8,6 +8,8 @@ interface WidgetInteractor {
 
     fun updateSingleWidget(widgetId: Int)
 
+    fun updateSingleGoalWidget(widgetId: Int)
+
     fun updateSingleWidgets(typeIds: List<Long>)
 
     fun updateStatisticsWidget(widgetId: Int)

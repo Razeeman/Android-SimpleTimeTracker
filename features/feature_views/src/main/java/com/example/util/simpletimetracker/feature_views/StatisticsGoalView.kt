@@ -70,7 +70,7 @@ class StatisticsGoalView @JvmOverloads constructor(
             field = value
             with(binding.ivStatisticsGoalItemCheck) {
                 itemCheckState = value
-                visible = value != CheckState.GOAL_NOT_REACHED && value != CheckState.HIDDEN
+                visible = value.showOnGoalCard
             }
         }
 
@@ -91,18 +91,18 @@ class StatisticsGoalView @JvmOverloads constructor(
             return
         }
 
-        val clock = AppCompatResources.getDrawable(context, R.drawable.ic_access_time_24px)?.mutate()
-        if (clock == null) {
+        val estimateIcon = AppCompatResources.getDrawable(context, R.drawable.ic_check_circle_outline)?.mutate()
+        if (estimateIcon == null) {
             label.text = "$target · $estimate"
             return
         }
 
-        clock.setTint(label.currentTextColor)
+        estimateIcon.setTint(label.currentTextColor)
         val prefix = "$target · "
         label.text = "${prefix}\u00A0\u00A0$estimate".toSpannableString().setImageSpan(
             start = prefix.length,
             length = 1,
-            drawable = clock,
+            drawable = estimateIcon,
             sizeDp = 14,
             isCentered = true,
         )

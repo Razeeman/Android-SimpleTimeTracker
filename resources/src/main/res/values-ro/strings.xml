@@ -628,6 +628,9 @@ Examplu:<br/>
 
     <!--  Widget  -->
     <string name="widget_name">Activitate unică</string>
+    <string name="widget_single_goal_name">Un singur țel</string>
+    <string name="widget_single_goal_unavailable">Țel indisponibil</string>
+    <string name="widget_single_goal_not_scheduled">Neprogramat</string>
     <string name="widget_grid_name">Grilă</string>
     <string name="widget_universal_name">Universal</string>
     <string name="widget_statistics_chart_name">Grafic statsistic</string>

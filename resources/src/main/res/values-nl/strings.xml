@@ -628,6 +628,9 @@ Voorbeeld:<br/>
 
     <!--  Widget  -->
     <string name="widget_name">Enkele Activiteit</string>
+    <string name="widget_single_goal_name">Enkel Doel</string>
+    <string name="widget_single_goal_unavailable">Doel niet beschikbaar</string>
+    <string name="widget_single_goal_not_scheduled">Niet gepland</string>
     <string name="widget_grid_name">Raster</string>
     <string name="widget_universal_name">Universeel</string>
     <string name="widget_statistics_chart_name">Statistieken Grafiek</string>

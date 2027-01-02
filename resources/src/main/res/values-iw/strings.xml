@@ -628,6 +628,9 @@
 
     <!--  Widget  -->
     <string name="widget_name">פעילות בודדת</string>
+    <string name="widget_single_goal_name">יעד בודד</string>
+    <string name="widget_single_goal_unavailable">היעד אינו זמין</string>
+    <string name="widget_single_goal_not_scheduled">לא מתוזמן</string>
     <string name="widget_grid_name">רשת</string>
     <string name="widget_universal_name">אוניברסלי</string>
     <string name="widget_statistics_chart_name">טבלת סטטיסטיקה</string>

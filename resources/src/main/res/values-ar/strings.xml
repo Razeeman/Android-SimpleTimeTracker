@@ -628,6 +628,9 @@
 
     <!--  Widget  -->
     <string name="widget_name">نشاط فردي</string>
+    <string name="widget_single_goal_name">هدف واحد</string>
+    <string name="widget_single_goal_unavailable">الهدف غير متاح</string>
+    <string name="widget_single_goal_not_scheduled">غير مجدول</string>
     <string name="widget_grid_name">شبكة</string>
     <string name="widget_universal_name">شامل</string>
     <string name="widget_statistics_chart_name">مخطط إحصائي</string>

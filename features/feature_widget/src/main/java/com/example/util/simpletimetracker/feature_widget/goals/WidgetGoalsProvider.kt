@@ -89,7 +89,7 @@ class WidgetGoalsProvider : AppWidgetProvider() {
         }
         try {
             val elapsed = SystemClock.elapsedRealtime()
-            val data = widgetGoalsViewDataInteractor.getGoalsData()
+            val data = widgetGoalsViewDataInteractor.getViewData()
             val transparency = prefsInteractor.getWidgetBackgroundTransparencyPercent()
             val manager = AppWidgetManager.getInstance(context)
             requests.forEach { (id, request) ->

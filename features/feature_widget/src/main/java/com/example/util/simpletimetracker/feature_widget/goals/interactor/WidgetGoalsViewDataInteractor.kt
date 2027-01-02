@@ -6,9 +6,8 @@ import com.example.util.simpletimetracker.domain.recordType.extension.toRangeLen
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
 import com.example.util.simpletimetracker.domain.statistics.model.RangeLength
 import com.example.util.simpletimetracker.feature_goals.api.GoalsRangeInteractor
-import com.example.util.simpletimetracker.feature_goals.api.GoalsRangeInteractor.GoalItem
-import com.example.util.simpletimetracker.feature_goals.api.GoalsRangeInteractor.TotalRangeProgress
 import com.example.util.simpletimetracker.feature_widget.R
+import com.example.util.simpletimetracker.feature_widget.goals.viewData.WidgetGoalsViewData
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -21,7 +20,7 @@ class WidgetGoalsViewDataInteractor @Inject constructor(
     private val timeMapper: TimeMapper,
 ) {
 
-    suspend fun getGoalsData(): WidgetGoalsData = withContext(Dispatchers.Default) {
+    suspend fun getViewData(): WidgetGoalsViewData = withContext(Dispatchers.Default) {
         val setup = goalsRangeInteractor.getSetupData()
         val ranges = listOf(
             RecordTypeGoal.Range.Daily,
@@ -55,7 +54,7 @@ class WidgetGoalsViewDataInteractor @Inject constructor(
             ),
         )
 
-        WidgetGoalsData(
+        WidgetGoalsViewData(
             items = ranges.flatMap { it.items },
             dailyProgress = ranges
                 .firstOrNull { it.rangeLength == RangeLength.Day }
@@ -64,11 +63,4 @@ class WidgetGoalsViewDataInteractor @Inject constructor(
             date = date,
         )
     }
-
-    data class WidgetGoalsData(
-        val items: List<GoalItem>,
-        val dailyProgress: TotalRangeProgress?,
-        val emptyMessage: String,
-        val date: String,
-    )
 }

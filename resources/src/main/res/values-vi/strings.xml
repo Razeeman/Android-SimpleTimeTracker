@@ -628,6 +628,9 @@ Ví dụ:<br/>
 
     <!--  Widget  -->
     <string name="widget_name">Hoạt động đơn lẻ</string>
+    <string name="widget_single_goal_name">Mục tiêu đơn lẻ</string>
+    <string name="widget_single_goal_unavailable">Mục tiêu không khả dụng</string>
+    <string name="widget_single_goal_not_scheduled">Chưa lên lịch</string>
     <string name="widget_grid_name">Lưới</string>
     <string name="widget_universal_name">Phổ quát</string>
     <string name="widget_statistics_chart_name">Biểu đồ thống kê</string>

@@ -11,6 +11,7 @@ import com.example.util.simpletimetracker.feature_widget.single.WidgetSingleProv
 import com.example.util.simpletimetracker.feature_widget.statistics.WidgetStatisticsChartProvider
 import com.example.util.simpletimetracker.feature_widget.universal.WidgetUniversalProvider
 import com.example.util.simpletimetracker.feature_widget.goals.WidgetGoalsProvider
+import com.example.util.simpletimetracker.feature_widget.goals.WidgetSingleGoalProvider
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -22,6 +23,13 @@ class WidgetManager @Inject constructor(
 
     fun updateSingleWidget(widgetId: Int) {
         val intent = Intent(context, WidgetSingleProvider::class.java)
+        intent.action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+        intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, intArrayOf(widgetId))
+        context.sendBroadcast(intent)
+    }
+
+    fun updateSingleGoalWidget(widgetId: Int) {
+        val intent = Intent(context, WidgetSingleGoalProvider::class.java)
         intent.action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, intArrayOf(widgetId))
         context.sendBroadcast(intent)
@@ -64,14 +72,14 @@ class WidgetManager @Inject constructor(
             .takeUnless { it.isEmpty() }
             ?: WidgetType.entries
 
-        val providers = widgetsToUpdate.map { type ->
+        val providers = widgetsToUpdate.flatMap { type ->
             when (type) {
-                WidgetType.RECORD_TYPE -> WidgetSingleProvider::class.java
-                WidgetType.GOALS -> WidgetGoalsProvider::class.java
-                WidgetType.GRID -> WidgetGridProvider::class.java
-                WidgetType.UNIVERSAL -> WidgetUniversalProvider::class.java
-                WidgetType.STATISTICS_CHART -> WidgetStatisticsChartProvider::class.java
-                WidgetType.QUICK_SETTINGS -> WidgetQuickSettingsProvider::class.java
+                WidgetType.RECORD_TYPE -> listOf(WidgetSingleProvider::class.java)
+                WidgetType.GOALS -> listOf(WidgetGoalsProvider::class.java, WidgetSingleGoalProvider::class.java)
+                WidgetType.GRID -> listOf(WidgetGridProvider::class.java)
+                WidgetType.UNIVERSAL -> listOf(WidgetUniversalProvider::class.java)
+                WidgetType.STATISTICS_CHART -> listOf(WidgetStatisticsChartProvider::class.java)
+                WidgetType.QUICK_SETTINGS -> listOf(WidgetQuickSettingsProvider::class.java)
             }
         }
 

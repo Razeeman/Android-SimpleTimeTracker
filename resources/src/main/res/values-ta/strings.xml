@@ -628,6 +628,9 @@
 
     <!--  Widget  -->
     <string name="widget_name">ஒற்றை செயல்பாடு</string>
+    <string name="widget_single_goal_name">ஒற்றை இலக்கு</string>
+    <string name="widget_single_goal_unavailable">இலக்கு கிடைக்கவில்லை</string>
+    <string name="widget_single_goal_not_scheduled">திட்டமிடப்படவில்லை</string>
     <string name="widget_grid_name">கட்டம்</string>
     <string name="widget_universal_name">பொதுவானது</string>
     <string name="widget_statistics_chart_name">புள்ளிவிவர விளக்கப்படம்</string>

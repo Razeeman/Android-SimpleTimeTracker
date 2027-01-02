@@ -6,17 +6,13 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Rect
 import android.os.Bundle
-import android.text.format.DateUtils
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.widget.RemoteViews
 import android.widget.TextView
-import com.example.util.simpletimetracker.core.interactor.GetGoalCompletionEstimateInteractor.Estimate
 import com.example.util.simpletimetracker.core.repo.ResourceRepo
 import com.example.util.simpletimetracker.core.utils.PendingIntents
-import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_GOALS
-import com.example.util.simpletimetracker.core.utils.SHORTCUT_NAVIGATION_KEY
 import com.example.util.simpletimetracker.domain.recordType.model.RecordTypeGoal
 import com.example.util.simpletimetracker.feature_base_adapter.statisticsGoal.bindGoal
 import com.example.util.simpletimetracker.feature_goals.api.GoalsRangeInteractor.GoalItem
@@ -27,18 +23,16 @@ import com.example.util.simpletimetracker.feature_views.extension.getBitmapFromV
 import com.example.util.simpletimetracker.feature_views.extension.measureExactly
 import com.example.util.simpletimetracker.feature_widget.R
 import com.example.util.simpletimetracker.feature_widget.goals.WidgetGoalsProvider.Companion.ACTION_NEXT_PAGE
-import com.example.util.simpletimetracker.feature_widget.goals.WidgetGoalsProvider.Companion.ACTION_OPEN_GOALS
 import com.example.util.simpletimetracker.feature_widget.goals.WidgetGoalsProvider.Companion.ACTION_PREVIOUS_PAGE
 import com.example.util.simpletimetracker.feature_widget.goals.WidgetGoalsProvider.Companion.ACTION_REFRESH
-import com.example.util.simpletimetracker.feature_widget.goals.interactor.WidgetGoalsViewDataInteractor.WidgetGoalsData
-import com.example.util.simpletimetracker.navigation.Router
+import com.example.util.simpletimetracker.feature_widget.goals.mapper.WidgetGoalMapper
+import com.example.util.simpletimetracker.feature_widget.goals.viewData.WidgetGoalsViewData
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
-import kotlin.math.roundToInt
 
 class WidgetGoalsRemoteViewsFactory @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val router: Router,
+    private val widgetGoalMapper: WidgetGoalMapper,
     private val resourceRepo: ResourceRepo,
 ) {
     private val themedContext = ContextThemeWrapper(context, R.style.AppTheme)
@@ -46,46 +40,32 @@ class WidgetGoalsRemoteViewsFactory @Inject constructor(
     fun getViews(
         id: Int,
         options: Bundle,
-        data: WidgetGoalsData,
+        data: WidgetGoalsViewData,
         elapsed: Long,
         transparency: Long,
         savedPage: Int,
         shift: Int,
     ): Result {
-        val widthKey = if (resourceRepo.isLandscape()) {
-            AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH
-        } else {
-            AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH
-        }
-        val heightKey = if (resourceRepo.isLandscape()) {
-            AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT
-        } else {
-            AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT
-        }
         // The fallback size matches minWidth and minHeight in widget_goals_info.xml.
-        val widthDp = options.getInt(widthKey).takeIf { it > 0 } ?: 250
-        val heightDp = options.getInt(heightKey).takeIf { it > 0 } ?: 180
-        val height = heightDp.dpToPx()
-        val width = widthDp.dpToPx()
-
-        val views = RemoteViews(context.packageName, R.layout.widget_goals)
-        views.setImageViewResource(R.id.goalsBackground, R.drawable.bg_widget_goals)
-        views.setInt(
-            R.id.goalsBackground,
-            "setImageAlpha",
-            ((100 - transparency) * 2.55).roundToInt(),
+        val (width, height) = widgetGoalMapper.size(
+            options = options,
+            fallbackWidth = 250,
+            fallbackHeight = 180,
         )
+        val views = RemoteViews(context.packageName, R.layout.widget_goals)
+        widgetGoalMapper.setBackground(views, transparency)
         views.setOnClickPendingIntent(R.id.btnRefresh, getClickIntent(id, ACTION_REFRESH))
         val dailyProgress = data.dailyProgress
         val header = if (dailyProgress == null) {
             data.date
         } else {
+            val rangeLabel = widgetGoalMapper.rangeLabel(RecordTypeGoal.Range.Daily)
             val count = resourceRepo.getString(
                 R.string.goals_completed_count,
                 dailyProgress.checked,
                 dailyProgress.total,
             )
-            "${data.date} · ${rangeLabel(RecordTypeGoal.Range.Daily)} $count"
+            "${data.date} · $rangeLabel $count"
         }
         views.setTextViewText(R.id.goalsHeader, header)
         views.removeAllViews(R.id.goalsCards)
@@ -170,34 +150,31 @@ class WidgetGoalsRemoteViewsFactory @Inject constructor(
         view.bindGoal(item.card)
         val isDuration = item.goal.type is RecordTypeGoal.Type.Duration
         val isTracking = isDuration && item.runningCount == 1L
-        val isCountdown = item.estimate as? Estimate.Completion
+        val countdown = item.estimate?.remainingMillis
         val current = when {
-            isTracking -> timeSample(item.tracked)
+            isTracking -> widgetGoalMapper.timeSample(item.tracked)
             isDuration && item.runningCount > 1L -> null
             else -> item.card.goal.goalCurrent
         }
-        val remaining = when (val estimate = item.estimate) {
-            is Estimate.Completion -> timeSample(estimate.timestamp - estimate.currentTimestamp)
-            is Estimate.NotReached, null -> item.card.goal.remaining
-        }
-        val target = "${rangeLabel(item.goal.range)} · ${item.card.goal.goal}"
+        val remaining = widgetGoalMapper.remaining(item)
+        val target = "${widgetGoalMapper.rangeLabel(item.goal.range)} · ${item.card.goal.goal}"
         card.bind(
             width = width,
             targetText = target,
             currentText = current,
             remainingText = remaining,
             isTracking = isTracking,
-            isCountdown = isCountdown != null,
+            isCountdown = countdown != null,
         )
         view.measureExactly(width, height)
         val row = RemoteViews(context.packageName, R.layout.widget_goals_card)
         row.setImageViewBitmap(R.id.goalImage, view.getBitmapFromView())
-        row.setOnClickPendingIntent(R.id.goalCard, getOpenGoalsIntent())
+        row.setOnClickPendingIntent(R.id.goalCard, widgetGoalMapper.getOpenGoalsIntent())
         row.setContentDescription(
             R.id.goalCard,
             listOfNotNull(
                 item.card.name,
-                remaining.takeUnless { isCountdown != null },
+                remaining.takeUnless { countdown != null },
                 target,
                 current.takeUnless { isTracking },
             ).joinToString(", "),
@@ -211,12 +188,12 @@ class WidgetGoalsRemoteViewsFactory @Inject constructor(
                 countdown = false,
             )
         }
-        if (isCountdown != null) {
+        if (countdown != null) {
             addTimer(
                 row = row,
                 view = view,
                 label = card.remaining,
-                base = elapsed + isCountdown.timestamp - isCountdown.currentTimestamp,
+                base = elapsed + countdown,
                 countdown = true,
             )
         }
@@ -261,21 +238,6 @@ class WidgetGoalsRemoteViewsFactory @Inject constructor(
         row.setViewVisibility(wrapper, View.VISIBLE)
     }
 
-    private fun timeSample(duration: Long): String {
-        return DateUtils.formatElapsedTime(duration / 1000)
-    }
-
-    private fun rangeLabel(range: RecordTypeGoal.Range): String {
-        return when (range) {
-            RecordTypeGoal.Range.Daily -> R.string.reminders_schedule_daily
-            RecordTypeGoal.Range.Weekly -> R.string.reminders_schedule_weekly
-            RecordTypeGoal.Range.Monthly -> R.string.reminders_schedule_monthly
-            RecordTypeGoal.Range.Yearly -> R.string.reminders_schedule_yearly
-            RecordTypeGoal.Range.Overall -> R.string.range_overall
-            RecordTypeGoal.Range.Session -> null // Session goals are excluded
-        }?.let(resourceRepo::getString).orEmpty()
-    }
-
     private fun getClickIntent(
         id: Int,
         action: String,
@@ -288,13 +250,6 @@ class WidgetGoalsRemoteViewsFactory @Inject constructor(
             intent,
             PendingIntents.getFlags(),
         )
-    }
-
-    private fun getOpenGoalsIntent(): PendingIntent? {
-        val intent = router.getMainStartIntent()
-        intent.action = ACTION_OPEN_GOALS
-        intent.putExtra(SHORTCUT_NAVIGATION_KEY, SHORTCUT_NAVIGATION_GOALS)
-        return PendingIntent.getActivity(context, 0, intent, PendingIntents.getFlags())
     }
 
     data class Result(

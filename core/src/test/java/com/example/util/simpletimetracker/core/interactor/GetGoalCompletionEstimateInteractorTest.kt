@@ -136,11 +136,11 @@ class GetGoalCompletionEstimateInteractorTest {
 
     @Test
     fun `completion at or after reset is not reached but preceding millisecond is allowed`() = runBlocking {
-        assertEquals(Estimate.NotReached, get(goal(seconds = 1), range = Range(1, now + 1_000)))
-        assertEquals(Estimate.NotReached, get(goal(seconds = 1), range = Range(1, now + 999)))
+        assertEquals(Estimate.NotReached(1_000), get(goal(seconds = 1), range = Range(1, now + 1_000)))
+        assertEquals(Estimate.NotReached(1_000), get(goal(seconds = 1), range = Range(1, now + 999)))
         assertEquals(Estimate.Completion(now + 1_000, now), get(goal(seconds = 1), range = Range(1, now + 1_001)))
         val limit = goal(seconds = 1).copy(subtype = RecordTypeGoal.Subtype.Limit)
-        assertEquals(Estimate.NotReached, get(limit, range = Range(1, now + 1_001)))
+        assertEquals(Estimate.NotReached(1_001), get(limit, range = Range(1, now + 1_001)))
     }
 
     @Test
@@ -159,7 +159,7 @@ class GetGoalCompletionEstimateInteractorTest {
         assertEquals(Instant.parse("2026-11-09T02:00:00Z").toEpochMilli(), range.timeEnded)
         statistics = listOf(Statistics(1, Statistics.Data(23 * 3_600_000L, 1, 1)))
         // 23 hours accumulated in this reporting day, regardless of the earlier start.
-        assertEquals(Estimate.NotReached, get(goal(seconds = 24 * 3_600), range = range))
+        assertEquals(Estimate.NotReached(3_600_000), get(goal(seconds = 24 * 3_600), range = range))
         assertEquals(Estimate.Completion(now + 1_000, now), get(goal(seconds = 23 * 3_600 + 1), range = range))
     }
 
@@ -174,7 +174,7 @@ class GetGoalCompletionEstimateInteractorTest {
             for (firstDay in listOf(DayOfWeek.MONDAY, DayOfWeek.SUNDAY)) {
                 val range = timeMapper.getRangeStartAndEnd(length, 0, firstDay, 0)
                 val seconds = (range.timeEnded - now) / 1_000
-                assertEquals(Estimate.NotReached, get(goal(seconds = seconds).copy(range = goalRange), length, range))
+                assertEquals(Estimate.NotReached(seconds * 1_000), get(goal(seconds = seconds).copy(range = goalRange), length, range))
             }
         }
     }
@@ -186,7 +186,7 @@ class GetGoalCompletionEstimateInteractorTest {
             now = Instant.parse(timestamp).toEpochMilli()
             val range = timeMapper.getRangeStartAndEnd(RangeLength.Day, 0, DayOfWeek.MONDAY, 0)
             assertEquals(hours * 3_600_000, range.duration)
-            assertEquals(Estimate.NotReached, get(goal(seconds = hours * 3_600), range = range))
+            assertEquals(Estimate.NotReached(hours * 3_600_000), get(goal(seconds = hours * 3_600), range = range))
             assertEquals(
                 Estimate.Completion(range.timeEnded - 1_000, now),
                 get(goal(seconds = hours * 3_600 - 1), range = range),

@@ -13,6 +13,9 @@
 
     <string name="widget_goals_page_count" translatable="false">%1$d/%2$d</string>
     <string name="goals_completed_count" translatable="false">%1$d/%2$d</string>
+    <string name="widget_single_goal_preview_owner" translatable="false">Work</string>
+    <string name="widget_single_goal_preview_target" translatable="false">Daily · Goal · 7h</string>
+    <string name="widget_single_goal_preview_value" translatable="false">03:25:00</string>
     <string name="widget_goals_preview_date" translatable="false">Tue, Dec 29</string>
     <string name="widget_goals_preview_daily" translatable="false">Daily · Goal · 15m</string>
     <string name="widget_goals_preview_weekly" translatable="false">Weekly · Goal · 2h</string>

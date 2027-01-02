@@ -716,6 +716,21 @@ class PrefsRepoImpl @Inject constructor(
         }
     }
 
+    override fun getSingleGoalWidget(widgetId: Int): Long? {
+        logPrefsDataAccess("getSingleGoalWidget $widgetId")
+        return prefs.getLong(KEY_SINGLE_GOAL_WIDGET + widgetId, 0L).takeIf { it > 0L }
+    }
+
+    override fun setSingleGoalWidget(widgetId: Int, goalId: Long) {
+        logPrefsDataAccess("setSingleGoalWidget $widgetId")
+        prefs.edit { putLong(KEY_SINGLE_GOAL_WIDGET + widgetId, goalId) }
+    }
+
+    override fun removeSingleGoalWidget(widgetId: Int) {
+        logPrefsDataAccess("removeSingleGoalWidget $widgetId")
+        prefs.edit { remove(KEY_SINGLE_GOAL_WIDGET + widgetId) }
+    }
+
     override fun getGoalsWidgetPage(widgetId: Int): Int {
         val key = KEY_GOALS_WIDGET_PAGE + widgetId
         logPrefsDataAccess("getGoalsWidgetPage $key")
@@ -925,6 +940,7 @@ class PrefsRepoImpl @Inject constructor(
         private const val KEY_STATISTICS_WIDGET_FILTERING_TYPE = "statistics_widget_filtering_type_"
         private const val KEY_QUICK_SETTINGS_WIDGET_TYPE = "quick_settings_widget_type_"
         private const val KEY_GRID_WIDGET_PAGE = "grid_widget_page_"
+        private const val KEY_SINGLE_GOAL_WIDGET = "single_goal_widget_goal_id_"
         private const val KEY_GOALS_WIDGET_PAGE = "goals_widget_page_"
         private const val KEY_GRID_WIDGET_FILTERED_TYPES = "grid_widget_filtered_types_"
         private const val KEY_GRID_WIDGET_FILTERING_TYPE = "grid_widget_filtering_type_"

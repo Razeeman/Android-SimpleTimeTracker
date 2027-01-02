@@ -40,7 +40,6 @@ class NotificationGoalTimeBroadcastController @Inject constructor(
 
     suspend fun onPackageReplaced() {
         reschedule()
-        externalViewsInteractor.updateGoalsWidgets()
     }
 
     private suspend fun reschedule() {
